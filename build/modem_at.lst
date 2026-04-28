@@ -1,0 +1,1351 @@
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 1
+
+
+   1              		.cpu cortex-m33
+   2              		.arch armv8-m.main
+   3              		.fpu fpv5-sp-d16
+   4              		.arch_extension dsp
+   5              		.eabi_attribute 27, 1
+   6              		.eabi_attribute 28, 1
+   7              		.eabi_attribute 20, 1
+   8              		.eabi_attribute 21, 1
+   9              		.eabi_attribute 23, 3
+  10              		.eabi_attribute 24, 1
+  11              		.eabi_attribute 25, 1
+  12              		.eabi_attribute 26, 1
+  13              		.eabi_attribute 30, 1
+  14              		.eabi_attribute 34, 1
+  15              		.eabi_attribute 18, 4
+  16              		.file	"modem_at.c"
+  17              		.text
+  18              	.Ltext0:
+  19              		.cfi_sections	.debug_frame
+  20              		.file 1 "USB_PPP/components/modem/modem_at.c"
+  21              		.section	.rodata.wait_response.str1.4,"aMS",%progbits,1
+  22              		.align	2
+  23              	.LC0:
+  24 0000 52583A20 		.ascii	"RX: %s\000"
+  24      257300
+  25 0007 00       		.align	2
+  26              	.LC1:
+  27 0008 4D4F4445 		.ascii	"MODEM_AT\000"
+  27      4D5F4154 
+  27      00
+  28 0011 000000   		.align	2
+  29              	.LC2:
+  30 0014 676F7420 		.ascii	"got expected: %s\000"
+  30      65787065 
+  30      63746564 
+  30      3A202573 
+  30      00
+  31 0025 000000   		.align	2
+  32              	.LC3:
+  33 0028 74696D65 		.ascii	"timeout waiting for: %s\000"
+  33      6F757420 
+  33      77616974 
+  33      696E6720 
+  33      666F723A 
+  34              		.section	.text.wait_response,"ax",%progbits
+  35              		.align	1
+  36              		.syntax unified
+  37              		.thumb
+  38              		.thumb_func
+  40              	wait_response:
+  41              	.LVL0:
+  42              	.LFB128:
+   1:USB_PPP/components/modem/modem_at.c **** #include "modem_at.h"
+   2:USB_PPP/components/modem/modem_at.c **** #include "modem_cmd_lists.h"
+   3:USB_PPP/components/modem/modem_at.c **** #include "usb_ppp_host.h"
+   4:USB_PPP/components/modem/modem_at.c **** #include "tusb.h"
+   5:USB_PPP/components/modem/modem_at.c **** #include "logger.h"
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 2
+
+
+   6:USB_PPP/components/modem/modem_at.c **** #include <string.h>
+   7:USB_PPP/components/modem/modem_at.c **** #include <stdio.h>
+   8:USB_PPP/components/modem/modem_at.c **** 
+   9:USB_PPP/components/modem/modem_at.c **** #define TAG "MODEM_AT"
+  10:USB_PPP/components/modem/modem_at.c **** 
+  11:USB_PPP/components/modem/modem_at.c **** static osThreadId_t       modem_task_handle;
+  12:USB_PPP/components/modem/modem_at.c **** static osMessageQueueId_t modem_rx_queue;
+  13:USB_PPP/components/modem/modem_at.c **** static modem_state_t      modem_state  = MODEM_STATE_IDLE;
+  14:USB_PPP/components/modem/modem_at.c **** static modem_ppp_ready_cb_t ppp_ready_cb = NULL;
+  15:USB_PPP/components/modem/modem_at.c **** 
+  16:USB_PPP/components/modem/modem_at.c **** static const osThreadAttr_t modem_task_attr = {
+  17:USB_PPP/components/modem/modem_at.c ****     .name       = "modem_at",
+  18:USB_PPP/components/modem/modem_at.c ****     .stack_size = MODEM_AT_TASK_STACK_SIZE * 4,
+  19:USB_PPP/components/modem/modem_at.c ****     .priority   = MODEM_AT_TASK_PRIORITY
+  20:USB_PPP/components/modem/modem_at.c **** };
+  21:USB_PPP/components/modem/modem_at.c **** 
+  22:USB_PPP/components/modem/modem_at.c **** typedef struct {
+  23:USB_PPP/components/modem/modem_at.c ****     uint8_t  data[MODEM_AT_BUF_SIZE];
+  24:USB_PPP/components/modem/modem_at.c ****     uint32_t len;
+  25:USB_PPP/components/modem/modem_at.c **** } modem_rx_msg_t;
+  26:USB_PPP/components/modem/modem_at.c **** 
+  27:USB_PPP/components/modem/modem_at.c **** static bool wait_response(const char *expected, uint32_t timeout_ms);
+  28:USB_PPP/components/modem/modem_at.c **** static void send_cmd(const char *cmd);
+  29:USB_PPP/components/modem/modem_at.c **** 
+  30:USB_PPP/components/modem/modem_at.c **** void modem_at_init(void) {
+  31:USB_PPP/components/modem/modem_at.c ****     log_info(TAG, "init");
+  32:USB_PPP/components/modem/modem_at.c ****     modem_rx_queue    = osMessageQueueNew(4, sizeof(modem_rx_msg_t), NULL);
+  33:USB_PPP/components/modem/modem_at.c ****     modem_task_handle = osThreadNew(modem_at_task, NULL, &modem_task_attr);
+  34:USB_PPP/components/modem/modem_at.c **** }
+  35:USB_PPP/components/modem/modem_at.c **** 
+  36:USB_PPP/components/modem/modem_at.c **** void modem_at_start(void) {
+  37:USB_PPP/components/modem/modem_at.c ****     log_info(TAG, "start sequence");
+  38:USB_PPP/components/modem/modem_at.c ****     modem_state = MODEM_STATE_INIT;
+  39:USB_PPP/components/modem/modem_at.c ****     osThreadFlagsSet(modem_task_handle, 0x01);
+  40:USB_PPP/components/modem/modem_at.c **** }
+  41:USB_PPP/components/modem/modem_at.c **** 
+  42:USB_PPP/components/modem/modem_at.c **** modem_state_t modem_at_get_state(void) {
+  43:USB_PPP/components/modem/modem_at.c ****     return modem_state;
+  44:USB_PPP/components/modem/modem_at.c **** }
+  45:USB_PPP/components/modem/modem_at.c **** 
+  46:USB_PPP/components/modem/modem_at.c **** void modem_at_register_ppp_ready_cb(modem_ppp_ready_cb_t cb) {
+  47:USB_PPP/components/modem/modem_at.c ****     ppp_ready_cb = cb;
+  48:USB_PPP/components/modem/modem_at.c **** }
+  49:USB_PPP/components/modem/modem_at.c **** 
+  50:USB_PPP/components/modem/modem_at.c **** bool modem_at_send(const char *cmd) {
+  51:USB_PPP/components/modem/modem_at.c ****     if (!usb_ppp_host_cdc_mounted()) {
+  52:USB_PPP/components/modem/modem_at.c ****         log_warn(TAG, "CDC not mounted, skip TX");
+  53:USB_PPP/components/modem/modem_at.c ****         return false;
+  54:USB_PPP/components/modem/modem_at.c ****     }
+  55:USB_PPP/components/modem/modem_at.c ****     log_debug(TAG, "TX: %s", cmd);
+  56:USB_PPP/components/modem/modem_at.c ****     uint32_t len = strlen(cmd);
+  57:USB_PPP/components/modem/modem_at.c ****     tuh_cdc_write(usb_ppp_host_cdc_idx(), cmd, len);
+  58:USB_PPP/components/modem/modem_at.c ****     tuh_cdc_write_flush(usb_ppp_host_cdc_idx());
+  59:USB_PPP/components/modem/modem_at.c ****     return true;
+  60:USB_PPP/components/modem/modem_at.c **** }
+  61:USB_PPP/components/modem/modem_at.c **** 
+  62:USB_PPP/components/modem/modem_at.c **** void modem_at_on_rx(const uint8_t *data, uint32_t len) {
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 3
+
+
+  63:USB_PPP/components/modem/modem_at.c ****     modem_rx_msg_t msg;
+  64:USB_PPP/components/modem/modem_at.c ****     uint32_t copy_len = len < MODEM_AT_BUF_SIZE ? len : MODEM_AT_BUF_SIZE - 1;
+  65:USB_PPP/components/modem/modem_at.c ****     memcpy(msg.data, data, copy_len);
+  66:USB_PPP/components/modem/modem_at.c ****     msg.data[copy_len] = 0;
+  67:USB_PPP/components/modem/modem_at.c ****     msg.len = copy_len;
+  68:USB_PPP/components/modem/modem_at.c ****     osMessageQueuePut(modem_rx_queue, &msg, 0, 0);
+  69:USB_PPP/components/modem/modem_at.c **** }
+  70:USB_PPP/components/modem/modem_at.c **** 
+  71:USB_PPP/components/modem/modem_at.c **** static void send_cmd(const char *cmd) {
+  72:USB_PPP/components/modem/modem_at.c ****     modem_at_send(cmd);
+  73:USB_PPP/components/modem/modem_at.c **** }
+  74:USB_PPP/components/modem/modem_at.c **** 
+  75:USB_PPP/components/modem/modem_at.c **** static bool wait_response(const char *expected, uint32_t timeout_ms) {
+  43              		.loc 1 75 70 view -0
+  44              		.cfi_startproc
+  45              		@ args = 0, pretend = 0, frame = 264
+  46              		@ frame_needed = 0, uses_anonymous_args = 0
+  47              		.loc 1 75 70 is_stmt 0 view .LVU1
+  48 0000 F0B5     		push	{r4, r5, r6, r7, lr}
+  49              	.LCFI0:
+  50              		.cfi_def_cfa_offset 20
+  51              		.cfi_offset 4, -20
+  52              		.cfi_offset 5, -16
+  53              		.cfi_offset 6, -12
+  54              		.cfi_offset 7, -8
+  55              		.cfi_offset 14, -4
+  56 0002 C3B0     		sub	sp, sp, #268
+  57              	.LCFI1:
+  58              		.cfi_def_cfa_offset 288
+  59 0004 0746     		mov	r7, r0
+  60 0006 0E46     		mov	r6, r1
+  76:USB_PPP/components/modem/modem_at.c ****     modem_rx_msg_t msg;
+  61              		.loc 1 76 5 is_stmt 1 view .LVU2
+  77:USB_PPP/components/modem/modem_at.c ****     uint32_t elapsed = 0;
+  62              		.loc 1 77 5 view .LVU3
+  63              	.LVL1:
+  78:USB_PPP/components/modem/modem_at.c ****     uint32_t step    = 100;
+  64              		.loc 1 78 5 view .LVU4
+  79:USB_PPP/components/modem/modem_at.c **** 
+  80:USB_PPP/components/modem/modem_at.c ****     while (elapsed < timeout_ms) {
+  65              		.loc 1 80 5 view .LVU5
+  77:USB_PPP/components/modem/modem_at.c ****     uint32_t step    = 100;
+  66              		.loc 1 77 14 is_stmt 0 view .LVU6
+  67 0008 0024     		movs	r4, #0
+  68              		.loc 1 80 11 view .LVU7
+  69 000a 00E0     		b	.L2
+  70              	.LVL2:
+  71              	.L3:
+  81:USB_PPP/components/modem/modem_at.c ****         if (osMessageQueueGet(modem_rx_queue, &msg, NULL, step) == osOK) {
+  82:USB_PPP/components/modem/modem_at.c ****             log_debug(TAG, "RX: %s", (char *)msg.data);
+  83:USB_PPP/components/modem/modem_at.c ****             if (strstr((char *)msg.data, expected)) {
+  84:USB_PPP/components/modem/modem_at.c ****                 log_info(TAG, "got expected: %s", expected);
+  85:USB_PPP/components/modem/modem_at.c ****                 return true;
+  86:USB_PPP/components/modem/modem_at.c ****             }
+  87:USB_PPP/components/modem/modem_at.c ****         }
+  88:USB_PPP/components/modem/modem_at.c ****         elapsed += step;
+  72              		.loc 1 88 9 is_stmt 1 view .LVU8
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 4
+
+
+  73              		.loc 1 88 17 is_stmt 0 view .LVU9
+  74 000c 6434     		adds	r4, r4, #100
+  75              	.LVL3:
+  76              	.L2:
+  80:USB_PPP/components/modem/modem_at.c ****         if (osMessageQueueGet(modem_rx_queue, &msg, NULL, step) == osOK) {
+  77              		.loc 1 80 20 is_stmt 1 view .LVU10
+  78 000e B442     		cmp	r4, r6
+  79 0010 1CD2     		bcs	.L7
+  81:USB_PPP/components/modem/modem_at.c ****         if (osMessageQueueGet(modem_rx_queue, &msg, NULL, step) == osOK) {
+  80              		.loc 1 81 9 view .LVU11
+  81:USB_PPP/components/modem/modem_at.c ****         if (osMessageQueueGet(modem_rx_queue, &msg, NULL, step) == osOK) {
+  81              		.loc 1 81 13 is_stmt 0 view .LVU12
+  82 0012 6423     		movs	r3, #100
+  83 0014 0022     		movs	r2, #0
+  84 0016 01A9     		add	r1, sp, #4
+  85 0018 114D     		ldr	r5, .L8
+  86 001a 2868     		ldr	r0, [r5]
+  87 001c FFF7FEFF 		bl	osMessageQueueGet
+  88              	.LVL4:
+  81:USB_PPP/components/modem/modem_at.c ****         if (osMessageQueueGet(modem_rx_queue, &msg, NULL, step) == osOK) {
+  89              		.loc 1 81 12 discriminator 1 view .LVU13
+  90 0020 0028     		cmp	r0, #0
+  91 0022 F3D1     		bne	.L3
+  82:USB_PPP/components/modem/modem_at.c ****             if (strstr((char *)msg.data, expected)) {
+  92              		.loc 1 82 13 is_stmt 1 view .LVU14
+  93 0024 01AB     		add	r3, sp, #4
+  94 0026 0F4A     		ldr	r2, .L8+4
+  95 0028 0F49     		ldr	r1, .L8+8
+  96 002a 0420     		movs	r0, #4
+  97 002c FFF7FEFF 		bl	log_func
+  98              	.LVL5:
+  83:USB_PPP/components/modem/modem_at.c ****                 log_info(TAG, "got expected: %s", expected);
+  99              		.loc 1 83 13 view .LVU15
+  83:USB_PPP/components/modem/modem_at.c ****                 log_info(TAG, "got expected: %s", expected);
+ 100              		.loc 1 83 17 is_stmt 0 view .LVU16
+ 101 0030 3946     		mov	r1, r7
+ 102 0032 01A8     		add	r0, sp, #4
+ 103 0034 FFF7FEFF 		bl	strstr
+ 104              	.LVL6:
+  83:USB_PPP/components/modem/modem_at.c ****                 log_info(TAG, "got expected: %s", expected);
+ 105              		.loc 1 83 16 discriminator 1 view .LVU17
+ 106 0038 0028     		cmp	r0, #0
+ 107 003a E7D0     		beq	.L3
+  84:USB_PPP/components/modem/modem_at.c ****                 return true;
+ 108              		.loc 1 84 17 is_stmt 1 view .LVU18
+ 109 003c 3B46     		mov	r3, r7
+ 110 003e 0B4A     		ldr	r2, .L8+12
+ 111 0040 0949     		ldr	r1, .L8+8
+ 112 0042 0320     		movs	r0, #3
+ 113 0044 FFF7FEFF 		bl	log_func
+ 114              	.LVL7:
+  85:USB_PPP/components/modem/modem_at.c ****             }
+ 115              		.loc 1 85 17 view .LVU19
+  85:USB_PPP/components/modem/modem_at.c ****             }
+ 116              		.loc 1 85 24 is_stmt 0 view .LVU20
+ 117 0048 0120     		movs	r0, #1
+ 118 004a 06E0     		b	.L4
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 5
+
+
+ 119              	.L7:
+  89:USB_PPP/components/modem/modem_at.c ****     }
+  90:USB_PPP/components/modem/modem_at.c ****     log_warn(TAG, "timeout waiting for: %s", expected);
+ 120              		.loc 1 90 5 is_stmt 1 view .LVU21
+ 121 004c 3B46     		mov	r3, r7
+ 122 004e 084A     		ldr	r2, .L8+16
+ 123 0050 0549     		ldr	r1, .L8+8
+ 124 0052 0220     		movs	r0, #2
+ 125 0054 FFF7FEFF 		bl	log_func
+ 126              	.LVL8:
+  91:USB_PPP/components/modem/modem_at.c ****     return false;
+ 127              		.loc 1 91 5 view .LVU22
+ 128              		.loc 1 91 12 is_stmt 0 view .LVU23
+ 129 0058 0020     		movs	r0, #0
+ 130              	.L4:
+  92:USB_PPP/components/modem/modem_at.c **** }
+ 131              		.loc 1 92 1 view .LVU24
+ 132 005a 43B0     		add	sp, sp, #268
+ 133              	.LCFI2:
+ 134              		.cfi_def_cfa_offset 20
+ 135              		@ sp needed
+ 136 005c F0BD     		pop	{r4, r5, r6, r7, pc}
+ 137              	.LVL9:
+ 138              	.L9:
+ 139              		.loc 1 92 1 view .LVU25
+ 140 005e 00BF     		.align	2
+ 141              	.L8:
+ 142 0060 00000000 		.word	modem_rx_queue
+ 143 0064 00000000 		.word	.LC0
+ 144 0068 08000000 		.word	.LC1
+ 145 006c 14000000 		.word	.LC2
+ 146 0070 28000000 		.word	.LC3
+ 147              		.cfi_endproc
+ 148              	.LFE128:
+ 150              		.section	.rodata.modem_at_init.str1.4,"aMS",%progbits,1
+ 151              		.align	2
+ 152              	.LC4:
+ 153 0000 696E6974 		.ascii	"init\000"
+ 153      00
+ 154              		.section	.text.modem_at_init,"ax",%progbits
+ 155              		.align	1
+ 156              		.global	modem_at_init
+ 157              		.syntax unified
+ 158              		.thumb
+ 159              		.thumb_func
+ 161              	modem_at_init:
+ 162              	.LFB121:
+  30:USB_PPP/components/modem/modem_at.c ****     log_info(TAG, "init");
+ 163              		.loc 1 30 26 is_stmt 1 view -0
+ 164              		.cfi_startproc
+ 165              		@ args = 0, pretend = 0, frame = 0
+ 166              		@ frame_needed = 0, uses_anonymous_args = 0
+ 167 0000 08B5     		push	{r3, lr}
+ 168              	.LCFI3:
+ 169              		.cfi_def_cfa_offset 8
+ 170              		.cfi_offset 3, -8
+ 171              		.cfi_offset 14, -4
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 6
+
+
+  31:USB_PPP/components/modem/modem_at.c ****     modem_rx_queue    = osMessageQueueNew(4, sizeof(modem_rx_msg_t), NULL);
+ 172              		.loc 1 31 5 view .LVU27
+ 173 0002 0A4A     		ldr	r2, .L12
+ 174 0004 0A49     		ldr	r1, .L12+4
+ 175 0006 0320     		movs	r0, #3
+ 176 0008 FFF7FEFF 		bl	log_func
+ 177              	.LVL10:
+  32:USB_PPP/components/modem/modem_at.c ****     modem_task_handle = osThreadNew(modem_at_task, NULL, &modem_task_attr);
+ 178              		.loc 1 32 5 view .LVU28
+  32:USB_PPP/components/modem/modem_at.c ****     modem_task_handle = osThreadNew(modem_at_task, NULL, &modem_task_attr);
+ 179              		.loc 1 32 25 is_stmt 0 view .LVU29
+ 180 000c 0022     		movs	r2, #0
+ 181 000e 4FF48271 		mov	r1, #260
+ 182 0012 0420     		movs	r0, #4
+ 183 0014 FFF7FEFF 		bl	osMessageQueueNew
+ 184              	.LVL11:
+  32:USB_PPP/components/modem/modem_at.c ****     modem_task_handle = osThreadNew(modem_at_task, NULL, &modem_task_attr);
+ 185              		.loc 1 32 23 discriminator 1 view .LVU30
+ 186 0018 064B     		ldr	r3, .L12+8
+ 187 001a 1860     		str	r0, [r3]
+  33:USB_PPP/components/modem/modem_at.c **** }
+ 188              		.loc 1 33 5 is_stmt 1 view .LVU31
+  33:USB_PPP/components/modem/modem_at.c **** }
+ 189              		.loc 1 33 25 is_stmt 0 view .LVU32
+ 190 001c 064A     		ldr	r2, .L12+12
+ 191 001e 0021     		movs	r1, #0
+ 192 0020 0648     		ldr	r0, .L12+16
+ 193 0022 FFF7FEFF 		bl	osThreadNew
+ 194              	.LVL12:
+  33:USB_PPP/components/modem/modem_at.c **** }
+ 195              		.loc 1 33 23 discriminator 1 view .LVU33
+ 196 0026 064B     		ldr	r3, .L12+20
+ 197 0028 1860     		str	r0, [r3]
+  34:USB_PPP/components/modem/modem_at.c **** 
+ 198              		.loc 1 34 1 view .LVU34
+ 199 002a 08BD     		pop	{r3, pc}
+ 200              	.L13:
+ 201              		.align	2
+ 202              	.L12:
+ 203 002c 00000000 		.word	.LC4
+ 204 0030 08000000 		.word	.LC1
+ 205 0034 00000000 		.word	modem_rx_queue
+ 206 0038 00000000 		.word	modem_task_attr
+ 207 003c 00000000 		.word	modem_at_task
+ 208 0040 00000000 		.word	modem_task_handle
+ 209              		.cfi_endproc
+ 210              	.LFE121:
+ 212              		.section	.rodata.modem_at_start.str1.4,"aMS",%progbits,1
+ 213              		.align	2
+ 214              	.LC5:
+ 215 0000 73746172 		.ascii	"start sequence\000"
+ 215      74207365 
+ 215      7175656E 
+ 215      636500
+ 216              		.section	.text.modem_at_start,"ax",%progbits
+ 217              		.align	1
+ 218              		.global	modem_at_start
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 7
+
+
+ 219              		.syntax unified
+ 220              		.thumb
+ 221              		.thumb_func
+ 223              	modem_at_start:
+ 224              	.LFB122:
+  36:USB_PPP/components/modem/modem_at.c ****     log_info(TAG, "start sequence");
+ 225              		.loc 1 36 27 is_stmt 1 view -0
+ 226              		.cfi_startproc
+ 227              		@ args = 0, pretend = 0, frame = 0
+ 228              		@ frame_needed = 0, uses_anonymous_args = 0
+ 229 0000 08B5     		push	{r3, lr}
+ 230              	.LCFI4:
+ 231              		.cfi_def_cfa_offset 8
+ 232              		.cfi_offset 3, -8
+ 233              		.cfi_offset 14, -4
+  37:USB_PPP/components/modem/modem_at.c ****     modem_state = MODEM_STATE_INIT;
+ 234              		.loc 1 37 5 view .LVU36
+ 235 0002 064A     		ldr	r2, .L16
+ 236 0004 0649     		ldr	r1, .L16+4
+ 237 0006 0320     		movs	r0, #3
+ 238 0008 FFF7FEFF 		bl	log_func
+ 239              	.LVL13:
+  38:USB_PPP/components/modem/modem_at.c ****     osThreadFlagsSet(modem_task_handle, 0x01);
+ 240              		.loc 1 38 5 view .LVU37
+  38:USB_PPP/components/modem/modem_at.c ****     osThreadFlagsSet(modem_task_handle, 0x01);
+ 241              		.loc 1 38 17 is_stmt 0 view .LVU38
+ 242 000c 0121     		movs	r1, #1
+ 243 000e 054B     		ldr	r3, .L16+8
+ 244 0010 1970     		strb	r1, [r3]
+  39:USB_PPP/components/modem/modem_at.c **** }
+ 245              		.loc 1 39 5 is_stmt 1 view .LVU39
+ 246 0012 054B     		ldr	r3, .L16+12
+ 247 0014 1868     		ldr	r0, [r3]
+ 248 0016 FFF7FEFF 		bl	osThreadFlagsSet
+ 249              	.LVL14:
+  40:USB_PPP/components/modem/modem_at.c **** 
+ 250              		.loc 1 40 1 is_stmt 0 view .LVU40
+ 251 001a 08BD     		pop	{r3, pc}
+ 252              	.L17:
+ 253              		.align	2
+ 254              	.L16:
+ 255 001c 00000000 		.word	.LC5
+ 256 0020 08000000 		.word	.LC1
+ 257 0024 00000000 		.word	modem_state
+ 258 0028 00000000 		.word	modem_task_handle
+ 259              		.cfi_endproc
+ 260              	.LFE122:
+ 262              		.section	.text.modem_at_get_state,"ax",%progbits
+ 263              		.align	1
+ 264              		.global	modem_at_get_state
+ 265              		.syntax unified
+ 266              		.thumb
+ 267              		.thumb_func
+ 269              	modem_at_get_state:
+ 270              	.LFB123:
+  42:USB_PPP/components/modem/modem_at.c ****     return modem_state;
+ 271              		.loc 1 42 40 is_stmt 1 view -0
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 8
+
+
+ 272              		.cfi_startproc
+ 273              		@ args = 0, pretend = 0, frame = 0
+ 274              		@ frame_needed = 0, uses_anonymous_args = 0
+ 275              		@ link register save eliminated.
+  43:USB_PPP/components/modem/modem_at.c **** }
+ 276              		.loc 1 43 5 view .LVU42
+  44:USB_PPP/components/modem/modem_at.c **** 
+ 277              		.loc 1 44 1 is_stmt 0 view .LVU43
+ 278 0000 014B     		ldr	r3, .L19
+ 279 0002 1878     		ldrb	r0, [r3]	@ zero_extendqisi2
+ 280 0004 7047     		bx	lr
+ 281              	.L20:
+ 282 0006 00BF     		.align	2
+ 283              	.L19:
+ 284 0008 00000000 		.word	modem_state
+ 285              		.cfi_endproc
+ 286              	.LFE123:
+ 288              		.section	.text.modem_at_register_ppp_ready_cb,"ax",%progbits
+ 289              		.align	1
+ 290              		.global	modem_at_register_ppp_ready_cb
+ 291              		.syntax unified
+ 292              		.thumb
+ 293              		.thumb_func
+ 295              	modem_at_register_ppp_ready_cb:
+ 296              	.LVL15:
+ 297              	.LFB124:
+  46:USB_PPP/components/modem/modem_at.c ****     ppp_ready_cb = cb;
+ 298              		.loc 1 46 62 is_stmt 1 view -0
+ 299              		.cfi_startproc
+ 300              		@ args = 0, pretend = 0, frame = 0
+ 301              		@ frame_needed = 0, uses_anonymous_args = 0
+ 302              		@ link register save eliminated.
+  47:USB_PPP/components/modem/modem_at.c **** }
+ 303              		.loc 1 47 5 view .LVU45
+  47:USB_PPP/components/modem/modem_at.c **** }
+ 304              		.loc 1 47 18 is_stmt 0 view .LVU46
+ 305 0000 014B     		ldr	r3, .L22
+ 306 0002 1860     		str	r0, [r3]
+  48:USB_PPP/components/modem/modem_at.c **** 
+ 307              		.loc 1 48 1 view .LVU47
+ 308 0004 7047     		bx	lr
+ 309              	.L23:
+ 310 0006 00BF     		.align	2
+ 311              	.L22:
+ 312 0008 00000000 		.word	ppp_ready_cb
+ 313              		.cfi_endproc
+ 314              	.LFE124:
+ 316              		.section	.rodata.modem_at_send.str1.4,"aMS",%progbits,1
+ 317              		.align	2
+ 318              	.LC6:
+ 319 0000 43444320 		.ascii	"CDC not mounted, skip TX\000"
+ 319      6E6F7420 
+ 319      6D6F756E 
+ 319      7465642C 
+ 319      20736B69 
+ 320 0019 000000   		.align	2
+ 321              	.LC7:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 9
+
+
+ 322 001c 54583A20 		.ascii	"TX: %s\000"
+ 322      257300
+ 323              		.section	.text.modem_at_send,"ax",%progbits
+ 324              		.align	1
+ 325              		.global	modem_at_send
+ 326              		.syntax unified
+ 327              		.thumb
+ 328              		.thumb_func
+ 330              	modem_at_send:
+ 331              	.LVL16:
+ 332              	.LFB125:
+  50:USB_PPP/components/modem/modem_at.c ****     if (!usb_ppp_host_cdc_mounted()) {
+ 333              		.loc 1 50 37 is_stmt 1 view -0
+ 334              		.cfi_startproc
+ 335              		@ args = 0, pretend = 0, frame = 0
+ 336              		@ frame_needed = 0, uses_anonymous_args = 0
+  50:USB_PPP/components/modem/modem_at.c ****     if (!usb_ppp_host_cdc_mounted()) {
+ 337              		.loc 1 50 37 is_stmt 0 view .LVU49
+ 338 0000 70B5     		push	{r4, r5, r6, lr}
+ 339              	.LCFI5:
+ 340              		.cfi_def_cfa_offset 16
+ 341              		.cfi_offset 4, -16
+ 342              		.cfi_offset 5, -12
+ 343              		.cfi_offset 6, -8
+ 344              		.cfi_offset 14, -4
+ 345 0002 0446     		mov	r4, r0
+  51:USB_PPP/components/modem/modem_at.c ****         log_warn(TAG, "CDC not mounted, skip TX");
+ 346              		.loc 1 51 5 is_stmt 1 view .LVU50
+  51:USB_PPP/components/modem/modem_at.c ****         log_warn(TAG, "CDC not mounted, skip TX");
+ 347              		.loc 1 51 10 is_stmt 0 view .LVU51
+ 348 0004 FFF7FEFF 		bl	usb_ppp_host_cdc_mounted
+ 349              	.LVL17:
+  51:USB_PPP/components/modem/modem_at.c ****         log_warn(TAG, "CDC not mounted, skip TX");
+ 350              		.loc 1 51 8 discriminator 1 view .LVU52
+ 351 0008 0646     		mov	r6, r0
+ 352 000a A8B1     		cbz	r0, .L28
+  55:USB_PPP/components/modem/modem_at.c ****     uint32_t len = strlen(cmd);
+ 353              		.loc 1 55 5 is_stmt 1 view .LVU53
+ 354 000c 2346     		mov	r3, r4
+ 355 000e 0D4A     		ldr	r2, .L29
+ 356 0010 0D49     		ldr	r1, .L29+4
+ 357 0012 0420     		movs	r0, #4
+ 358 0014 FFF7FEFF 		bl	log_func
+ 359              	.LVL18:
+  56:USB_PPP/components/modem/modem_at.c ****     tuh_cdc_write(usb_ppp_host_cdc_idx(), cmd, len);
+ 360              		.loc 1 56 5 view .LVU54
+  56:USB_PPP/components/modem/modem_at.c ****     tuh_cdc_write(usb_ppp_host_cdc_idx(), cmd, len);
+ 361              		.loc 1 56 20 is_stmt 0 view .LVU55
+ 362 0018 2046     		mov	r0, r4
+ 363 001a FFF7FEFF 		bl	strlen
+ 364              	.LVL19:
+ 365 001e 0546     		mov	r5, r0
+ 366              	.LVL20:
+  57:USB_PPP/components/modem/modem_at.c ****     tuh_cdc_write_flush(usb_ppp_host_cdc_idx());
+ 367              		.loc 1 57 5 is_stmt 1 view .LVU56
+ 368 0020 FFF7FEFF 		bl	usb_ppp_host_cdc_idx
+ 369              	.LVL21:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 10
+
+
+  57:USB_PPP/components/modem/modem_at.c ****     tuh_cdc_write_flush(usb_ppp_host_cdc_idx());
+ 370              		.loc 1 57 5 is_stmt 0 discriminator 1 view .LVU57
+ 371 0024 2A46     		mov	r2, r5
+ 372 0026 2146     		mov	r1, r4
+ 373 0028 FFF7FEFF 		bl	tuh_cdc_write
+ 374              	.LVL22:
+  58:USB_PPP/components/modem/modem_at.c ****     return true;
+ 375              		.loc 1 58 5 is_stmt 1 view .LVU58
+ 376 002c FFF7FEFF 		bl	usb_ppp_host_cdc_idx
+ 377              	.LVL23:
+  58:USB_PPP/components/modem/modem_at.c ****     return true;
+ 378              		.loc 1 58 5 is_stmt 0 discriminator 1 view .LVU59
+ 379 0030 FFF7FEFF 		bl	tuh_cdc_write_flush
+ 380              	.LVL24:
+  59:USB_PPP/components/modem/modem_at.c **** }
+ 381              		.loc 1 59 5 is_stmt 1 view .LVU60
+ 382              	.L26:
+  60:USB_PPP/components/modem/modem_at.c **** 
+ 383              		.loc 1 60 1 is_stmt 0 view .LVU61
+ 384 0034 3046     		mov	r0, r6
+ 385 0036 70BD     		pop	{r4, r5, r6, pc}
+ 386              	.LVL25:
+ 387              	.L28:
+  52:USB_PPP/components/modem/modem_at.c ****         return false;
+ 388              		.loc 1 52 9 is_stmt 1 view .LVU62
+ 389 0038 044A     		ldr	r2, .L29+8
+ 390 003a 0349     		ldr	r1, .L29+4
+ 391 003c 0220     		movs	r0, #2
+ 392 003e FFF7FEFF 		bl	log_func
+ 393              	.LVL26:
+  53:USB_PPP/components/modem/modem_at.c ****     }
+ 394              		.loc 1 53 9 view .LVU63
+  53:USB_PPP/components/modem/modem_at.c ****     }
+ 395              		.loc 1 53 16 is_stmt 0 view .LVU64
+ 396 0042 F7E7     		b	.L26
+ 397              	.L30:
+ 398              		.align	2
+ 399              	.L29:
+ 400 0044 1C000000 		.word	.LC7
+ 401 0048 08000000 		.word	.LC1
+ 402 004c 00000000 		.word	.LC6
+ 403              		.cfi_endproc
+ 404              	.LFE125:
+ 406              		.section	.text.send_cmd,"ax",%progbits
+ 407              		.align	1
+ 408              		.syntax unified
+ 409              		.thumb
+ 410              		.thumb_func
+ 412              	send_cmd:
+ 413              	.LVL27:
+ 414              	.LFB127:
+  71:USB_PPP/components/modem/modem_at.c ****     modem_at_send(cmd);
+ 415              		.loc 1 71 39 is_stmt 1 view -0
+ 416              		.cfi_startproc
+ 417              		@ args = 0, pretend = 0, frame = 0
+ 418              		@ frame_needed = 0, uses_anonymous_args = 0
+  71:USB_PPP/components/modem/modem_at.c ****     modem_at_send(cmd);
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 11
+
+
+ 419              		.loc 1 71 39 is_stmt 0 view .LVU66
+ 420 0000 08B5     		push	{r3, lr}
+ 421              	.LCFI6:
+ 422              		.cfi_def_cfa_offset 8
+ 423              		.cfi_offset 3, -8
+ 424              		.cfi_offset 14, -4
+  72:USB_PPP/components/modem/modem_at.c **** }
+ 425              		.loc 1 72 5 is_stmt 1 view .LVU67
+ 426 0002 FFF7FEFF 		bl	modem_at_send
+ 427              	.LVL28:
+  73:USB_PPP/components/modem/modem_at.c **** 
+ 428              		.loc 1 73 1 is_stmt 0 view .LVU68
+ 429 0006 08BD     		pop	{r3, pc}
+ 430              		.cfi_endproc
+ 431              	.LFE127:
+ 433              		.section	.rodata.modem_at_task.str1.4,"aMS",%progbits,1
+ 434              		.align	2
+ 435              	.LC8:
+ 436 0000 7461736B 		.ascii	"task started, waiting for trigger\000"
+ 436      20737461 
+ 436      72746564 
+ 436      2C207761 
+ 436      6974696E 
+ 437 0022 0000     		.align	2
+ 438              	.LC9:
+ 439 0024 41542073 		.ascii	"AT sequence begin\000"
+ 439      65717565 
+ 439      6E636520 
+ 439      62656769 
+ 439      6E00
+ 440 0036 0000     		.align	2
+ 441              	.LC10:
+ 442 0038 41544530 		.ascii	"ATE0\015\012\000"
+ 442      0D0A00
+ 443 003f 00       		.align	2
+ 444              	.LC11:
+ 445 0040 4F4B00   		.ascii	"OK\000"
+ 446 0043 00       		.align	2
+ 447              	.LC12:
+ 448 0044 41544530 		.ascii	"ATE0 failed\000"
+ 448      20666169 
+ 448      6C656400 
+ 449              		.align	2
+ 450              	.LC13:
+ 451 0050 41542B43 		.ascii	"AT+CPIN?\015\012\000"
+ 451      50494E3F 
+ 451      0D0A00
+ 452 005b 00       		.align	2
+ 453              	.LC14:
+ 454 005c 52454144 		.ascii	"READY\000"
+ 454      5900
+ 455 0062 0000     		.align	2
+ 456              	.LC15:
+ 457 0064 53494D20 		.ascii	"SIM not ready\000"
+ 457      6E6F7420 
+ 457      72656164 
+ 457      7900
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 12
+
+
+ 458 0072 0000     		.align	2
+ 459              	.LC16:
+ 460 0074 41542B43 		.ascii	"AT+CSQ\015\012\000"
+ 460      53510D0A 
+ 460      00
+ 461 007d 000000   		.align	2
+ 462              	.LC17:
+ 463 0080 43535120 		.ascii	"CSQ failed\000"
+ 463      6661696C 
+ 463      656400
+ 464 008b 00       		.align	2
+ 465              	.LC18:
+ 466 008c 41542B43 		.ascii	"AT+CGATT=1\015\012\000"
+ 466      47415454 
+ 466      3D310D0A 
+ 466      00
+ 467 0099 000000   		.align	2
+ 468              	.LC19:
+ 469 009c 43474154 		.ascii	"CGATT failed\000"
+ 469      54206661 
+ 469      696C6564 
+ 469      00
+ 470 00a9 000000   		.align	2
+ 471              	.LC20:
+ 472 00ac 00       		.ascii	"\000"
+ 473 00ad 000000   		.align	2
+ 474              	.LC21:
+ 475 00b0 41542B43 		.ascii	"AT+CGDCONT=1,\"IP\",\"%s\"\015\012\000"
+ 475      4744434F 
+ 475      4E543D31 
+ 475      2C224950 
+ 475      222C2225 
+ 476 00c9 000000   		.align	2
+ 477              	.LC22:
+ 478 00cc 43474443 		.ascii	"CGDCONT failed\000"
+ 478      4F4E5420 
+ 478      6661696C 
+ 478      656400
+ 479 00db 00       		.align	2
+ 480              	.LC23:
+ 481 00dc 4154442A 		.ascii	"ATD*99#\015\012\000"
+ 481      3939230D 
+ 481      0A00
+ 482 00e6 0000     		.align	2
+ 483              	.LC24:
+ 484 00e8 434F4E4E 		.ascii	"CONNECT\000"
+ 484      45435400 
+ 485              		.align	2
+ 486              	.LC25:
+ 487 00f0 6469616C 		.ascii	"dial failed, no CONNECT\000"
+ 487      20666169 
+ 487      6C65642C 
+ 487      206E6F20 
+ 487      434F4E4E 
+ 488              		.align	2
+ 489              	.LC26:
+ 490 0108 50505020 		.ascii	"PPP ready\000"
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 13
+
+
+ 490      72656164 
+ 490      7900
+ 491              		.section	.text.modem_at_task,"ax",%progbits
+ 492              		.align	1
+ 493              		.global	modem_at_task
+ 494              		.syntax unified
+ 495              		.thumb
+ 496              		.thumb_func
+ 498              	modem_at_task:
+ 499              	.LVL29:
+ 500              	.LFB129:
+  93:USB_PPP/components/modem/modem_at.c **** 
+  94:USB_PPP/components/modem/modem_at.c **** void modem_at_task(void *arg) {
+ 501              		.loc 1 94 31 is_stmt 1 view -0
+ 502              		.cfi_startproc
+ 503              		@ Volatile: function does not return.
+ 504              		@ args = 0, pretend = 0, frame = 64
+ 505              		@ frame_needed = 0, uses_anonymous_args = 0
+ 506              		.loc 1 94 31 is_stmt 0 view .LVU70
+ 507 0000 00B5     		push	{lr}
+ 508              	.LCFI7:
+ 509              		.cfi_def_cfa_offset 4
+ 510              		.cfi_offset 14, -4
+ 511 0002 91B0     		sub	sp, sp, #68
+ 512              	.LCFI8:
+ 513              		.cfi_def_cfa_offset 72
+  95:USB_PPP/components/modem/modem_at.c ****     (void)arg;
+ 514              		.loc 1 95 5 is_stmt 1 view .LVU71
+  96:USB_PPP/components/modem/modem_at.c ****     log_info(TAG, "task started, waiting for trigger");
+ 515              		.loc 1 96 5 view .LVU72
+ 516 0004 544A     		ldr	r2, .L51
+ 517 0006 5549     		ldr	r1, .L51+4
+ 518 0008 0320     		movs	r0, #3
+ 519              	.LVL30:
+ 520              		.loc 1 96 5 is_stmt 0 view .LVU73
+ 521 000a FFF7FEFF 		bl	log_func
+ 522              	.LVL31:
+ 523 000e 07E0     		b	.L34
+ 524              	.L45:
+ 525              	.LBB2:
+  97:USB_PPP/components/modem/modem_at.c **** 
+  98:USB_PPP/components/modem/modem_at.c ****     for (;;) {
+  99:USB_PPP/components/modem/modem_at.c ****         osThreadFlagsWait(0x01, osFlagsWaitAny, osWaitForever);
+ 100:USB_PPP/components/modem/modem_at.c ****         log_info(TAG, "AT sequence begin");
+ 101:USB_PPP/components/modem/modem_at.c **** 
+ 102:USB_PPP/components/modem/modem_at.c ****         modem_state = MODEM_STATE_INIT;
+ 103:USB_PPP/components/modem/modem_at.c ****         send_cmd(MODEM_CMD_ATE0);
+ 104:USB_PPP/components/modem/modem_at.c ****         if (!wait_response(MODEM_RESP_OK, MODEM_AT_TIMEOUT_MS)) {
+ 105:USB_PPP/components/modem/modem_at.c ****             log_error(TAG, "ATE0 failed");
+ 526              		.loc 1 105 13 is_stmt 1 view .LVU74
+ 527 0010 534A     		ldr	r2, .L51+8
+ 528 0012 5249     		ldr	r1, .L51+4
+ 529 0014 0120     		movs	r0, #1
+ 530 0016 FFF7FEFF 		bl	log_func
+ 531              	.LVL32:
+ 106:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
+ 532              		.loc 1 106 13 view .LVU75
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 14
+
+
+ 533              		.loc 1 106 25 is_stmt 0 view .LVU76
+ 534 001a 524B     		ldr	r3, .L51+12
+ 535 001c 0922     		movs	r2, #9
+ 536 001e 1A70     		strb	r2, [r3]
+ 107:USB_PPP/components/modem/modem_at.c ****             continue;
+ 537              		.loc 1 107 13 is_stmt 1 view .LVU77
+ 538              	.L34:
+ 539              	.LBE2:
+  98:USB_PPP/components/modem/modem_at.c ****         osThreadFlagsWait(0x01, osFlagsWaitAny, osWaitForever);
+ 540              		.loc 1 98 5 view .LVU78
+ 541              	.LBB3:
+  99:USB_PPP/components/modem/modem_at.c ****         log_info(TAG, "AT sequence begin");
+ 542              		.loc 1 99 9 view .LVU79
+ 543 0020 4FF0FF32 		mov	r2, #-1
+ 544 0024 0021     		movs	r1, #0
+ 545 0026 0120     		movs	r0, #1
+ 546 0028 FFF7FEFF 		bl	osThreadFlagsWait
+ 547              	.LVL33:
+ 100:USB_PPP/components/modem/modem_at.c **** 
+ 548              		.loc 1 100 9 view .LVU80
+ 549 002c 4E4A     		ldr	r2, .L51+16
+ 550 002e 4B49     		ldr	r1, .L51+4
+ 551 0030 0320     		movs	r0, #3
+ 552 0032 FFF7FEFF 		bl	log_func
+ 553              	.LVL34:
+ 102:USB_PPP/components/modem/modem_at.c ****         send_cmd(MODEM_CMD_ATE0);
+ 554              		.loc 1 102 9 view .LVU81
+ 102:USB_PPP/components/modem/modem_at.c ****         send_cmd(MODEM_CMD_ATE0);
+ 555              		.loc 1 102 21 is_stmt 0 view .LVU82
+ 556 0036 4B4B     		ldr	r3, .L51+12
+ 557 0038 0122     		movs	r2, #1
+ 558 003a 1A70     		strb	r2, [r3]
+ 103:USB_PPP/components/modem/modem_at.c ****         if (!wait_response(MODEM_RESP_OK, MODEM_AT_TIMEOUT_MS)) {
+ 559              		.loc 1 103 9 is_stmt 1 view .LVU83
+ 560 003c 4B48     		ldr	r0, .L51+20
+ 561 003e FFF7FEFF 		bl	send_cmd
+ 562              	.LVL35:
+ 104:USB_PPP/components/modem/modem_at.c ****             log_error(TAG, "ATE0 failed");
+ 563              		.loc 1 104 9 view .LVU84
+ 104:USB_PPP/components/modem/modem_at.c ****             log_error(TAG, "ATE0 failed");
+ 564              		.loc 1 104 14 is_stmt 0 view .LVU85
+ 565 0042 40F6B831 		movw	r1, #3000
+ 566 0046 4A48     		ldr	r0, .L51+24
+ 567 0048 FFF7FEFF 		bl	wait_response
+ 568              	.LVL36:
+ 104:USB_PPP/components/modem/modem_at.c ****             log_error(TAG, "ATE0 failed");
+ 569              		.loc 1 104 12 discriminator 1 view .LVU86
+ 570 004c 0028     		cmp	r0, #0
+ 571 004e DFD0     		beq	.L45
+ 108:USB_PPP/components/modem/modem_at.c ****         }
+ 109:USB_PPP/components/modem/modem_at.c **** 
+ 110:USB_PPP/components/modem/modem_at.c ****         modem_state = MODEM_STATE_CHECK_SIM;
+ 572              		.loc 1 110 9 is_stmt 1 view .LVU87
+ 573              		.loc 1 110 21 is_stmt 0 view .LVU88
+ 574 0050 444B     		ldr	r3, .L51+12
+ 575 0052 0222     		movs	r2, #2
+ 576 0054 1A70     		strb	r2, [r3]
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 15
+
+
+ 111:USB_PPP/components/modem/modem_at.c ****         send_cmd(MODEM_CMD_CPIN);
+ 577              		.loc 1 111 9 is_stmt 1 view .LVU89
+ 578 0056 4748     		ldr	r0, .L51+28
+ 579 0058 FFF7FEFF 		bl	send_cmd
+ 580              	.LVL37:
+ 112:USB_PPP/components/modem/modem_at.c ****         if (!wait_response(MODEM_RESP_READY, MODEM_AT_TIMEOUT_MS)) {
+ 581              		.loc 1 112 9 view .LVU90
+ 582              		.loc 1 112 14 is_stmt 0 view .LVU91
+ 583 005c 40F6B831 		movw	r1, #3000
+ 584 0060 4548     		ldr	r0, .L51+32
+ 585 0062 FFF7FEFF 		bl	wait_response
+ 586              	.LVL38:
+ 587              		.loc 1 112 12 discriminator 1 view .LVU92
+ 588 0066 0028     		cmp	r0, #0
+ 589 0068 49D0     		beq	.L46
+ 113:USB_PPP/components/modem/modem_at.c ****             log_error(TAG, "SIM not ready");
+ 114:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
+ 115:USB_PPP/components/modem/modem_at.c ****             continue;
+ 116:USB_PPP/components/modem/modem_at.c ****         }
+ 117:USB_PPP/components/modem/modem_at.c **** 
+ 118:USB_PPP/components/modem/modem_at.c ****         modem_state = MODEM_STATE_CHECK_SIGNAL;
+ 590              		.loc 1 118 9 is_stmt 1 view .LVU93
+ 591              		.loc 1 118 21 is_stmt 0 view .LVU94
+ 592 006a 3E4B     		ldr	r3, .L51+12
+ 593 006c 0322     		movs	r2, #3
+ 594 006e 1A70     		strb	r2, [r3]
+ 119:USB_PPP/components/modem/modem_at.c ****         send_cmd(MODEM_CMD_CSQ);
+ 595              		.loc 1 119 9 is_stmt 1 view .LVU95
+ 596 0070 4248     		ldr	r0, .L51+36
+ 597 0072 FFF7FEFF 		bl	send_cmd
+ 598              	.LVL39:
+ 120:USB_PPP/components/modem/modem_at.c ****         if (!wait_response(MODEM_RESP_OK, MODEM_AT_TIMEOUT_MS)) {
+ 599              		.loc 1 120 9 view .LVU96
+ 600              		.loc 1 120 14 is_stmt 0 view .LVU97
+ 601 0076 40F6B831 		movw	r1, #3000
+ 602 007a 3D48     		ldr	r0, .L51+24
+ 603 007c FFF7FEFF 		bl	wait_response
+ 604              	.LVL40:
+ 605              		.loc 1 120 12 discriminator 1 view .LVU98
+ 606 0080 0028     		cmp	r0, #0
+ 607 0082 45D0     		beq	.L47
+ 121:USB_PPP/components/modem/modem_at.c ****             log_error(TAG, "CSQ failed");
+ 122:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
+ 123:USB_PPP/components/modem/modem_at.c ****             continue;
+ 124:USB_PPP/components/modem/modem_at.c ****         }
+ 125:USB_PPP/components/modem/modem_at.c **** 
+ 126:USB_PPP/components/modem/modem_at.c ****         modem_state = MODEM_STATE_ATTACH;
+ 608              		.loc 1 126 9 is_stmt 1 view .LVU99
+ 609              		.loc 1 126 21 is_stmt 0 view .LVU100
+ 610 0084 374B     		ldr	r3, .L51+12
+ 611 0086 0422     		movs	r2, #4
+ 612 0088 1A70     		strb	r2, [r3]
+ 127:USB_PPP/components/modem/modem_at.c ****         send_cmd(MODEM_CMD_CGATT);
+ 613              		.loc 1 127 9 is_stmt 1 view .LVU101
+ 614 008a 3D48     		ldr	r0, .L51+40
+ 615 008c FFF7FEFF 		bl	send_cmd
+ 616              	.LVL41:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 16
+
+
+ 128:USB_PPP/components/modem/modem_at.c ****         if (!wait_response(MODEM_RESP_OK, MODEM_AT_TIMEOUT_MS)) {
+ 617              		.loc 1 128 9 view .LVU102
+ 618              		.loc 1 128 14 is_stmt 0 view .LVU103
+ 619 0090 40F6B831 		movw	r1, #3000
+ 620 0094 3648     		ldr	r0, .L51+24
+ 621 0096 FFF7FEFF 		bl	wait_response
+ 622              	.LVL42:
+ 623              		.loc 1 128 12 discriminator 1 view .LVU104
+ 624 009a 0028     		cmp	r0, #0
+ 625 009c 41D0     		beq	.L48
+ 129:USB_PPP/components/modem/modem_at.c ****             log_error(TAG, "CGATT failed");
+ 130:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
+ 131:USB_PPP/components/modem/modem_at.c ****             continue;
+ 132:USB_PPP/components/modem/modem_at.c ****         }
+ 133:USB_PPP/components/modem/modem_at.c **** 
+ 134:USB_PPP/components/modem/modem_at.c ****         modem_state = MODEM_STATE_SET_APN;
+ 626              		.loc 1 134 9 is_stmt 1 view .LVU105
+ 627              		.loc 1 134 21 is_stmt 0 view .LVU106
+ 628 009e 314B     		ldr	r3, .L51+12
+ 629 00a0 0522     		movs	r2, #5
+ 630 00a2 1A70     		strb	r2, [r3]
+ 135:USB_PPP/components/modem/modem_at.c ****         char cgdcont_cmd[64];
+ 631              		.loc 1 135 9 is_stmt 1 view .LVU107
+ 136:USB_PPP/components/modem/modem_at.c ****         snprintf(cgdcont_cmd, sizeof(cgdcont_cmd), MODEM_CMD_CGDCONT, MODEM_APN);
+ 632              		.loc 1 136 9 view .LVU108
+ 633 00a4 374B     		ldr	r3, .L51+44
+ 634 00a6 384A     		ldr	r2, .L51+48
+ 635 00a8 4021     		movs	r1, #64
+ 636 00aa 6846     		mov	r0, sp
+ 637 00ac FFF7FEFF 		bl	snprintf
+ 638              	.LVL43:
+ 137:USB_PPP/components/modem/modem_at.c ****         send_cmd(cgdcont_cmd);
+ 639              		.loc 1 137 9 view .LVU109
+ 640 00b0 6846     		mov	r0, sp
+ 641 00b2 FFF7FEFF 		bl	send_cmd
+ 642              	.LVL44:
+ 138:USB_PPP/components/modem/modem_at.c ****         if (!wait_response(MODEM_RESP_OK, MODEM_AT_TIMEOUT_MS)) {
+ 643              		.loc 1 138 9 view .LVU110
+ 644              		.loc 1 138 14 is_stmt 0 view .LVU111
+ 645 00b6 40F6B831 		movw	r1, #3000
+ 646 00ba 2D48     		ldr	r0, .L51+24
+ 647 00bc FFF7FEFF 		bl	wait_response
+ 648              	.LVL45:
+ 649              		.loc 1 138 12 discriminator 1 view .LVU112
+ 650 00c0 0028     		cmp	r0, #0
+ 651 00c2 37D0     		beq	.L49
+ 139:USB_PPP/components/modem/modem_at.c ****             log_error(TAG, "CGDCONT failed");
+ 140:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
+ 141:USB_PPP/components/modem/modem_at.c ****             continue;
+ 142:USB_PPP/components/modem/modem_at.c ****         }
+ 143:USB_PPP/components/modem/modem_at.c **** 
+ 144:USB_PPP/components/modem/modem_at.c ****         modem_state = MODEM_STATE_DIAL;
+ 652              		.loc 1 144 9 is_stmt 1 view .LVU113
+ 653              		.loc 1 144 21 is_stmt 0 view .LVU114
+ 654 00c4 274B     		ldr	r3, .L51+12
+ 655 00c6 0622     		movs	r2, #6
+ 656 00c8 1A70     		strb	r2, [r3]
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 17
+
+
+ 145:USB_PPP/components/modem/modem_at.c ****         send_cmd(MODEM_CMD_DIAL);
+ 657              		.loc 1 145 9 is_stmt 1 view .LVU115
+ 658 00ca 3048     		ldr	r0, .L51+52
+ 659 00cc FFF7FEFF 		bl	send_cmd
+ 660              	.LVL46:
+ 146:USB_PPP/components/modem/modem_at.c ****         if (!wait_response(MODEM_RESP_CONNECT, MODEM_AT_TIMEOUT_MS * 3)) {
+ 661              		.loc 1 146 9 view .LVU116
+ 662              		.loc 1 146 14 is_stmt 0 view .LVU117
+ 663 00d0 42F22831 		movw	r1, #9000
+ 664 00d4 2E48     		ldr	r0, .L51+56
+ 665 00d6 FFF7FEFF 		bl	wait_response
+ 666              	.LVL47:
+ 667              		.loc 1 146 12 discriminator 1 view .LVU118
+ 668 00da 0028     		cmp	r0, #0
+ 669 00dc 33D0     		beq	.L50
+ 147:USB_PPP/components/modem/modem_at.c ****             log_error(TAG, "dial failed, no CONNECT");
+ 148:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
+ 149:USB_PPP/components/modem/modem_at.c ****             continue;
+ 150:USB_PPP/components/modem/modem_at.c ****         }
+ 151:USB_PPP/components/modem/modem_at.c **** 
+ 152:USB_PPP/components/modem/modem_at.c ****         modem_state = MODEM_STATE_PPP_READY;
+ 670              		.loc 1 152 9 is_stmt 1 view .LVU119
+ 671              		.loc 1 152 21 is_stmt 0 view .LVU120
+ 672 00de 214B     		ldr	r3, .L51+12
+ 673 00e0 0822     		movs	r2, #8
+ 674 00e2 1A70     		strb	r2, [r3]
+ 153:USB_PPP/components/modem/modem_at.c ****         log_info(TAG, "PPP ready");
+ 675              		.loc 1 153 9 is_stmt 1 view .LVU121
+ 676 00e4 2B4A     		ldr	r2, .L51+60
+ 677 00e6 1D49     		ldr	r1, .L51+4
+ 678 00e8 0320     		movs	r0, #3
+ 679 00ea FFF7FEFF 		bl	log_func
+ 680              	.LVL48:
+ 154:USB_PPP/components/modem/modem_at.c ****         if (ppp_ready_cb) {
+ 681              		.loc 1 154 9 view .LVU122
+ 682              		.loc 1 154 13 is_stmt 0 view .LVU123
+ 683 00ee 2A4B     		ldr	r3, .L51+64
+ 684 00f0 1B68     		ldr	r3, [r3]
+ 685              		.loc 1 154 12 view .LVU124
+ 686 00f2 03B1     		cbz	r3, .L42
+ 155:USB_PPP/components/modem/modem_at.c ****             ppp_ready_cb();
+ 687              		.loc 1 155 13 is_stmt 1 view .LVU125
+ 688 00f4 9847     		blx	r3
+ 689              	.LVL49:
+ 690              	.L42:
+ 156:USB_PPP/components/modem/modem_at.c ****         }
+ 157:USB_PPP/components/modem/modem_at.c **** 
+ 158:USB_PPP/components/modem/modem_at.c ****         osThreadSuspend(NULL);
+ 691              		.loc 1 158 9 view .LVU126
+ 692 00f6 0020     		movs	r0, #0
+ 693 00f8 FFF7FEFF 		bl	osThreadSuspend
+ 694              	.LVL50:
+ 695 00fc 90E7     		b	.L34
+ 696              	.L46:
+ 113:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
+ 697              		.loc 1 113 13 view .LVU127
+ 698 00fe 274A     		ldr	r2, .L51+68
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 18
+
+
+ 699 0100 1649     		ldr	r1, .L51+4
+ 700 0102 0120     		movs	r0, #1
+ 701 0104 FFF7FEFF 		bl	log_func
+ 702              	.LVL51:
+ 114:USB_PPP/components/modem/modem_at.c ****             continue;
+ 703              		.loc 1 114 13 view .LVU128
+ 114:USB_PPP/components/modem/modem_at.c ****             continue;
+ 704              		.loc 1 114 25 is_stmt 0 view .LVU129
+ 705 0108 164B     		ldr	r3, .L51+12
+ 706 010a 0922     		movs	r2, #9
+ 707 010c 1A70     		strb	r2, [r3]
+ 115:USB_PPP/components/modem/modem_at.c ****         }
+ 708              		.loc 1 115 13 is_stmt 1 view .LVU130
+ 709 010e 87E7     		b	.L34
+ 710              	.L47:
+ 121:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
+ 711              		.loc 1 121 13 view .LVU131
+ 712 0110 234A     		ldr	r2, .L51+72
+ 713 0112 1249     		ldr	r1, .L51+4
+ 714 0114 0120     		movs	r0, #1
+ 715 0116 FFF7FEFF 		bl	log_func
+ 716              	.LVL52:
+ 122:USB_PPP/components/modem/modem_at.c ****             continue;
+ 717              		.loc 1 122 13 view .LVU132
+ 122:USB_PPP/components/modem/modem_at.c ****             continue;
+ 718              		.loc 1 122 25 is_stmt 0 view .LVU133
+ 719 011a 124B     		ldr	r3, .L51+12
+ 720 011c 0922     		movs	r2, #9
+ 721 011e 1A70     		strb	r2, [r3]
+ 123:USB_PPP/components/modem/modem_at.c ****         }
+ 722              		.loc 1 123 13 is_stmt 1 view .LVU134
+ 723 0120 7EE7     		b	.L34
+ 724              	.L48:
+ 129:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
+ 725              		.loc 1 129 13 view .LVU135
+ 726 0122 204A     		ldr	r2, .L51+76
+ 727 0124 0D49     		ldr	r1, .L51+4
+ 728 0126 0120     		movs	r0, #1
+ 729 0128 FFF7FEFF 		bl	log_func
+ 730              	.LVL53:
+ 130:USB_PPP/components/modem/modem_at.c ****             continue;
+ 731              		.loc 1 130 13 view .LVU136
+ 130:USB_PPP/components/modem/modem_at.c ****             continue;
+ 732              		.loc 1 130 25 is_stmt 0 view .LVU137
+ 733 012c 0D4B     		ldr	r3, .L51+12
+ 734 012e 0922     		movs	r2, #9
+ 735 0130 1A70     		strb	r2, [r3]
+ 131:USB_PPP/components/modem/modem_at.c ****         }
+ 736              		.loc 1 131 13 is_stmt 1 view .LVU138
+ 737 0132 75E7     		b	.L34
+ 738              	.L49:
+ 139:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
+ 739              		.loc 1 139 13 view .LVU139
+ 740 0134 1C4A     		ldr	r2, .L51+80
+ 741 0136 0949     		ldr	r1, .L51+4
+ 742 0138 0120     		movs	r0, #1
+ 743 013a FFF7FEFF 		bl	log_func
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 19
+
+
+ 744              	.LVL54:
+ 140:USB_PPP/components/modem/modem_at.c ****             continue;
+ 745              		.loc 1 140 13 view .LVU140
+ 140:USB_PPP/components/modem/modem_at.c ****             continue;
+ 746              		.loc 1 140 25 is_stmt 0 view .LVU141
+ 747 013e 094B     		ldr	r3, .L51+12
+ 748 0140 0922     		movs	r2, #9
+ 749 0142 1A70     		strb	r2, [r3]
+ 141:USB_PPP/components/modem/modem_at.c ****         }
+ 750              		.loc 1 141 13 is_stmt 1 view .LVU142
+ 751 0144 6CE7     		b	.L34
+ 752              	.L50:
+ 147:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
+ 753              		.loc 1 147 13 view .LVU143
+ 754 0146 194A     		ldr	r2, .L51+84
+ 755 0148 0449     		ldr	r1, .L51+4
+ 756 014a 0120     		movs	r0, #1
+ 757 014c FFF7FEFF 		bl	log_func
+ 758              	.LVL55:
+ 148:USB_PPP/components/modem/modem_at.c ****             continue;
+ 759              		.loc 1 148 13 view .LVU144
+ 148:USB_PPP/components/modem/modem_at.c ****             continue;
+ 760              		.loc 1 148 25 is_stmt 0 view .LVU145
+ 761 0150 044B     		ldr	r3, .L51+12
+ 762 0152 0922     		movs	r2, #9
+ 763 0154 1A70     		strb	r2, [r3]
+ 149:USB_PPP/components/modem/modem_at.c ****         }
+ 764              		.loc 1 149 13 is_stmt 1 view .LVU146
+ 765 0156 63E7     		b	.L34
+ 766              	.L52:
+ 767              		.align	2
+ 768              	.L51:
+ 769 0158 00000000 		.word	.LC8
+ 770 015c 08000000 		.word	.LC1
+ 771 0160 44000000 		.word	.LC12
+ 772 0164 00000000 		.word	modem_state
+ 773 0168 24000000 		.word	.LC9
+ 774 016c 38000000 		.word	.LC10
+ 775 0170 40000000 		.word	.LC11
+ 776 0174 50000000 		.word	.LC13
+ 777 0178 5C000000 		.word	.LC14
+ 778 017c 74000000 		.word	.LC16
+ 779 0180 8C000000 		.word	.LC18
+ 780 0184 AC000000 		.word	.LC20
+ 781 0188 B0000000 		.word	.LC21
+ 782 018c DC000000 		.word	.LC23
+ 783 0190 E8000000 		.word	.LC24
+ 784 0194 08010000 		.word	.LC26
+ 785 0198 00000000 		.word	ppp_ready_cb
+ 786 019c 64000000 		.word	.LC15
+ 787 01a0 80000000 		.word	.LC17
+ 788 01a4 9C000000 		.word	.LC19
+ 789 01a8 CC000000 		.word	.LC22
+ 790 01ac F0000000 		.word	.LC25
+ 791              	.LBE3:
+ 792              		.cfi_endproc
+ 793              	.LFE129:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 20
+
+
+ 795              		.section	.text.modem_at_on_rx,"ax",%progbits
+ 796              		.align	1
+ 797              		.global	modem_at_on_rx
+ 798              		.syntax unified
+ 799              		.thumb
+ 800              		.thumb_func
+ 802              	modem_at_on_rx:
+ 803              	.LVL56:
+ 804              	.LFB126:
+  62:USB_PPP/components/modem/modem_at.c ****     modem_rx_msg_t msg;
+ 805              		.loc 1 62 56 view -0
+ 806              		.cfi_startproc
+ 807              		@ args = 0, pretend = 0, frame = 264
+ 808              		@ frame_needed = 0, uses_anonymous_args = 0
+  62:USB_PPP/components/modem/modem_at.c ****     modem_rx_msg_t msg;
+ 809              		.loc 1 62 56 is_stmt 0 view .LVU148
+ 810 0000 30B5     		push	{r4, r5, lr}
+ 811              	.LCFI9:
+ 812              		.cfi_def_cfa_offset 12
+ 813              		.cfi_offset 4, -12
+ 814              		.cfi_offset 5, -8
+ 815              		.cfi_offset 14, -4
+ 816 0002 C3B0     		sub	sp, sp, #268
+ 817              	.LCFI10:
+ 818              		.cfi_def_cfa_offset 280
+  63:USB_PPP/components/modem/modem_at.c ****     uint32_t copy_len = len < MODEM_AT_BUF_SIZE ? len : MODEM_AT_BUF_SIZE - 1;
+ 819              		.loc 1 63 5 is_stmt 1 view .LVU149
+  64:USB_PPP/components/modem/modem_at.c ****     memcpy(msg.data, data, copy_len);
+ 820              		.loc 1 64 5 view .LVU150
+  64:USB_PPP/components/modem/modem_at.c ****     memcpy(msg.data, data, copy_len);
+ 821              		.loc 1 64 14 is_stmt 0 view .LVU151
+ 822 0004 FF29     		cmp	r1, #255
+ 823 0006 28BF     		it	cs
+ 824 0008 FF21     		movcs	r1, #255
+ 825              	.LVL57:
+  64:USB_PPP/components/modem/modem_at.c ****     memcpy(msg.data, data, copy_len);
+ 826              		.loc 1 64 14 view .LVU152
+ 827 000a 0C46     		mov	r4, r1
+ 828              	.LVL58:
+  65:USB_PPP/components/modem/modem_at.c ****     msg.data[copy_len] = 0;
+ 829              		.loc 1 65 5 is_stmt 1 view .LVU153
+ 830 000c 01AD     		add	r5, sp, #4
+ 831 000e 0A46     		mov	r2, r1
+ 832 0010 0146     		mov	r1, r0
+ 833              	.LVL59:
+  65:USB_PPP/components/modem/modem_at.c ****     msg.data[copy_len] = 0;
+ 834              		.loc 1 65 5 is_stmt 0 view .LVU154
+ 835 0012 2846     		mov	r0, r5
+ 836              	.LVL60:
+  65:USB_PPP/components/modem/modem_at.c ****     msg.data[copy_len] = 0;
+ 837              		.loc 1 65 5 view .LVU155
+ 838 0014 FFF7FEFF 		bl	memcpy
+ 839              	.LVL61:
+  66:USB_PPP/components/modem/modem_at.c ****     msg.len = copy_len;
+ 840              		.loc 1 66 5 is_stmt 1 view .LVU156
+  66:USB_PPP/components/modem/modem_at.c ****     msg.len = copy_len;
+ 841              		.loc 1 66 24 is_stmt 0 view .LVU157
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 21
+
+
+ 842 0018 0022     		movs	r2, #0
+ 843 001a 2A55     		strb	r2, [r5, r4]
+  67:USB_PPP/components/modem/modem_at.c ****     osMessageQueuePut(modem_rx_queue, &msg, 0, 0);
+ 844              		.loc 1 67 5 is_stmt 1 view .LVU158
+  67:USB_PPP/components/modem/modem_at.c ****     osMessageQueuePut(modem_rx_queue, &msg, 0, 0);
+ 845              		.loc 1 67 13 is_stmt 0 view .LVU159
+ 846 001c 4194     		str	r4, [sp, #260]
+  68:USB_PPP/components/modem/modem_at.c **** }
+ 847              		.loc 1 68 5 is_stmt 1 view .LVU160
+ 848 001e 1346     		mov	r3, r2
+ 849 0020 2946     		mov	r1, r5
+ 850 0022 0348     		ldr	r0, .L55
+ 851 0024 0068     		ldr	r0, [r0]
+ 852 0026 FFF7FEFF 		bl	osMessageQueuePut
+ 853              	.LVL62:
+  69:USB_PPP/components/modem/modem_at.c **** 
+ 854              		.loc 1 69 1 is_stmt 0 view .LVU161
+ 855 002a 43B0     		add	sp, sp, #268
+ 856              	.LCFI11:
+ 857              		.cfi_def_cfa_offset 12
+ 858              		@ sp needed
+ 859 002c 30BD     		pop	{r4, r5, pc}
+ 860              	.LVL63:
+ 861              	.L56:
+  69:USB_PPP/components/modem/modem_at.c **** 
+ 862              		.loc 1 69 1 view .LVU162
+ 863 002e 00BF     		.align	2
+ 864              	.L55:
+ 865 0030 00000000 		.word	modem_rx_queue
+ 866              		.cfi_endproc
+ 867              	.LFE126:
+ 869              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 870              		.align	2
+ 871              	.LC27:
+ 872 0000 6D6F6465 		.ascii	"modem_at\000"
+ 872      6D5F6174 
+ 872      00
+ 873              		.section	.rodata.modem_task_attr,"a"
+ 874              		.align	2
+ 877              	modem_task_attr:
+ 878 0000 00000000 		.word	.LC27
+ 879 0004 00000000 		.space	16
+ 879      00000000 
+ 879      00000000 
+ 879      00000000 
+ 880 0014 00080000 		.word	2048
+ 881 0018 18000000 		.word	24
+ 882 001c 00000000 		.space	8
+ 882      00000000 
+ 883              		.section	.bss.ppp_ready_cb,"aw",%nobits
+ 884              		.align	2
+ 887              	ppp_ready_cb:
+ 888 0000 00000000 		.space	4
+ 889              		.section	.bss.modem_state,"aw",%nobits
+ 892              	modem_state:
+ 893 0000 00       		.space	1
+ 894              		.section	.bss.modem_rx_queue,"aw",%nobits
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 22
+
+
+ 895              		.align	2
+ 898              	modem_rx_queue:
+ 899 0000 00000000 		.space	4
+ 900              		.section	.bss.modem_task_handle,"aw",%nobits
+ 901              		.align	2
+ 904              	modem_task_handle:
+ 905 0000 00000000 		.space	4
+ 906              		.text
+ 907              	.Letext0:
+ 908              		.file 2 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 909              		.file 3 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 910              		.file 4 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/inc
+ 911              		.file 5 "Middlewares/Third_Party/CMSIS/RTOS2/Include/cmsis_os2.h"
+ 912              		.file 6 "USB_PPP/components/modem/modem_at.h"
+ 913              		.file 7 "USB_PPP/services/logger/logger.h"
+ 914              		.file 8 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 915              		.file 9 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 916              		.file 10 "USB_PPP/lib/tinyusb/src/class/cdc/cdc_host.h"
+ 917              		.file 11 "USB_PPP/components/usb_host/usb_ppp_host.h"
+ 918              		.file 12 "<built-in>"
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 23
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 modem_at.c
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:22     .rodata.wait_response.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:35     .text.wait_response:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:40     .text.wait_response:00000000 wait_response
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:142    .text.wait_response:00000060 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:898    .bss.modem_rx_queue:00000000 modem_rx_queue
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:151    .rodata.modem_at_init.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:155    .text.modem_at_init:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:161    .text.modem_at_init:00000000 modem_at_init
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:203    .text.modem_at_init:0000002c $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:877    .rodata.modem_task_attr:00000000 modem_task_attr
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:498    .text.modem_at_task:00000000 modem_at_task
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:904    .bss.modem_task_handle:00000000 modem_task_handle
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:213    .rodata.modem_at_start.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:217    .text.modem_at_start:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:223    .text.modem_at_start:00000000 modem_at_start
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:255    .text.modem_at_start:0000001c $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:892    .bss.modem_state:00000000 modem_state
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:263    .text.modem_at_get_state:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:269    .text.modem_at_get_state:00000000 modem_at_get_state
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:284    .text.modem_at_get_state:00000008 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:289    .text.modem_at_register_ppp_ready_cb:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:295    .text.modem_at_register_ppp_ready_cb:00000000 modem_at_register_ppp_ready_cb
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:312    .text.modem_at_register_ppp_ready_cb:00000008 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:887    .bss.ppp_ready_cb:00000000 ppp_ready_cb
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:317    .rodata.modem_at_send.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:324    .text.modem_at_send:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:330    .text.modem_at_send:00000000 modem_at_send
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:400    .text.modem_at_send:00000044 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:407    .text.send_cmd:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:412    .text.send_cmd:00000000 send_cmd
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:434    .rodata.modem_at_task.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:492    .text.modem_at_task:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:769    .text.modem_at_task:00000158 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:796    .text.modem_at_on_rx:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:802    .text.modem_at_on_rx:00000000 modem_at_on_rx
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:865    .text.modem_at_on_rx:00000030 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:870    .rodata.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:874    .rodata.modem_task_attr:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:884    .bss.ppp_ready_cb:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:893    .bss.modem_state:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:895    .bss.modem_rx_queue:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s:901    .bss.modem_task_handle:00000000 $d
+
+UNDEFINED SYMBOLS
+osMessageQueueGet
+log_func
+strstr
+osMessageQueueNew
+osThreadNew
+osThreadFlagsSet
+usb_ppp_host_cdc_mounted
+strlen
+usb_ppp_host_cdc_idx
+tuh_cdc_write
+tuh_cdc_write_flush
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccqcqWqr.s 			page 24
+
+
+osThreadFlagsWait
+snprintf
+osThreadSuspend
+memcpy
+osMessageQueuePut

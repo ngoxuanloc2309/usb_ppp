@@ -1,0 +1,463 @@
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s 			page 1
+
+
+   1              		.cpu cortex-m33
+   2              		.arch armv8-m.main
+   3              		.fpu fpv5-sp-d16
+   4              		.arch_extension dsp
+   5              		.eabi_attribute 27, 1
+   6              		.eabi_attribute 28, 1
+   7              		.eabi_attribute 20, 1
+   8              		.eabi_attribute 21, 1
+   9              		.eabi_attribute 23, 3
+  10              		.eabi_attribute 24, 1
+  11              		.eabi_attribute 25, 1
+  12              		.eabi_attribute 26, 1
+  13              		.eabi_attribute 30, 1
+  14              		.eabi_attribute 34, 1
+  15              		.eabi_attribute 18, 4
+  16              		.file	"usb.c"
+  17              		.text
+  18              	.Ltext0:
+  19              		.cfi_sections	.debug_frame
+  20              		.file 1 "Core/Src/usb.c"
+  21              		.section	.text.MX_USB_HCD_Init,"ax",%progbits
+  22              		.align	1
+  23              		.global	MX_USB_HCD_Init
+  24              		.syntax unified
+  25              		.thumb
+  26              		.thumb_func
+  28              	MX_USB_HCD_Init:
+  29              	.LFB160:
+   1:Core/Src/usb.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/usb.c **** /**
+   3:Core/Src/usb.c ****   ******************************************************************************
+   4:Core/Src/usb.c ****   * @file    usb.c
+   5:Core/Src/usb.c ****   * @brief   This file provides code for the configuration
+   6:Core/Src/usb.c ****   *          of the USB instances.
+   7:Core/Src/usb.c ****   ******************************************************************************
+   8:Core/Src/usb.c ****   * @attention
+   9:Core/Src/usb.c ****   *
+  10:Core/Src/usb.c ****   * Copyright (c) 2026 STMicroelectronics.
+  11:Core/Src/usb.c ****   * All rights reserved.
+  12:Core/Src/usb.c ****   *
+  13:Core/Src/usb.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  14:Core/Src/usb.c ****   * in the root directory of this software component.
+  15:Core/Src/usb.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  16:Core/Src/usb.c ****   *
+  17:Core/Src/usb.c ****   ******************************************************************************
+  18:Core/Src/usb.c ****   */
+  19:Core/Src/usb.c **** /* USER CODE END Header */
+  20:Core/Src/usb.c **** /* Includes ------------------------------------------------------------------*/
+  21:Core/Src/usb.c **** #include "usb.h"
+  22:Core/Src/usb.c **** 
+  23:Core/Src/usb.c **** /* USER CODE BEGIN 0 */
+  24:Core/Src/usb.c **** 
+  25:Core/Src/usb.c **** /* USER CODE END 0 */
+  26:Core/Src/usb.c **** 
+  27:Core/Src/usb.c **** HCD_HandleTypeDef hhcd_USB_DRD_FS;
+  28:Core/Src/usb.c **** 
+  29:Core/Src/usb.c **** /* USB init function */
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s 			page 2
+
+
+  30:Core/Src/usb.c **** 
+  31:Core/Src/usb.c **** void MX_USB_HCD_Init(void)
+  32:Core/Src/usb.c **** {
+  30              		.loc 1 32 1 view -0
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34 0000 08B5     		push	{r3, lr}
+  35              	.LCFI0:
+  36              		.cfi_def_cfa_offset 8
+  37              		.cfi_offset 3, -8
+  38              		.cfi_offset 14, -4
+  33:Core/Src/usb.c **** 
+  34:Core/Src/usb.c ****   /* USER CODE BEGIN USB_Init 0 */
+  35:Core/Src/usb.c **** 
+  36:Core/Src/usb.c ****   /* USER CODE END USB_Init 0 */
+  37:Core/Src/usb.c **** 
+  38:Core/Src/usb.c ****   /* USER CODE BEGIN USB_Init 1 */
+  39:Core/Src/usb.c **** 
+  40:Core/Src/usb.c ****   /* USER CODE END USB_Init 1 */
+  41:Core/Src/usb.c ****   hhcd_USB_DRD_FS.Instance = USB_DRD_FS;
+  39              		.loc 1 41 3 view .LVU1
+  40              		.loc 1 41 28 is_stmt 0 view .LVU2
+  41 0002 0B48     		ldr	r0, .L5
+  42 0004 0B4B     		ldr	r3, .L5+4
+  43 0006 0360     		str	r3, [r0]
+  42:Core/Src/usb.c ****   hhcd_USB_DRD_FS.Init.dev_endpoints = 8;
+  44              		.loc 1 42 3 is_stmt 1 view .LVU3
+  45              		.loc 1 42 38 is_stmt 0 view .LVU4
+  46 0008 0823     		movs	r3, #8
+  47 000a 0371     		strb	r3, [r0, #4]
+  43:Core/Src/usb.c ****   hhcd_USB_DRD_FS.Init.Host_channels = 8;
+  48              		.loc 1 43 3 is_stmt 1 view .LVU5
+  49              		.loc 1 43 38 is_stmt 0 view .LVU6
+  50 000c 4371     		strb	r3, [r0, #5]
+  44:Core/Src/usb.c ****   hhcd_USB_DRD_FS.Init.speed = USBD_FS_SPEED;
+  51              		.loc 1 44 3 is_stmt 1 view .LVU7
+  52              		.loc 1 44 30 is_stmt 0 view .LVU8
+  53 000e 0223     		movs	r3, #2
+  54 0010 C371     		strb	r3, [r0, #7]
+  45:Core/Src/usb.c ****   hhcd_USB_DRD_FS.Init.phy_itface = HCD_PHY_EMBEDDED;
+  55              		.loc 1 45 3 is_stmt 1 view .LVU9
+  56              		.loc 1 45 35 is_stmt 0 view .LVU10
+  57 0012 4372     		strb	r3, [r0, #9]
+  46:Core/Src/usb.c ****   hhcd_USB_DRD_FS.Init.Sof_enable = DISABLE;
+  58              		.loc 1 46 3 is_stmt 1 view .LVU11
+  59              		.loc 1 46 35 is_stmt 0 view .LVU12
+  60 0014 0023     		movs	r3, #0
+  61 0016 8372     		strb	r3, [r0, #10]
+  47:Core/Src/usb.c ****   hhcd_USB_DRD_FS.Init.low_power_enable = DISABLE;
+  62              		.loc 1 47 3 is_stmt 1 view .LVU13
+  63              		.loc 1 47 41 is_stmt 0 view .LVU14
+  64 0018 C372     		strb	r3, [r0, #11]
+  48:Core/Src/usb.c ****   hhcd_USB_DRD_FS.Init.vbus_sensing_enable = DISABLE;
+  65              		.loc 1 48 3 is_stmt 1 view .LVU15
+  66              		.loc 1 48 44 is_stmt 0 view .LVU16
+  67 001a 8373     		strb	r3, [r0, #14]
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s 			page 3
+
+
+  49:Core/Src/usb.c ****   hhcd_USB_DRD_FS.Init.bulk_doublebuffer_enable = DISABLE;
+  68              		.loc 1 49 3 is_stmt 1 view .LVU17
+  69              		.loc 1 49 49 is_stmt 0 view .LVU18
+  70 001c C373     		strb	r3, [r0, #15]
+  50:Core/Src/usb.c ****   hhcd_USB_DRD_FS.Init.iso_singlebuffer_enable = DISABLE;
+  71              		.loc 1 50 3 is_stmt 1 view .LVU19
+  72              		.loc 1 50 48 is_stmt 0 view .LVU20
+  73 001e 0374     		strb	r3, [r0, #16]
+  51:Core/Src/usb.c ****   if (HAL_HCD_Init(&hhcd_USB_DRD_FS) != HAL_OK)
+  74              		.loc 1 51 3 is_stmt 1 view .LVU21
+  75              		.loc 1 51 7 is_stmt 0 view .LVU22
+  76 0020 FFF7FEFF 		bl	HAL_HCD_Init
+  77              	.LVL0:
+  78              		.loc 1 51 6 discriminator 1 view .LVU23
+  79 0024 00B9     		cbnz	r0, .L4
+  80              	.L1:
+  52:Core/Src/usb.c ****   {
+  53:Core/Src/usb.c ****     Error_Handler();
+  54:Core/Src/usb.c ****   }
+  55:Core/Src/usb.c ****   /* USER CODE BEGIN USB_Init 2 */
+  56:Core/Src/usb.c **** 
+  57:Core/Src/usb.c ****   /* USER CODE END USB_Init 2 */
+  58:Core/Src/usb.c **** 
+  59:Core/Src/usb.c **** }
+  81              		.loc 1 59 1 view .LVU24
+  82 0026 08BD     		pop	{r3, pc}
+  83              	.L4:
+  53:Core/Src/usb.c ****   }
+  84              		.loc 1 53 5 is_stmt 1 view .LVU25
+  85 0028 FFF7FEFF 		bl	Error_Handler
+  86              	.LVL1:
+  87              		.loc 1 59 1 is_stmt 0 view .LVU26
+  88 002c FBE7     		b	.L1
+  89              	.L6:
+  90 002e 00BF     		.align	2
+  91              	.L5:
+  92 0030 00000000 		.word	hhcd_USB_DRD_FS
+  93 0034 00600140 		.word	1073831936
+  94              		.cfi_endproc
+  95              	.LFE160:
+  97              		.section	.text.HAL_HCD_MspInit,"ax",%progbits
+  98              		.align	1
+  99              		.global	HAL_HCD_MspInit
+ 100              		.syntax unified
+ 101              		.thumb
+ 102              		.thumb_func
+ 104              	HAL_HCD_MspInit:
+ 105              	.LVL2:
+ 106              	.LFB161:
+  60:Core/Src/usb.c **** 
+  61:Core/Src/usb.c **** void HAL_HCD_MspInit(HCD_HandleTypeDef* hcdHandle)
+  62:Core/Src/usb.c **** {
+ 107              		.loc 1 62 1 is_stmt 1 view -0
+ 108              		.cfi_startproc
+ 109              		@ args = 0, pretend = 0, frame = 272
+ 110              		@ frame_needed = 0, uses_anonymous_args = 0
+ 111              		.loc 1 62 1 is_stmt 0 view .LVU28
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s 			page 4
+
+
+ 112 0000 10B5     		push	{r4, lr}
+ 113              	.LCFI1:
+ 114              		.cfi_def_cfa_offset 8
+ 115              		.cfi_offset 4, -8
+ 116              		.cfi_offset 14, -4
+ 117 0002 C4B0     		sub	sp, sp, #272
+ 118              	.LCFI2:
+ 119              		.cfi_def_cfa_offset 280
+ 120 0004 0446     		mov	r4, r0
+  63:Core/Src/usb.c **** 
+  64:Core/Src/usb.c ****   RCC_PeriphCLKInitTypeDef PeriphClkInitStruct = {0};
+ 121              		.loc 1 64 3 is_stmt 1 view .LVU29
+ 122              		.loc 1 64 28 is_stmt 0 view .LVU30
+ 123 0006 4FF48472 		mov	r2, #264
+ 124 000a 0021     		movs	r1, #0
+ 125 000c 02A8     		add	r0, sp, #8
+ 126              	.LVL3:
+ 127              		.loc 1 64 28 view .LVU31
+ 128 000e FFF7FEFF 		bl	memset
+ 129              	.LVL4:
+  65:Core/Src/usb.c ****   if(hcdHandle->Instance==USB_DRD_FS)
+ 130              		.loc 1 65 3 is_stmt 1 view .LVU32
+ 131              		.loc 1 65 15 is_stmt 0 view .LVU33
+ 132 0012 2268     		ldr	r2, [r4]
+ 133              		.loc 1 65 5 view .LVU34
+ 134 0014 144B     		ldr	r3, .L13
+ 135 0016 9A42     		cmp	r2, r3
+ 136 0018 01D0     		beq	.L11
+ 137              	.L7:
+  66:Core/Src/usb.c ****   {
+  67:Core/Src/usb.c ****   /* USER CODE BEGIN USB_DRD_FS_MspInit 0 */
+  68:Core/Src/usb.c **** 
+  69:Core/Src/usb.c ****   /* USER CODE END USB_DRD_FS_MspInit 0 */
+  70:Core/Src/usb.c **** 
+  71:Core/Src/usb.c ****   /** Initializes the peripherals clock
+  72:Core/Src/usb.c ****   */
+  73:Core/Src/usb.c ****     PeriphClkInitStruct.PeriphClockSelection = RCC_PERIPHCLK_USB;
+  74:Core/Src/usb.c ****     PeriphClkInitStruct.UsbClockSelection = RCC_USBCLKSOURCE_HSI48;
+  75:Core/Src/usb.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+  76:Core/Src/usb.c ****     {
+  77:Core/Src/usb.c ****       Error_Handler();
+  78:Core/Src/usb.c ****     }
+  79:Core/Src/usb.c **** 
+  80:Core/Src/usb.c ****     /* Enable VDDUSB */
+  81:Core/Src/usb.c ****     HAL_PWREx_EnableVddUSB();
+  82:Core/Src/usb.c ****     /* USB_DRD_FS clock enable */
+  83:Core/Src/usb.c ****     __HAL_RCC_USB_CLK_ENABLE();
+  84:Core/Src/usb.c **** 
+  85:Core/Src/usb.c ****     /* USB_DRD_FS interrupt Init */
+  86:Core/Src/usb.c ****     HAL_NVIC_SetPriority(USB_DRD_FS_IRQn, 5, 0);
+  87:Core/Src/usb.c ****     HAL_NVIC_EnableIRQ(USB_DRD_FS_IRQn);
+  88:Core/Src/usb.c ****   /* USER CODE BEGIN USB_DRD_FS_MspInit 1 */
+  89:Core/Src/usb.c **** 
+  90:Core/Src/usb.c ****   /* USER CODE END USB_DRD_FS_MspInit 1 */
+  91:Core/Src/usb.c ****   }
+  92:Core/Src/usb.c **** }
+ 138              		.loc 1 92 1 view .LVU35
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s 			page 5
+
+
+ 139 001a 44B0     		add	sp, sp, #272
+ 140              	.LCFI3:
+ 141              		.cfi_remember_state
+ 142              		.cfi_def_cfa_offset 8
+ 143              		@ sp needed
+ 144 001c 10BD     		pop	{r4, pc}
+ 145              	.LVL5:
+ 146              	.L11:
+ 147              	.LCFI4:
+ 148              		.cfi_restore_state
+  73:Core/Src/usb.c ****     PeriphClkInitStruct.UsbClockSelection = RCC_USBCLKSOURCE_HSI48;
+ 149              		.loc 1 73 5 is_stmt 1 view .LVU36
+  73:Core/Src/usb.c ****     PeriphClkInitStruct.UsbClockSelection = RCC_USBCLKSOURCE_HSI48;
+ 150              		.loc 1 73 46 is_stmt 0 view .LVU37
+ 151 001e 0022     		movs	r2, #0
+ 152 0020 1023     		movs	r3, #16
+ 153 0022 CDE90223 		strd	r2, [sp, #8]
+  74:Core/Src/usb.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+ 154              		.loc 1 74 5 is_stmt 1 view .LVU38
+  74:Core/Src/usb.c ****     if (HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) != HAL_OK)
+ 155              		.loc 1 74 43 is_stmt 0 view .LVU39
+ 156 0026 3023     		movs	r3, #48
+ 157 0028 4293     		str	r3, [sp, #264]
+  75:Core/Src/usb.c ****     {
+ 158              		.loc 1 75 5 is_stmt 1 view .LVU40
+  75:Core/Src/usb.c ****     {
+ 159              		.loc 1 75 9 is_stmt 0 view .LVU41
+ 160 002a 02A8     		add	r0, sp, #8
+ 161 002c FFF7FEFF 		bl	HAL_RCCEx_PeriphCLKConfig
+ 162              	.LVL6:
+  75:Core/Src/usb.c ****     {
+ 163              		.loc 1 75 8 discriminator 1 view .LVU42
+ 164 0030 B8B9     		cbnz	r0, .L12
+ 165              	.L9:
+  81:Core/Src/usb.c ****     /* USB_DRD_FS clock enable */
+ 166              		.loc 1 81 5 is_stmt 1 view .LVU43
+ 167 0032 FFF7FEFF 		bl	HAL_PWREx_EnableVddUSB
+ 168              	.LVL7:
+  83:Core/Src/usb.c **** 
+ 169              		.loc 1 83 5 view .LVU44
+ 170              	.LBB2:
+  83:Core/Src/usb.c **** 
+ 171              		.loc 1 83 5 view .LVU45
+  83:Core/Src/usb.c **** 
+ 172              		.loc 1 83 5 view .LVU46
+ 173 0036 0D4B     		ldr	r3, .L13+4
+ 174 0038 D3F8A420 		ldr	r2, [r3, #164]
+ 175 003c 42F08072 		orr	r2, r2, #16777216
+ 176 0040 C3F8A420 		str	r2, [r3, #164]
+  83:Core/Src/usb.c **** 
+ 177              		.loc 1 83 5 view .LVU47
+ 178 0044 D3F8A430 		ldr	r3, [r3, #164]
+ 179 0048 03F08073 		and	r3, r3, #16777216
+ 180 004c 0193     		str	r3, [sp, #4]
+  83:Core/Src/usb.c **** 
+ 181              		.loc 1 83 5 view .LVU48
+ 182 004e 019B     		ldr	r3, [sp, #4]
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s 			page 6
+
+
+ 183              	.LBE2:
+  83:Core/Src/usb.c **** 
+ 184              		.loc 1 83 5 view .LVU49
+  86:Core/Src/usb.c ****     HAL_NVIC_EnableIRQ(USB_DRD_FS_IRQn);
+ 185              		.loc 1 86 5 view .LVU50
+ 186 0050 0022     		movs	r2, #0
+ 187 0052 0521     		movs	r1, #5
+ 188 0054 4A20     		movs	r0, #74
+ 189 0056 FFF7FEFF 		bl	HAL_NVIC_SetPriority
+ 190              	.LVL8:
+  87:Core/Src/usb.c ****   /* USER CODE BEGIN USB_DRD_FS_MspInit 1 */
+ 191              		.loc 1 87 5 view .LVU51
+ 192 005a 4A20     		movs	r0, #74
+ 193 005c FFF7FEFF 		bl	HAL_NVIC_EnableIRQ
+ 194              	.LVL9:
+ 195              		.loc 1 92 1 is_stmt 0 view .LVU52
+ 196 0060 DBE7     		b	.L7
+ 197              	.L12:
+  77:Core/Src/usb.c ****     }
+ 198              		.loc 1 77 7 is_stmt 1 view .LVU53
+ 199 0062 FFF7FEFF 		bl	Error_Handler
+ 200              	.LVL10:
+ 201 0066 E4E7     		b	.L9
+ 202              	.L14:
+ 203              		.align	2
+ 204              	.L13:
+ 205 0068 00600140 		.word	1073831936
+ 206 006c 000C0244 		.word	1140984832
+ 207              		.cfi_endproc
+ 208              	.LFE161:
+ 210              		.section	.text.HAL_HCD_MspDeInit,"ax",%progbits
+ 211              		.align	1
+ 212              		.global	HAL_HCD_MspDeInit
+ 213              		.syntax unified
+ 214              		.thumb
+ 215              		.thumb_func
+ 217              	HAL_HCD_MspDeInit:
+ 218              	.LVL11:
+ 219              	.LFB162:
+  93:Core/Src/usb.c **** 
+  94:Core/Src/usb.c **** void HAL_HCD_MspDeInit(HCD_HandleTypeDef* hcdHandle)
+  95:Core/Src/usb.c **** {
+ 220              		.loc 1 95 1 view -0
+ 221              		.cfi_startproc
+ 222              		@ args = 0, pretend = 0, frame = 0
+ 223              		@ frame_needed = 0, uses_anonymous_args = 0
+ 224              		.loc 1 95 1 is_stmt 0 view .LVU55
+ 225 0000 08B5     		push	{r3, lr}
+ 226              	.LCFI5:
+ 227              		.cfi_def_cfa_offset 8
+ 228              		.cfi_offset 3, -8
+ 229              		.cfi_offset 14, -4
+  96:Core/Src/usb.c **** 
+  97:Core/Src/usb.c ****   if(hcdHandle->Instance==USB_DRD_FS)
+ 230              		.loc 1 97 3 is_stmt 1 view .LVU56
+ 231              		.loc 1 97 15 is_stmt 0 view .LVU57
+ 232 0002 0268     		ldr	r2, [r0]
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s 			page 7
+
+
+ 233              		.loc 1 97 5 view .LVU58
+ 234 0004 074B     		ldr	r3, .L19
+ 235 0006 9A42     		cmp	r2, r3
+ 236 0008 00D0     		beq	.L18
+ 237              	.LVL12:
+ 238              	.L15:
+  98:Core/Src/usb.c ****   {
+  99:Core/Src/usb.c ****   /* USER CODE BEGIN USB_DRD_FS_MspDeInit 0 */
+ 100:Core/Src/usb.c **** 
+ 101:Core/Src/usb.c ****   /* USER CODE END USB_DRD_FS_MspDeInit 0 */
+ 102:Core/Src/usb.c ****     /* Peripheral clock disable */
+ 103:Core/Src/usb.c ****     __HAL_RCC_USB_CLK_DISABLE();
+ 104:Core/Src/usb.c **** 
+ 105:Core/Src/usb.c ****     /* USB_DRD_FS interrupt Deinit */
+ 106:Core/Src/usb.c ****     HAL_NVIC_DisableIRQ(USB_DRD_FS_IRQn);
+ 107:Core/Src/usb.c ****   /* USER CODE BEGIN USB_DRD_FS_MspDeInit 1 */
+ 108:Core/Src/usb.c **** 
+ 109:Core/Src/usb.c ****   /* USER CODE END USB_DRD_FS_MspDeInit 1 */
+ 110:Core/Src/usb.c ****   }
+ 111:Core/Src/usb.c **** }
+ 239              		.loc 1 111 1 view .LVU59
+ 240 000a 08BD     		pop	{r3, pc}
+ 241              	.LVL13:
+ 242              	.L18:
+ 103:Core/Src/usb.c **** 
+ 243              		.loc 1 103 5 is_stmt 1 view .LVU60
+ 244 000c 064A     		ldr	r2, .L19+4
+ 245 000e D2F8A430 		ldr	r3, [r2, #164]
+ 246 0012 23F08073 		bic	r3, r3, #16777216
+ 247 0016 C2F8A430 		str	r3, [r2, #164]
+ 106:Core/Src/usb.c ****   /* USER CODE BEGIN USB_DRD_FS_MspDeInit 1 */
+ 248              		.loc 1 106 5 view .LVU61
+ 249 001a 4A20     		movs	r0, #74
+ 250              	.LVL14:
+ 106:Core/Src/usb.c ****   /* USER CODE BEGIN USB_DRD_FS_MspDeInit 1 */
+ 251              		.loc 1 106 5 is_stmt 0 view .LVU62
+ 252 001c FFF7FEFF 		bl	HAL_NVIC_DisableIRQ
+ 253              	.LVL15:
+ 254              		.loc 1 111 1 view .LVU63
+ 255 0020 F3E7     		b	.L15
+ 256              	.L20:
+ 257 0022 00BF     		.align	2
+ 258              	.L19:
+ 259 0024 00600140 		.word	1073831936
+ 260 0028 000C0244 		.word	1140984832
+ 261              		.cfi_endproc
+ 262              	.LFE162:
+ 264              		.global	hhcd_USB_DRD_FS
+ 265              		.section	.bss.hhcd_USB_DRD_FS,"aw",%nobits
+ 266              		.align	2
+ 269              	hhcd_USB_DRD_FS:
+ 270 0000 00000000 		.space	868
+ 270      00000000 
+ 270      00000000 
+ 270      00000000 
+ 270      00000000 
+ 271              		.text
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s 			page 8
+
+
+ 272              	.Letext0:
+ 273              		.file 2 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 274              		.file 3 "Drivers/CMSIS/Device/ST/STM32H5xx/Include/stm32h563xx.h"
+ 275              		.file 4 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 276              		.file 5 "Drivers/CMSIS/Device/ST/STM32H5xx/Include/stm32h5xx.h"
+ 277              		.file 6 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_def.h"
+ 278              		.file 7 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_rcc_ex.h"
+ 279              		.file 8 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_ll_usb.h"
+ 280              		.file 9 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_hcd.h"
+ 281              		.file 10 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_cortex.h"
+ 282              		.file 11 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_pwr_ex.h"
+ 283              		.file 12 "Core/Inc/main.h"
+ 284              		.file 13 "Core/Inc/usb.h"
+ 285              		.file 14 "<built-in>"
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s 			page 9
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 usb.c
+C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s:22     .text.MX_USB_HCD_Init:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s:28     .text.MX_USB_HCD_Init:00000000 MX_USB_HCD_Init
+C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s:92     .text.MX_USB_HCD_Init:00000030 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s:269    .bss.hhcd_USB_DRD_FS:00000000 hhcd_USB_DRD_FS
+C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s:98     .text.HAL_HCD_MspInit:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s:104    .text.HAL_HCD_MspInit:00000000 HAL_HCD_MspInit
+C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s:205    .text.HAL_HCD_MspInit:00000068 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s:211    .text.HAL_HCD_MspDeInit:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s:217    .text.HAL_HCD_MspDeInit:00000000 HAL_HCD_MspDeInit
+C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s:259    .text.HAL_HCD_MspDeInit:00000024 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccPAt77b.s:266    .bss.hhcd_USB_DRD_FS:00000000 $d
+
+UNDEFINED SYMBOLS
+HAL_HCD_Init
+Error_Handler
+memset
+HAL_RCCEx_PeriphCLKConfig
+HAL_PWREx_EnableVddUSB
+HAL_NVIC_SetPriority
+HAL_NVIC_EnableIRQ
+HAL_NVIC_DisableIRQ

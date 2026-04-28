@@ -1,0 +1,2217 @@
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 1
+
+
+   1              		.cpu cortex-m33
+   2              		.arch armv8-m.main
+   3              		.fpu fpv5-sp-d16
+   4              		.arch_extension dsp
+   5              		.eabi_attribute 27, 1
+   6              		.eabi_attribute 28, 1
+   7              		.eabi_attribute 20, 1
+   8              		.eabi_attribute 21, 1
+   9              		.eabi_attribute 23, 3
+  10              		.eabi_attribute 24, 1
+  11              		.eabi_attribute 25, 1
+  12              		.eabi_attribute 26, 1
+  13              		.eabi_attribute 30, 1
+  14              		.eabi_attribute 34, 1
+  15              		.eabi_attribute 18, 4
+  16              		.file	"heap_4.c"
+  17              		.text
+  18              	.Ltext0:
+  19              		.cfi_sections	.debug_frame
+  20              		.file 1 "Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c"
+  21              		.section	.text.prvHeapInit,"ax",%progbits
+  22              		.align	1
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	prvHeapInit:
+  28              	.LFB7:
+   1:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*
+   2:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * FreeRTOS Kernel V11.2.0
+   3:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * Copyright (C) 2021 Amazon.com, Inc. or its affiliates. All Rights Reserved.
+   4:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  *
+   5:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * SPDX-License-Identifier: MIT
+   6:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  *
+   7:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * Permission is hereby granted, free of charge, to any person obtaining a copy of
+   8:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * this software and associated documentation files (the "Software"), to deal in
+   9:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * the Software without restriction, including without limitation the rights to
+  10:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * use, copy, modify, merge, publish, distribute, sublicense, and/or sell copies of
+  11:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * the Software, and to permit persons to whom the Software is furnished to do so,
+  12:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * subject to the following conditions:
+  13:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  *
+  14:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * The above copyright notice and this permission notice shall be included in all
+  15:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * copies or substantial portions of the Software.
+  16:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  *
+  17:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  18:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS
+  19:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR
+  20:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER
+  21:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN
+  22:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+  23:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  *
+  24:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * https://www.FreeRTOS.org
+  25:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * https://github.com/FreeRTOS
+  26:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  *
+  27:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  */
+  28:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  29:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*
+  30:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * A sample implementation of pvPortMalloc() and vPortFree() that combines
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 2
+
+
+  31:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * (coalescences) adjacent memory blocks as they are freed, and in so doing
+  32:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * limits memory fragmentation.
+  33:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  *
+  34:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * See heap_1.c, heap_2.c and heap_3.c for alternative implementations, and the
+  35:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * memory management pages of https://www.FreeRTOS.org for more information.
+  36:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  */
+  37:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #include <stdlib.h>
+  38:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #include <string.h>
+  39:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  40:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Defining MPU_WRAPPERS_INCLUDED_FROM_API_FILE prevents task.h from redefining
+  41:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * all the API functions to use the MPU wrappers.  That should only be done when
+  42:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * task.h is included from an application file. */
+  43:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define MPU_WRAPPERS_INCLUDED_FROM_API_FILE
+  44:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  45:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #include "FreeRTOS.h"
+  46:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #include "task.h"
+  47:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  48:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #undef MPU_WRAPPERS_INCLUDED_FROM_API_FILE
+  49:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  50:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #if ( configSUPPORT_DYNAMIC_ALLOCATION == 0 )
+  51:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     #error This file must not be used if configSUPPORT_DYNAMIC_ALLOCATION is 0
+  52:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #endif
+  53:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  54:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #ifndef configHEAP_CLEAR_MEMORY_ON_FREE
+  55:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     #define configHEAP_CLEAR_MEMORY_ON_FREE    0
+  56:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #endif
+  57:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  58:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Block sizes must not get too small. */
+  59:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapMINIMUM_BLOCK_SIZE    ( ( size_t ) ( xHeapStructSize << 1 ) )
+  60:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  61:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Assumes 8bit bytes! */
+  62:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapBITS_PER_BYTE         ( ( size_t ) 8 )
+  63:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  64:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Max value that fits in a size_t type. */
+  65:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapSIZE_MAX              ( ~( ( size_t ) 0 ) )
+  66:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  67:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Check if multiplying a and b will result in overflow. */
+  68:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapMULTIPLY_WILL_OVERFLOW( a, b )     ( ( ( a ) > 0 ) && ( ( b ) > ( heapSIZE_MAX / ( a ) 
+  69:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  70:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Check if adding a and b will result in overflow. */
+  71:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapADD_WILL_OVERFLOW( a, b )          ( ( a ) > ( heapSIZE_MAX - ( b ) ) )
+  72:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  73:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Check if the subtraction operation ( a - b ) will result in underflow. */
+  74:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapSUBTRACT_WILL_UNDERFLOW( a, b )    ( ( a ) < ( b ) )
+  75:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  76:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* MSB of the xBlockSize member of an BlockLink_t structure is used to track
+  77:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * the allocation status of a block.  When MSB of the xBlockSize member of
+  78:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * an BlockLink_t structure is set then the block belongs to the application.
+  79:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * When the bit is free the block is still part of the free heap space. */
+  80:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapBLOCK_ALLOCATED_BITMASK    ( ( ( size_t ) 1 ) << ( ( sizeof( size_t ) * heapBITS_PER_BY
+  81:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapBLOCK_SIZE_IS_VALID( xBlockSize )    ( ( ( xBlockSize ) & heapBLOCK_ALLOCATED_BITMASK )
+  82:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapBLOCK_IS_ALLOCATED( pxBlock )        ( ( ( pxBlock->xBlockSize ) & heapBLOCK_ALLOCATED_
+  83:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapALLOCATE_BLOCK( pxBlock )            ( ( pxBlock->xBlockSize ) |= heapBLOCK_ALLOCATED_B
+  84:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapFREE_BLOCK( pxBlock )                ( ( pxBlock->xBlockSize ) &= ~heapBLOCK_ALLOCATED_
+  85:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  86:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+  87:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 3
+
+
+  88:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Allocate the memory for the heap. */
+  89:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #if ( configAPPLICATION_ALLOCATED_HEAP == 1 )
+  90:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  91:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* The application writer has already defined the array used for the RTOS
+  92:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * heap - probably so it can be placed in a special segment or address. */
+  93:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     extern uint8_t ucHeap[ configTOTAL_HEAP_SIZE ];
+  94:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #else
+  95:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     PRIVILEGED_DATA static uint8_t ucHeap[ configTOTAL_HEAP_SIZE ];
+  96:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #endif /* configAPPLICATION_ALLOCATED_HEAP */
+  97:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+  98:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Define the linked list structure.  This is used to link free blocks in order
+  99:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * of their memory address. */
+ 100:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** typedef struct A_BLOCK_LINK
+ 101:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+ 102:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     struct A_BLOCK_LINK * pxNextFreeBlock; /**< The next free block in the list. */
+ 103:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     size_t xBlockSize;                     /**< The size of the free block. */
+ 104:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** } BlockLink_t;
+ 105:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 106:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Setting configENABLE_HEAP_PROTECTOR to 1 enables heap block pointers
+ 107:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * protection using an application supplied canary value to catch heap
+ 108:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * corruption should a heap buffer overflow occur.
+ 109:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  */
+ 110:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #if ( configENABLE_HEAP_PROTECTOR == 1 )
+ 111:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 112:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /**
+ 113:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * @brief Application provided function to get a random value to be used as canary.
+ 114:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  *
+ 115:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * @param pxHeapCanary [out] Output parameter to return the canary value.
+ 116:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  */
+ 117:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     extern void vApplicationGetRandomHeapCanary( portPOINTER_SIZE_TYPE * pxHeapCanary );
+ 118:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 119:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Canary value for protecting internal heap pointers. */
+ 120:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     PRIVILEGED_DATA static portPOINTER_SIZE_TYPE xHeapCanary;
+ 121:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 122:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Macro to load/store BlockLink_t pointers to memory. By XORing the
+ 123:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * pointers with a random canary value, heap overflows will result
+ 124:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * in randomly unpredictable pointer values which will be caught by
+ 125:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * heapVALIDATE_BLOCK_POINTER assert. */
+ 126:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     #define heapPROTECT_BLOCK_POINTER( pxBlock )    ( ( BlockLink_t * ) ( ( ( portPOINTER_SIZE_TYPE
+ 127:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #else
+ 128:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 129:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     #define heapPROTECT_BLOCK_POINTER( pxBlock )    ( pxBlock )
+ 130:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 131:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #endif /* configENABLE_HEAP_PROTECTOR */
+ 132:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 133:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Assert that a heap block pointer is within the heap bounds. */
+ 134:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** #define heapVALIDATE_BLOCK_POINTER( pxBlock )                          \
+ 135:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     configASSERT( ( ( uint8_t * ) ( pxBlock ) >= &( ucHeap[ 0 ] ) ) && \
+ 136:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                   ( ( uint8_t * ) ( pxBlock ) <= &( ucHeap[ configTOTAL_HEAP_SIZE - 1 ] ) ) )
+ 137:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 138:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 139:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 140:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*
+ 141:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * Inserts a block of memory that is being freed into the correct position in
+ 142:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * the list of free memory blocks.  The block being freed will be merged with
+ 143:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * the block in front it and/or the block behind it if the memory blocks are
+ 144:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * adjacent to each other.
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 4
+
+
+ 145:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  */
+ 146:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** static void prvInsertBlockIntoFreeList( BlockLink_t * pxBlockToInsert ) PRIVILEGED_FUNCTION;
+ 147:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 148:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*
+ 149:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * Called automatically to setup the required heap structures the first time
+ 150:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * pvPortMalloc() is called.
+ 151:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  */
+ 152:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** static void prvHeapInit( void ) PRIVILEGED_FUNCTION;
+ 153:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 154:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 155:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 156:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* The size of the structure placed at the beginning of each allocated memory
+ 157:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * block must by correctly byte aligned. */
+ 158:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** static const size_t xHeapStructSize = ( sizeof( BlockLink_t ) + ( ( size_t ) ( portBYTE_ALIGNMENT -
+ 159:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 160:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Create a couple of list links to mark the start and end of the list. */
+ 161:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** PRIVILEGED_DATA static BlockLink_t xStart;
+ 162:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** PRIVILEGED_DATA static BlockLink_t * pxEnd = NULL;
+ 163:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 164:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /* Keeps track of the number of calls to allocate and free memory as well as the
+ 165:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * number of free bytes remaining, but says nothing about fragmentation. */
+ 166:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** PRIVILEGED_DATA static size_t xFreeBytesRemaining = ( size_t ) 0U;
+ 167:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** PRIVILEGED_DATA static size_t xMinimumEverFreeBytesRemaining = ( size_t ) 0U;
+ 168:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** PRIVILEGED_DATA static size_t xNumberOfSuccessfulAllocations = ( size_t ) 0U;
+ 169:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** PRIVILEGED_DATA static size_t xNumberOfSuccessfulFrees = ( size_t ) 0U;
+ 170:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 171:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 172:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 173:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** void * pvPortMalloc( size_t xWantedSize )
+ 174:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+ 175:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxBlock;
+ 176:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxPreviousBlock;
+ 177:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxNewBlockLink;
+ 178:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     void * pvReturn = NULL;
+ 179:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     size_t xAdditionalRequiredSize;
+ 180:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     size_t xAllocatedBlockSize = 0;
+ 181:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 182:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     if( xWantedSize > 0 )
+ 183:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 184:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         /* The wanted size must be increased so it can contain a BlockLink_t
+ 185:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****          * structure in addition to the requested amount of bytes. */
+ 186:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         if( heapADD_WILL_OVERFLOW( xWantedSize, xHeapStructSize ) == 0 )
+ 187:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 188:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             xWantedSize += xHeapStructSize;
+ 189:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 190:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             /* Ensure that blocks are always aligned to the required number
+ 191:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****              * of bytes. */
+ 192:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             if( ( xWantedSize & portBYTE_ALIGNMENT_MASK ) != 0x00 )
+ 193:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 194:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 /* Byte alignment required. */
+ 195:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 xAdditionalRequiredSize = portBYTE_ALIGNMENT - ( xWantedSize & portBYTE_ALIGNMENT_M
+ 196:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 197:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 if( heapADD_WILL_OVERFLOW( xWantedSize, xAdditionalRequiredSize ) == 0 )
+ 198:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 199:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xWantedSize += xAdditionalRequiredSize;
+ 200:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 201:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 else
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 5
+
+
+ 202:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 203:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xWantedSize = 0;
+ 204:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 205:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             }
+ 206:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             else
+ 207:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 208:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 mtCOVERAGE_TEST_MARKER();
+ 209:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             }
+ 210:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 211:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         else
+ 212:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 213:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             xWantedSize = 0;
+ 214:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 215:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 216:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     else
+ 217:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 218:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         mtCOVERAGE_TEST_MARKER();
+ 219:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 220:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 221:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     vTaskSuspendAll();
+ 222:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 223:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         /* If this is the first call to malloc then the heap will require
+ 224:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****          * initialisation to setup the list of free blocks. */
+ 225:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         if( pxEnd == NULL )
+ 226:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 227:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             prvHeapInit();
+ 228:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 229:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         else
+ 230:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 231:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             mtCOVERAGE_TEST_MARKER();
+ 232:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 233:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 234:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         /* Check the block size we are trying to allocate is not so large that the
+ 235:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****          * top bit is set.  The top bit of the block size member of the BlockLink_t
+ 236:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****          * structure is used to determine who owns the block - the application or
+ 237:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****          * the kernel, so it must be free. */
+ 238:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         if( heapBLOCK_SIZE_IS_VALID( xWantedSize ) != 0 )
+ 239:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 240:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             if( ( xWantedSize > 0 ) && ( xWantedSize <= xFreeBytesRemaining ) )
+ 241:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 242:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 /* Traverse the list from the start (lowest address) block until
+ 243:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                  * one of adequate size is found. */
+ 244:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 pxPreviousBlock = &xStart;
+ 245:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 pxBlock = heapPROTECT_BLOCK_POINTER( xStart.pxNextFreeBlock );
+ 246:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 heapVALIDATE_BLOCK_POINTER( pxBlock );
+ 247:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 248:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 while( ( pxBlock->xBlockSize < xWantedSize ) && ( pxBlock->pxNextFreeBlock != heapP
+ 249:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 250:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     pxPreviousBlock = pxBlock;
+ 251:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     pxBlock = heapPROTECT_BLOCK_POINTER( pxBlock->pxNextFreeBlock );
+ 252:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     heapVALIDATE_BLOCK_POINTER( pxBlock );
+ 253:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 254:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 255:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 /* If the end marker was reached then a block of adequate size
+ 256:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                  * was not found. */
+ 257:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 if( pxBlock != pxEnd )
+ 258:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 6
+
+
+ 259:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     /* Return the memory space pointed to - jumping over the
+ 260:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                      * BlockLink_t structure at its start. */
+ 261:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     pvReturn = ( void * ) ( ( ( uint8_t * ) heapPROTECT_BLOCK_POINTER( pxPreviousBl
+ 262:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     heapVALIDATE_BLOCK_POINTER( pvReturn );
+ 263:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 264:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     /* This block is being returned for use so must be taken out
+ 265:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                      * of the list of free blocks. */
+ 266:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     pxPreviousBlock->pxNextFreeBlock = pxBlock->pxNextFreeBlock;
+ 267:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 268:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     /* If the block is larger than required it can be split into
+ 269:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                      * two. */
+ 270:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     configASSERT( heapSUBTRACT_WILL_UNDERFLOW( pxBlock->xBlockSize, xWantedSize ) =
+ 271:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 272:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     if( ( pxBlock->xBlockSize - xWantedSize ) > heapMINIMUM_BLOCK_SIZE )
+ 273:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     {
+ 274:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         /* This block is to be split into two.  Create a new
+ 275:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                          * block following the number of bytes requested. The void
+ 276:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                          * cast is used to prevent byte alignment warnings from the
+ 277:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                          * compiler. */
+ 278:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         pxNewBlockLink = ( void * ) ( ( ( uint8_t * ) pxBlock ) + xWantedSize );
+ 279:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         configASSERT( ( ( ( size_t ) pxNewBlockLink ) & portBYTE_ALIGNMENT_MASK ) =
+ 280:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 281:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         /* Calculate the sizes of two blocks split from the
+ 282:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                          * single block. */
+ 283:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         pxNewBlockLink->xBlockSize = pxBlock->xBlockSize - xWantedSize;
+ 284:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         pxBlock->xBlockSize = xWantedSize;
+ 285:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 286:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         /* Insert the new block into the list of free blocks. */
+ 287:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         pxNewBlockLink->pxNextFreeBlock = pxPreviousBlock->pxNextFreeBlock;
+ 288:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         pxPreviousBlock->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxNewBlockLin
+ 289:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     }
+ 290:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     else
+ 291:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     {
+ 292:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         mtCOVERAGE_TEST_MARKER();
+ 293:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     }
+ 294:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 295:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xFreeBytesRemaining -= pxBlock->xBlockSize;
+ 296:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 297:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     if( xFreeBytesRemaining < xMinimumEverFreeBytesRemaining )
+ 298:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     {
+ 299:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         xMinimumEverFreeBytesRemaining = xFreeBytesRemaining;
+ 300:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     }
+ 301:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     else
+ 302:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     {
+ 303:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         mtCOVERAGE_TEST_MARKER();
+ 304:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     }
+ 305:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 306:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xAllocatedBlockSize = pxBlock->xBlockSize;
+ 307:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 308:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     /* The block is being returned - it is allocated and owned
+ 309:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                      * by the application and has no "next" block. */
+ 310:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     heapALLOCATE_BLOCK( pxBlock );
+ 311:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     pxBlock->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( NULL );
+ 312:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xNumberOfSuccessfulAllocations++;
+ 313:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 314:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 else
+ 315:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 7
+
+
+ 316:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     mtCOVERAGE_TEST_MARKER();
+ 317:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 318:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             }
+ 319:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             else
+ 320:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 321:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 mtCOVERAGE_TEST_MARKER();
+ 322:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             }
+ 323:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 324:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         else
+ 325:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 326:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             mtCOVERAGE_TEST_MARKER();
+ 327:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 328:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 329:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         traceMALLOC( pvReturn, xAllocatedBlockSize );
+ 330:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 331:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         /* Prevent compiler warnings when trace macros are not used. */
+ 332:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         ( void ) xAllocatedBlockSize;
+ 333:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 334:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     ( void ) xTaskResumeAll();
+ 335:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 336:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     #if ( configUSE_MALLOC_FAILED_HOOK == 1 )
+ 337:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 338:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         if( pvReturn == NULL )
+ 339:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 340:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             vApplicationMallocFailedHook();
+ 341:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 342:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         else
+ 343:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 344:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             mtCOVERAGE_TEST_MARKER();
+ 345:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 346:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 347:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     #endif /* if ( configUSE_MALLOC_FAILED_HOOK == 1 ) */
+ 348:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 349:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     configASSERT( ( ( ( size_t ) pvReturn ) & ( size_t ) portBYTE_ALIGNMENT_MASK ) == 0 );
+ 350:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     return pvReturn;
+ 351:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 352:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 353:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 354:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** void vPortFree( void * pv )
+ 355:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+ 356:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     uint8_t * puc = ( uint8_t * ) pv;
+ 357:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxLink;
+ 358:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 359:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     if( pv != NULL )
+ 360:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 361:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         /* The memory being freed will have an BlockLink_t structure immediately
+ 362:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****          * before it. */
+ 363:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         puc -= xHeapStructSize;
+ 364:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 365:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         /* This casting is to keep the compiler from issuing warnings. */
+ 366:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxLink = ( void * ) puc;
+ 367:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 368:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         heapVALIDATE_BLOCK_POINTER( pxLink );
+ 369:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( heapBLOCK_IS_ALLOCATED( pxLink ) != 0 );
+ 370:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( pxLink->pxNextFreeBlock == heapPROTECT_BLOCK_POINTER( NULL ) );
+ 371:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 372:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         if( heapBLOCK_IS_ALLOCATED( pxLink ) != 0 )
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 8
+
+
+ 373:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 374:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             if( pxLink->pxNextFreeBlock == heapPROTECT_BLOCK_POINTER( NULL ) )
+ 375:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 376:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 /* The block is being returned to the heap - it is no longer
+ 377:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                  * allocated. */
+ 378:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 heapFREE_BLOCK( pxLink );
+ 379:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 #if ( configHEAP_CLEAR_MEMORY_ON_FREE == 1 )
+ 380:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 381:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     /* Check for underflow as this can occur if xBlockSize is
+ 382:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                      * overwritten in a heap block. */
+ 383:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     if( heapSUBTRACT_WILL_UNDERFLOW( pxLink->xBlockSize, xHeapStructSize ) == 0 )
+ 384:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     {
+ 385:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         ( void ) memset( puc + xHeapStructSize, 0, pxLink->xBlockSize - xHeapStruct
+ 386:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     }
+ 387:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 388:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 #endif
+ 389:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 390:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 vTaskSuspendAll();
+ 391:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 392:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     /* Add this block to the list of free blocks. */
+ 393:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xFreeBytesRemaining += pxLink->xBlockSize;
+ 394:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     traceFREE( pv, pxLink->xBlockSize );
+ 395:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     prvInsertBlockIntoFreeList( ( ( BlockLink_t * ) pxLink ) );
+ 396:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xNumberOfSuccessfulFrees++;
+ 397:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 398:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 ( void ) xTaskResumeAll();
+ 399:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             }
+ 400:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             else
+ 401:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 402:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 mtCOVERAGE_TEST_MARKER();
+ 403:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             }
+ 404:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 405:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         else
+ 406:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 407:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             mtCOVERAGE_TEST_MARKER();
+ 408:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 409:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 410:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 411:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 412:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 413:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** size_t xPortGetFreeHeapSize( void )
+ 414:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+ 415:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     return xFreeBytesRemaining;
+ 416:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 417:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 418:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 419:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** size_t xPortGetMinimumEverFreeHeapSize( void )
+ 420:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+ 421:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     return xMinimumEverFreeBytesRemaining;
+ 422:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 423:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 424:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 425:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** void xPortResetHeapMinimumEverFreeHeapSize( void )
+ 426:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+ 427:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     xMinimumEverFreeBytesRemaining = xFreeBytesRemaining;
+ 428:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 429:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 9
+
+
+ 430:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 431:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** void vPortInitialiseBlocks( void )
+ 432:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+ 433:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     /* This just exists to keep the linker quiet. */
+ 434:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 435:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 436:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 437:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** void * pvPortCalloc( size_t xNum,
+ 438:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                      size_t xSize )
+ 439:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+ 440:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     void * pv = NULL;
+ 441:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 442:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     if( heapMULTIPLY_WILL_OVERFLOW( xNum, xSize ) == 0 )
+ 443:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 444:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pv = pvPortMalloc( xNum * xSize );
+ 445:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 446:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         if( pv != NULL )
+ 447:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 448:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             ( void ) memset( pv, 0, xNum * xSize );
+ 449:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 450:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 451:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 452:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     return pv;
+ 453:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 454:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 455:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 456:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** static void prvHeapInit( void ) /* PRIVILEGED_FUNCTION */
+ 457:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+  29              		.loc 1 457 1 view -0
+  30              		.cfi_startproc
+  31              		@ args = 0, pretend = 0, frame = 0
+  32              		@ frame_needed = 0, uses_anonymous_args = 0
+  33              		@ link register save eliminated.
+ 458:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxFirstFreeBlock;
+  34              		.loc 1 458 5 view .LVU1
+ 459:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     portPOINTER_SIZE_TYPE uxStartAddress, uxEndAddress;
+  35              		.loc 1 459 5 view .LVU2
+ 460:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     size_t xTotalHeapSize = configTOTAL_HEAP_SIZE;
+  36              		.loc 1 460 5 view .LVU3
+  37              	.LVL0:
+ 461:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 462:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     /* Ensure the heap starts on a correctly aligned boundary. */
+ 463:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     uxStartAddress = ( portPOINTER_SIZE_TYPE ) ucHeap;
+  38              		.loc 1 463 5 view .LVU4
+  39              		.loc 1 463 20 is_stmt 0 view .LVU5
+  40 0000 104A     		ldr	r2, .L4
+  41              	.LVL1:
+ 464:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 465:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     if( ( uxStartAddress & portBYTE_ALIGNMENT_MASK ) != 0 )
+  42              		.loc 1 465 5 is_stmt 1 view .LVU6
+  43              		.loc 1 465 7 is_stmt 0 view .LVU7
+  44 0002 12F0070F 		tst	r2, #7
+  45 0006 1AD0     		beq	.L3
+ 466:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 467:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         uxStartAddress += ( portBYTE_ALIGNMENT - 1 );
+  46              		.loc 1 467 9 is_stmt 1 view .LVU8
+  47              		.loc 1 467 24 is_stmt 0 view .LVU9
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 10
+
+
+  48 0008 D11D     		adds	r1, r2, #7
+  49              	.LVL2:
+ 468:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         uxStartAddress &= ~( ( portPOINTER_SIZE_TYPE ) portBYTE_ALIGNMENT_MASK );
+  50              		.loc 1 468 9 is_stmt 1 view .LVU10
+  51              		.loc 1 468 24 is_stmt 0 view .LVU11
+  52 000a 21F00701 		bic	r1, r1, #7
+  53              	.LVL3:
+ 469:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         xTotalHeapSize -= ( size_t ) ( uxStartAddress - ( portPOINTER_SIZE_TYPE ) ucHeap );
+  54              		.loc 1 469 9 is_stmt 1 view .LVU12
+  55              		.loc 1 469 24 is_stmt 0 view .LVU13
+  56 000e C1F58233 		rsb	r3, r1, #66560
+  57 0012 1344     		add	r3, r3, r2
+  58              	.LVL4:
+ 468:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         uxStartAddress &= ~( ( portPOINTER_SIZE_TYPE ) portBYTE_ALIGNMENT_MASK );
+  59              		.loc 1 468 24 view .LVU14
+  60 0014 0A46     		mov	r2, r1
+  61              	.LVL5:
+  62              	.L2:
+ 470:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 471:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 472:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     #if ( configENABLE_HEAP_PROTECTOR == 1 )
+ 473:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 474:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         vApplicationGetRandomHeapCanary( &( xHeapCanary ) );
+ 475:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 476:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     #endif
+ 477:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 478:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     /* xStart is used to hold a pointer to the first item in the list of free
+ 479:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****      * blocks.  The void cast is used to prevent compiler warnings. */
+ 480:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     xStart.pxNextFreeBlock = ( void * ) heapPROTECT_BLOCK_POINTER( uxStartAddress );
+  63              		.loc 1 480 5 is_stmt 1 view .LVU15
+  64              		.loc 1 480 28 is_stmt 0 view .LVU16
+  65 0016 0C48     		ldr	r0, .L4+4
+  66 0018 0260     		str	r2, [r0]
+ 481:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     xStart.xBlockSize = ( size_t ) 0;
+  67              		.loc 1 481 5 is_stmt 1 view .LVU17
+  68              		.loc 1 481 23 is_stmt 0 view .LVU18
+  69 001a 0021     		movs	r1, #0
+  70 001c 4160     		str	r1, [r0, #4]
+ 482:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 483:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     /* pxEnd is used to mark the end of the list of free blocks and is inserted
+ 484:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****      * at the end of the heap space. */
+ 485:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     uxEndAddress = uxStartAddress + ( portPOINTER_SIZE_TYPE ) xTotalHeapSize;
+  71              		.loc 1 485 5 is_stmt 1 view .LVU19
+  72              		.loc 1 485 18 is_stmt 0 view .LVU20
+  73 001e 1344     		add	r3, r3, r2
+  74              	.LVL6:
+ 486:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     uxEndAddress -= ( portPOINTER_SIZE_TYPE ) xHeapStructSize;
+  75              		.loc 1 486 5 is_stmt 1 view .LVU21
+  76              		.loc 1 486 18 is_stmt 0 view .LVU22
+  77 0020 083B     		subs	r3, r3, #8
+  78              	.LVL7:
+ 487:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     uxEndAddress &= ~( ( portPOINTER_SIZE_TYPE ) portBYTE_ALIGNMENT_MASK );
+  79              		.loc 1 487 5 is_stmt 1 view .LVU23
+  80              		.loc 1 487 18 is_stmt 0 view .LVU24
+  81 0022 23F00703 		bic	r3, r3, #7
+  82              	.LVL8:
+ 488:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     pxEnd = ( BlockLink_t * ) uxEndAddress;
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 11
+
+
+  83              		.loc 1 488 5 is_stmt 1 view .LVU25
+  84              		.loc 1 488 11 is_stmt 0 view .LVU26
+  85 0026 0948     		ldr	r0, .L4+8
+  86 0028 0360     		str	r3, [r0]
+ 489:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     pxEnd->xBlockSize = 0;
+  87              		.loc 1 489 5 is_stmt 1 view .LVU27
+  88              		.loc 1 489 23 is_stmt 0 view .LVU28
+  89 002a 5960     		str	r1, [r3, #4]
+ 490:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     pxEnd->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( NULL );
+  90              		.loc 1 490 5 is_stmt 1 view .LVU29
+  91              		.loc 1 490 28 is_stmt 0 view .LVU30
+  92 002c 1960     		str	r1, [r3]
+ 491:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 492:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     /* To start with there is a single free block that is sized to take up the
+ 493:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****      * entire heap space, minus the space taken by pxEnd. */
+ 494:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     pxFirstFreeBlock = ( BlockLink_t * ) uxStartAddress;
+  93              		.loc 1 494 5 is_stmt 1 view .LVU31
+  94              	.LVL9:
+ 495:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     pxFirstFreeBlock->xBlockSize = ( size_t ) ( uxEndAddress - ( portPOINTER_SIZE_TYPE ) pxFirstFre
+  95              		.loc 1 495 5 view .LVU32
+  96              		.loc 1 495 62 is_stmt 0 view .LVU33
+  97 002e 991A     		subs	r1, r3, r2
+  98              		.loc 1 495 34 view .LVU34
+  99 0030 5160     		str	r1, [r2, #4]
+ 496:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     pxFirstFreeBlock->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxEnd );
+ 100              		.loc 1 496 5 is_stmt 1 view .LVU35
+ 101              		.loc 1 496 39 is_stmt 0 view .LVU36
+ 102 0032 1360     		str	r3, [r2]
+ 497:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 498:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     /* Only one block exists - and it covers the entire usable heap space. */
+ 499:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     xMinimumEverFreeBytesRemaining = pxFirstFreeBlock->xBlockSize;
+ 103              		.loc 1 499 5 is_stmt 1 view .LVU37
+ 104              		.loc 1 499 36 is_stmt 0 view .LVU38
+ 105 0034 064B     		ldr	r3, .L4+12
+ 106              	.LVL10:
+ 107              		.loc 1 499 36 view .LVU39
+ 108 0036 1960     		str	r1, [r3]
+ 500:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     xFreeBytesRemaining = pxFirstFreeBlock->xBlockSize;
+ 109              		.loc 1 500 5 is_stmt 1 view .LVU40
+ 110              		.loc 1 500 25 is_stmt 0 view .LVU41
+ 111 0038 064B     		ldr	r3, .L4+16
+ 112 003a 1960     		str	r1, [r3]
+ 501:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 113              		.loc 1 501 1 view .LVU42
+ 114 003c 7047     		bx	lr
+ 115              	.LVL11:
+ 116              	.L3:
+ 460:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 117              		.loc 1 460 12 view .LVU43
+ 118 003e 4FF48233 		mov	r3, #66560
+ 119 0042 E8E7     		b	.L2
+ 120              	.L5:
+ 121              		.align	2
+ 122              	.L4:
+ 123 0044 00000000 		.word	ucHeap
+ 124 0048 00000000 		.word	xStart
+ 125 004c 00000000 		.word	pxEnd
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 12
+
+
+ 126 0050 00000000 		.word	xMinimumEverFreeBytesRemaining
+ 127 0054 00000000 		.word	xFreeBytesRemaining
+ 128              		.cfi_endproc
+ 129              	.LFE7:
+ 131              		.section	.text.prvInsertBlockIntoFreeList,"ax",%progbits
+ 132              		.align	1
+ 133              		.syntax unified
+ 134              		.thumb
+ 135              		.thumb_func
+ 137              	prvInsertBlockIntoFreeList:
+ 138              	.LVL12:
+ 139              	.LFB8:
+ 502:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 503:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 504:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** static void prvInsertBlockIntoFreeList( BlockLink_t * pxBlockToInsert ) /* PRIVILEGED_FUNCTION */
+ 505:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+ 140              		.loc 1 505 1 is_stmt 1 view -0
+ 141              		.cfi_startproc
+ 142              		@ args = 0, pretend = 0, frame = 0
+ 143              		@ frame_needed = 0, uses_anonymous_args = 0
+ 144              		.loc 1 505 1 is_stmt 0 view .LVU45
+ 145 0000 10B5     		push	{r4, lr}
+ 146              	.LCFI0:
+ 147              		.cfi_def_cfa_offset 8
+ 148              		.cfi_offset 4, -8
+ 149              		.cfi_offset 14, -4
+ 506:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxIterator;
+ 150              		.loc 1 506 5 is_stmt 1 view .LVU46
+ 507:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     uint8_t * puc;
+ 151              		.loc 1 507 5 view .LVU47
+ 508:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 509:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     /* Iterate through the list until a block is found that has a higher address
+ 510:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****      * than the block being inserted. */
+ 511:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     for( pxIterator = &xStart; heapPROTECT_BLOCK_POINTER( pxIterator->pxNextFreeBlock ) < pxBlockTo
+ 152              		.loc 1 511 5 view .LVU48
+ 153              	.LVL13:
+ 154              		.loc 1 511 21 is_stmt 0 view .LVU49
+ 155 0002 194B     		ldr	r3, .L19
+ 156              	.LVL14:
+ 157              	.L7:
+ 158              		.loc 1 511 89 is_stmt 1 discriminator 1 view .LVU50
+ 159 0004 1946     		mov	r1, r3
+ 160              		.loc 1 511 32 is_stmt 0 discriminator 1 view .LVU51
+ 161 0006 1B68     		ldr	r3, [r3]
+ 162              	.LVL15:
+ 163              		.loc 1 511 89 discriminator 1 view .LVU52
+ 164 0008 8342     		cmp	r3, r0
+ 165 000a FBD3     		bcc	.L7
+ 512:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 513:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         /* Nothing to do here, just iterate to the right position. */
+ 514:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 515:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 516:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     if( pxIterator != &xStart )
+ 166              		.loc 1 516 5 is_stmt 1 view .LVU53
+ 167              		.loc 1 516 7 is_stmt 0 view .LVU54
+ 168 000c 164A     		ldr	r2, .L19
+ 169 000e 9142     		cmp	r1, r2
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 13
+
+
+ 170 0010 08D0     		beq	.L8
+ 517:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 518:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         heapVALIDATE_BLOCK_POINTER( pxIterator );
+ 171              		.loc 1 518 9 is_stmt 1 view .LVU55
+ 172 0012 164A     		ldr	r2, .L19+4
+ 173 0014 9142     		cmp	r1, r2
+ 174 0016 02D3     		bcc	.L9
+ 175              		.loc 1 518 9 is_stmt 0 discriminator 1 view .LVU56
+ 176 0018 154A     		ldr	r2, .L19+8
+ 177 001a 9142     		cmp	r1, r2
+ 178 001c 02D9     		bls	.L8
+ 179              	.L9:
+ 180              		.loc 1 518 9 is_stmt 1 discriminator 7 view .LVU57
+ 181 001e FFF7FEFF 		bl	ulSetInterruptMask
+ 182              	.LVL16:
+ 183              	.L10:
+ 184              		.loc 1 518 9 discriminator 9 view .LVU58
+ 185              		.loc 1 518 9 discriminator 9 view .LVU59
+ 186 0022 FEE7     		b	.L10
+ 187              	.LVL17:
+ 188              	.L8:
+ 189              		.loc 1 518 49 discriminator 8 view .LVU60
+ 519:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 520:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 521:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     /* Do the block being inserted, and the block it is being inserted after
+ 522:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****      * make a contiguous block of memory? */
+ 523:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     puc = ( uint8_t * ) pxIterator;
+ 190              		.loc 1 523 5 view .LVU61
+ 524:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 525:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     if( ( puc + pxIterator->xBlockSize ) == ( uint8_t * ) pxBlockToInsert )
+ 191              		.loc 1 525 5 view .LVU62
+ 192              		.loc 1 525 27 is_stmt 0 view .LVU63
+ 193 0024 4A68     		ldr	r2, [r1, #4]
+ 194              		.loc 1 525 15 view .LVU64
+ 195 0026 01EB020C 		add	ip, r1, r2
+ 196              		.loc 1 525 7 view .LVU65
+ 197 002a 8445     		cmp	ip, r0
+ 198 002c 09D0     		beq	.L17
+ 199              	.L11:
+ 526:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 527:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxIterator->xBlockSize += pxBlockToInsert->xBlockSize;
+ 528:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxBlockToInsert = pxIterator;
+ 529:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 530:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     else
+ 531:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 532:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         mtCOVERAGE_TEST_MARKER();
+ 200              		.loc 1 532 33 is_stmt 1 view .LVU66
+ 533:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 534:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 535:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     /* Do the block being inserted, and the block it is being inserted before
+ 536:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****      * make a contiguous block of memory? */
+ 537:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     puc = ( uint8_t * ) pxBlockToInsert;
+ 201              		.loc 1 537 5 view .LVU67
+ 202              	.LVL18:
+ 538:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 539:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     if( ( puc + pxBlockToInsert->xBlockSize ) == ( uint8_t * ) heapPROTECT_BLOCK_POINTER( pxIterato
+ 203              		.loc 1 539 5 view .LVU68
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 14
+
+
+ 204              		.loc 1 539 32 is_stmt 0 view .LVU69
+ 205 002e 4268     		ldr	r2, [r0, #4]
+ 206              		.loc 1 539 15 view .LVU70
+ 207 0030 00EB020C 		add	ip, r0, r2
+ 208              		.loc 1 539 7 view .LVU71
+ 209 0034 6345     		cmp	r3, ip
+ 210 0036 09D0     		beq	.L18
+ 540:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 541:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         if( heapPROTECT_BLOCK_POINTER( pxIterator->pxNextFreeBlock ) != pxEnd )
+ 542:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 543:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             /* Form one big block from the two blocks. */
+ 544:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             pxBlockToInsert->xBlockSize += heapPROTECT_BLOCK_POINTER( pxIterator->pxNextFreeBlock )
+ 545:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             pxBlockToInsert->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxIterator->pxNextFreeBlo
+ 546:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 547:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         else
+ 548:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 549:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             pxBlockToInsert->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxEnd );
+ 550:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 551:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 552:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     else
+ 553:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 554:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxBlockToInsert->pxNextFreeBlock = pxIterator->pxNextFreeBlock;
+ 211              		.loc 1 554 9 is_stmt 1 view .LVU72
+ 212              		.loc 1 554 42 is_stmt 0 view .LVU73
+ 213 0038 0360     		str	r3, [r0]
+ 214              	.L14:
+ 555:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 556:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 557:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     /* If the block being inserted plugged a gap, so was merged with the block
+ 558:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****      * before and the block after, then it's pxNextFreeBlock pointer will have
+ 559:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****      * already been set, and should not be set here as that would make it point
+ 560:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****      * to itself. */
+ 561:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     if( pxIterator != pxBlockToInsert )
+ 215              		.loc 1 561 5 is_stmt 1 view .LVU74
+ 216              		.loc 1 561 7 is_stmt 0 view .LVU75
+ 217 003a 8842     		cmp	r0, r1
+ 218 003c 00D0     		beq	.L6
+ 562:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 563:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxIterator->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxBlockToInsert );
+ 219              		.loc 1 563 9 is_stmt 1 view .LVU76
+ 220              		.loc 1 563 37 is_stmt 0 view .LVU77
+ 221 003e 0860     		str	r0, [r1]
+ 564:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 565:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     else
+ 566:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 567:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         mtCOVERAGE_TEST_MARKER();
+ 222              		.loc 1 567 33 is_stmt 1 view .LVU78
+ 223              	.L6:
+ 568:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 569:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 224              		.loc 1 569 1 is_stmt 0 view .LVU79
+ 225 0040 10BD     		pop	{r4, pc}
+ 226              	.LVL19:
+ 227              	.L17:
+ 527:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxBlockToInsert = pxIterator;
+ 228              		.loc 1 527 9 is_stmt 1 view .LVU80
+ 527:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxBlockToInsert = pxIterator;
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 15
+
+
+ 229              		.loc 1 527 50 is_stmt 0 view .LVU81
+ 230 0042 4068     		ldr	r0, [r0, #4]
+ 231              	.LVL20:
+ 527:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxBlockToInsert = pxIterator;
+ 232              		.loc 1 527 32 view .LVU82
+ 233 0044 0244     		add	r2, r2, r0
+ 234 0046 4A60     		str	r2, [r1, #4]
+ 528:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 235              		.loc 1 528 9 is_stmt 1 view .LVU83
+ 236              	.LVL21:
+ 528:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 237              		.loc 1 528 25 is_stmt 0 view .LVU84
+ 238 0048 0846     		mov	r0, r1
+ 239 004a F0E7     		b	.L11
+ 240              	.LVL22:
+ 241              	.L18:
+ 541:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 242              		.loc 1 541 9 is_stmt 1 view .LVU85
+ 541:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 243              		.loc 1 541 70 is_stmt 0 view .LVU86
+ 244 004c 094C     		ldr	r4, .L19+12
+ 245 004e 2468     		ldr	r4, [r4]
+ 541:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 246              		.loc 1 541 11 view .LVU87
+ 247 0050 A342     		cmp	r3, r4
+ 248 0052 06D0     		beq	.L13
+ 544:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             pxBlockToInsert->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxIterator->pxNextFreeBlo
+ 249              		.loc 1 544 13 is_stmt 1 view .LVU88
+ 544:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             pxBlockToInsert->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxIterator->pxNextFreeBlo
+ 250              		.loc 1 544 100 is_stmt 0 view .LVU89
+ 251 0054 5B68     		ldr	r3, [r3, #4]
+ 544:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             pxBlockToInsert->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxIterator->pxNextFreeBlo
+ 252              		.loc 1 544 41 view .LVU90
+ 253 0056 1A44     		add	r2, r2, r3
+ 254 0058 4260     		str	r2, [r0, #4]
+ 545:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 255              		.loc 1 545 13 is_stmt 1 view .LVU91
+ 545:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 256              		.loc 1 545 48 is_stmt 0 view .LVU92
+ 257 005a 0B68     		ldr	r3, [r1]
+ 545:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 258              		.loc 1 545 104 view .LVU93
+ 259 005c 1B68     		ldr	r3, [r3]
+ 545:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 260              		.loc 1 545 46 view .LVU94
+ 261 005e 0360     		str	r3, [r0]
+ 262 0060 EBE7     		b	.L14
+ 263              	.L13:
+ 549:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 264              		.loc 1 549 13 is_stmt 1 view .LVU95
+ 549:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 265              		.loc 1 549 46 is_stmt 0 view .LVU96
+ 266 0062 0460     		str	r4, [r0]
+ 267 0064 E9E7     		b	.L14
+ 268              	.L20:
+ 269 0066 00BF     		.align	2
+ 270              	.L19:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 16
+
+
+ 271 0068 00000000 		.word	xStart
+ 272 006c 00000000 		.word	ucHeap
+ 273 0070 FF030100 		.word	ucHeap+66559
+ 274 0074 00000000 		.word	pxEnd
+ 275              		.cfi_endproc
+ 276              	.LFE8:
+ 278              		.section	.text.pvPortMalloc,"ax",%progbits
+ 279              		.align	1
+ 280              		.global	pvPortMalloc
+ 281              		.syntax unified
+ 282              		.thumb
+ 283              		.thumb_func
+ 285              	pvPortMalloc:
+ 286              	.LVL23:
+ 287              	.LFB0:
+ 174:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxBlock;
+ 288              		.loc 1 174 1 is_stmt 1 view -0
+ 289              		.cfi_startproc
+ 290              		@ args = 0, pretend = 0, frame = 0
+ 291              		@ frame_needed = 0, uses_anonymous_args = 0
+ 174:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxBlock;
+ 292              		.loc 1 174 1 is_stmt 0 view .LVU98
+ 293 0000 70B5     		push	{r4, r5, r6, lr}
+ 294              	.LCFI1:
+ 295              		.cfi_def_cfa_offset 16
+ 296              		.cfi_offset 4, -16
+ 297              		.cfi_offset 5, -12
+ 298              		.cfi_offset 6, -8
+ 299              		.cfi_offset 14, -4
+ 175:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxPreviousBlock;
+ 300              		.loc 1 175 5 is_stmt 1 view .LVU99
+ 176:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxNewBlockLink;
+ 301              		.loc 1 176 5 view .LVU100
+ 177:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     void * pvReturn = NULL;
+ 302              		.loc 1 177 5 view .LVU101
+ 178:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     size_t xAdditionalRequiredSize;
+ 303              		.loc 1 178 5 view .LVU102
+ 304              	.LVL24:
+ 179:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     size_t xAllocatedBlockSize = 0;
+ 305              		.loc 1 179 5 view .LVU103
+ 180:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 306              		.loc 1 180 5 view .LVU104
+ 182:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 307              		.loc 1 182 5 view .LVU105
+ 182:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 308              		.loc 1 182 7 is_stmt 0 view .LVU106
+ 309 0002 0446     		mov	r4, r0
+ 310 0004 70B1     		cbz	r0, .L22
+ 186:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 311              		.loc 1 186 9 is_stmt 1 view .LVU107
+ 186:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 312              		.loc 1 186 11 is_stmt 0 view .LVU108
+ 313 0006 10F1090F 		cmn	r0, #9
+ 314 000a 0AD8     		bhi	.L44
+ 188:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 315              		.loc 1 188 13 is_stmt 1 view .LVU109
+ 188:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 17
+
+
+ 316              		.loc 1 188 25 is_stmt 0 view .LVU110
+ 317 000c 0834     		adds	r4, r4, #8
+ 318              	.LVL25:
+ 192:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 319              		.loc 1 192 13 is_stmt 1 view .LVU111
+ 192:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 320              		.loc 1 192 15 is_stmt 0 view .LVU112
+ 321 000e 14F00703 		ands	r3, r4, #7
+ 322 0012 07D0     		beq	.L22
+ 195:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 323              		.loc 1 195 17 is_stmt 1 view .LVU113
+ 195:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 324              		.loc 1 195 41 is_stmt 0 view .LVU114
+ 325 0014 C3F10802 		rsb	r2, r3, #8
+ 326              	.LVL26:
+ 197:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 327              		.loc 1 197 17 is_stmt 1 view .LVU115
+ 197:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 328              		.loc 1 197 21 is_stmt 0 view .LVU116
+ 329 0018 093B     		subs	r3, r3, #9
+ 197:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 330              		.loc 1 197 19 view .LVU117
+ 331 001a A342     		cmp	r3, r4
+ 332 001c 1AD3     		bcc	.L45
+ 199:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 333              		.loc 1 199 21 is_stmt 1 view .LVU118
+ 199:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 334              		.loc 1 199 33 is_stmt 0 view .LVU119
+ 335 001e 1444     		add	r4, r4, r2
+ 336              	.LVL27:
+ 199:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 337              		.loc 1 199 33 view .LVU120
+ 338 0020 00E0     		b	.L22
+ 339              	.LVL28:
+ 340              	.L44:
+ 213:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 341              		.loc 1 213 25 view .LVU121
+ 342 0022 0024     		movs	r4, #0
+ 343              	.LVL29:
+ 344              	.L22:
+ 218:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 345              		.loc 1 218 33 is_stmt 1 view .LVU122
+ 221:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 346              		.loc 1 221 5 view .LVU123
+ 347 0024 FFF7FEFF 		bl	vTaskSuspendAll
+ 348              	.LVL30:
+ 225:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 349              		.loc 1 225 9 view .LVU124
+ 225:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 350              		.loc 1 225 19 is_stmt 0 view .LVU125
+ 351 0028 3E4B     		ldr	r3, .L61
+ 352 002a 1B68     		ldr	r3, [r3]
+ 225:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 353              		.loc 1 225 11 view .LVU126
+ 354 002c A3B1     		cbz	r3, .L56
+ 355              	.L23:
+ 231:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 18
+
+
+ 356              		.loc 1 231 37 is_stmt 1 view .LVU127
+ 238:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 357              		.loc 1 238 9 view .LVU128
+ 238:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 358              		.loc 1 238 11 is_stmt 0 view .LVU129
+ 359 002e 002C     		cmp	r4, #0
+ 360 0030 67DB     		blt	.L46
+ 240:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 361              		.loc 1 240 13 is_stmt 1 view .LVU130
+ 240:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 362              		.loc 1 240 15 is_stmt 0 view .LVU131
+ 363 0032 002C     		cmp	r4, #0
+ 364 0034 67D0     		beq	.L47
+ 240:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 365              		.loc 1 240 54 discriminator 1 view .LVU132
+ 366 0036 3C4B     		ldr	r3, .L61+4
+ 367 0038 1E68     		ldr	r6, [r3]
+ 240:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 368              		.loc 1 240 37 discriminator 1 view .LVU133
+ 369 003a A642     		cmp	r6, r4
+ 370 003c 6BD3     		bcc	.L48
+ 244:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 pxBlock = heapPROTECT_BLOCK_POINTER( xStart.pxNextFreeBlock );
+ 371              		.loc 1 244 17 is_stmt 1 view .LVU134
+ 372              	.LVL31:
+ 245:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 heapVALIDATE_BLOCK_POINTER( pxBlock );
+ 373              		.loc 1 245 17 view .LVU135
+ 245:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 heapVALIDATE_BLOCK_POINTER( pxBlock );
+ 374              		.loc 1 245 25 is_stmt 0 view .LVU136
+ 375 003e 3B4B     		ldr	r3, .L61+8
+ 376 0040 1B68     		ldr	r3, [r3]
+ 377              	.LVL32:
+ 246:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 378              		.loc 1 246 17 is_stmt 1 view .LVU137
+ 379 0042 3B4A     		ldr	r2, .L61+12
+ 380 0044 9342     		cmp	r3, r2
+ 381 0046 02D3     		bcc	.L25
+ 246:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 382              		.loc 1 246 17 is_stmt 0 discriminator 1 view .LVU138
+ 383 0048 3A4A     		ldr	r2, .L61+16
+ 384 004a 9342     		cmp	r3, r2
+ 385 004c 1DD9     		bls	.L49
+ 386              	.L25:
+ 246:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 387              		.loc 1 246 17 is_stmt 1 discriminator 7 view .LVU139
+ 388 004e FFF7FEFF 		bl	ulSetInterruptMask
+ 389              	.LVL33:
+ 390              	.L27:
+ 246:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 391              		.loc 1 246 17 discriminator 9 view .LVU140
+ 246:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 392              		.loc 1 246 17 discriminator 9 view .LVU141
+ 393 0052 FEE7     		b	.L27
+ 394              	.LVL34:
+ 395              	.L45:
+ 203:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 396              		.loc 1 203 33 is_stmt 0 view .LVU142
+ 397 0054 0024     		movs	r4, #0
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 19
+
+
+ 398              	.LVL35:
+ 203:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 399              		.loc 1 203 33 view .LVU143
+ 400 0056 E5E7     		b	.L22
+ 401              	.LVL36:
+ 402              	.L56:
+ 227:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 403              		.loc 1 227 13 is_stmt 1 view .LVU144
+ 404 0058 FFF7FEFF 		bl	prvHeapInit
+ 405              	.LVL37:
+ 406 005c E7E7     		b	.L23
+ 407              	.LVL38:
+ 408              	.L50:
+ 252:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 409              		.loc 1 252 21 is_stmt 0 discriminator 4 view .LVU145
+ 410 005e 0021     		movs	r1, #0
+ 411              	.L28:
+ 250:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     pxBlock = heapPROTECT_BLOCK_POINTER( pxBlock->pxNextFreeBlock );
+ 412              		.loc 1 250 37 view .LVU146
+ 413 0060 1846     		mov	r0, r3
+ 252:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 414              		.loc 1 252 21 discriminator 6 view .LVU147
+ 415 0062 79B1     		cbz	r1, .L57
+ 416              	.LVL39:
+ 251:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     heapVALIDATE_BLOCK_POINTER( pxBlock );
+ 417              		.loc 1 251 29 view .LVU148
+ 418 0064 1346     		mov	r3, r2
+ 419              	.LVL40:
+ 420              	.L26:
+ 252:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 421              		.loc 1 252 58 is_stmt 1 discriminator 8 view .LVU149
+ 248:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 422              		.loc 1 248 62 view .LVU150
+ 248:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 423              		.loc 1 248 33 is_stmt 0 view .LVU151
+ 424 0066 5A68     		ldr	r2, [r3, #4]
+ 248:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 425              		.loc 1 248 62 view .LVU152
+ 426 0068 A242     		cmp	r2, r4
+ 427 006a 10D2     		bcs	.L30
+ 248:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 428              		.loc 1 248 74 discriminator 1 view .LVU153
+ 429 006c 1A68     		ldr	r2, [r3]
+ 248:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 430              		.loc 1 248 62 discriminator 1 view .LVU154
+ 431 006e 72B1     		cbz	r2, .L30
+ 250:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     pxBlock = heapPROTECT_BLOCK_POINTER( pxBlock->pxNextFreeBlock );
+ 432              		.loc 1 250 21 is_stmt 1 view .LVU155
+ 433              	.LVL41:
+ 251:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     heapVALIDATE_BLOCK_POINTER( pxBlock );
+ 434              		.loc 1 251 21 view .LVU156
+ 252:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 435              		.loc 1 252 21 view .LVU157
+ 436 0070 2F49     		ldr	r1, .L61+12
+ 437 0072 8A42     		cmp	r2, r1
+ 438 0074 F3D3     		bcc	.L50
+ 252:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 20
+
+
+ 439              		.loc 1 252 21 is_stmt 0 discriminator 1 view .LVU158
+ 440 0076 2F49     		ldr	r1, .L61+16
+ 441 0078 8A42     		cmp	r2, r1
+ 442 007a 01D9     		bls	.L51
+ 252:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 443              		.loc 1 252 21 discriminator 4 view .LVU159
+ 444 007c 0021     		movs	r1, #0
+ 445 007e EFE7     		b	.L28
+ 446              	.L51:
+ 252:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 447              		.loc 1 252 21 discriminator 3 view .LVU160
+ 448 0080 0121     		movs	r1, #1
+ 449 0082 EDE7     		b	.L28
+ 450              	.LVL42:
+ 451              	.L57:
+ 252:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 452              		.loc 1 252 21 is_stmt 1 discriminator 7 view .LVU161
+ 453 0084 FFF7FEFF 		bl	ulSetInterruptMask
+ 454              	.LVL43:
+ 455              	.L29:
+ 252:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 456              		.loc 1 252 21 discriminator 9 view .LVU162
+ 252:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 457              		.loc 1 252 21 discriminator 9 view .LVU163
+ 458 0088 FEE7     		b	.L29
+ 459              	.LVL44:
+ 460              	.L49:
+ 244:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 pxBlock = heapPROTECT_BLOCK_POINTER( xStart.pxNextFreeBlock );
+ 461              		.loc 1 244 33 is_stmt 0 view .LVU164
+ 462 008a 2848     		ldr	r0, .L61+8
+ 463 008c EBE7     		b	.L26
+ 464              	.LVL45:
+ 465              	.L30:
+ 257:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 466              		.loc 1 257 17 is_stmt 1 view .LVU165
+ 257:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 467              		.loc 1 257 29 is_stmt 0 view .LVU166
+ 468 008e 254A     		ldr	r2, .L61
+ 469 0090 1268     		ldr	r2, [r2]
+ 257:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 470              		.loc 1 257 19 view .LVU167
+ 471 0092 9A42     		cmp	r2, r3
+ 472 0094 41D0     		beq	.L53
+ 261:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     heapVALIDATE_BLOCK_POINTER( pvReturn );
+ 473              		.loc 1 261 21 is_stmt 1 view .LVU168
+ 261:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     heapVALIDATE_BLOCK_POINTER( pvReturn );
+ 474              		.loc 1 261 61 is_stmt 0 view .LVU169
+ 475 0096 0568     		ldr	r5, [r0]
+ 261:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     heapVALIDATE_BLOCK_POINTER( pvReturn );
+ 476              		.loc 1 261 30 view .LVU170
+ 477 0098 0835     		adds	r5, r5, #8
+ 478              	.LVL46:
+ 262:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 479              		.loc 1 262 21 is_stmt 1 view .LVU171
+ 480 009a 254A     		ldr	r2, .L61+12
+ 481 009c 9542     		cmp	r5, r2
+ 482 009e 02D3     		bcc	.L32
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 21
+
+
+ 262:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 483              		.loc 1 262 21 is_stmt 0 discriminator 1 view .LVU172
+ 484 00a0 244A     		ldr	r2, .L61+16
+ 485 00a2 9542     		cmp	r5, r2
+ 486 00a4 02D9     		bls	.L33
+ 487              	.L32:
+ 262:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 488              		.loc 1 262 21 is_stmt 1 discriminator 7 view .LVU173
+ 489 00a6 FFF7FEFF 		bl	ulSetInterruptMask
+ 490              	.LVL47:
+ 491              	.L34:
+ 262:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 492              		.loc 1 262 21 discriminator 9 view .LVU174
+ 262:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 493              		.loc 1 262 21 discriminator 9 view .LVU175
+ 494 00aa FEE7     		b	.L34
+ 495              	.LVL48:
+ 496              	.L33:
+ 262:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 497              		.loc 1 262 59 discriminator 8 view .LVU176
+ 266:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 498              		.loc 1 266 21 view .LVU177
+ 266:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 499              		.loc 1 266 63 is_stmt 0 view .LVU178
+ 500 00ac 1A68     		ldr	r2, [r3]
+ 266:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 501              		.loc 1 266 54 view .LVU179
+ 502 00ae 0260     		str	r2, [r0]
+ 270:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 503              		.loc 1 270 21 is_stmt 1 view .LVU180
+ 504 00b0 5A68     		ldr	r2, [r3, #4]
+ 505 00b2 A242     		cmp	r2, r4
+ 506 00b4 1FD3     		bcc	.L58
+ 270:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 507              		.loc 1 270 105 discriminator 2 view .LVU181
+ 272:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     {
+ 508              		.loc 1 272 21 view .LVU182
+ 272:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     {
+ 509              		.loc 1 272 47 is_stmt 0 view .LVU183
+ 510 00b6 121B     		subs	r2, r2, r4
+ 272:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     {
+ 511              		.loc 1 272 23 view .LVU184
+ 512 00b8 102A     		cmp	r2, #16
+ 513 00ba 08D9     		bls	.L38
+ 278:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         configASSERT( ( ( ( size_t ) pxNewBlockLink ) & portBYTE_ALIGNMENT_MASK ) =
+ 514              		.loc 1 278 25 is_stmt 1 view .LVU185
+ 278:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         configASSERT( ( ( ( size_t ) pxNewBlockLink ) & portBYTE_ALIGNMENT_MASK ) =
+ 515              		.loc 1 278 40 is_stmt 0 view .LVU186
+ 516 00bc 1919     		adds	r1, r3, r4
+ 517              	.LVL49:
+ 279:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 518              		.loc 1 279 25 is_stmt 1 view .LVU187
+ 519 00be 11F0070F 		tst	r1, #7
+ 520 00c2 1BD1     		bne	.L59
+ 279:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 521              		.loc 1 279 105 discriminator 2 view .LVU188
+ 283:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         pxBlock->xBlockSize = xWantedSize;
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 22
+
+
+ 522              		.loc 1 283 25 view .LVU189
+ 283:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         pxBlock->xBlockSize = xWantedSize;
+ 523              		.loc 1 283 52 is_stmt 0 view .LVU190
+ 524 00c4 4A60     		str	r2, [r1, #4]
+ 284:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 525              		.loc 1 284 25 is_stmt 1 view .LVU191
+ 284:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 526              		.loc 1 284 45 is_stmt 0 view .LVU192
+ 527 00c6 5C60     		str	r4, [r3, #4]
+ 287:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         pxPreviousBlock->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxNewBlockLin
+ 528              		.loc 1 287 25 is_stmt 1 view .LVU193
+ 287:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         pxPreviousBlock->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxNewBlockLin
+ 529              		.loc 1 287 74 is_stmt 0 view .LVU194
+ 530 00c8 0268     		ldr	r2, [r0]
+ 287:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                         pxPreviousBlock->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( pxNewBlockLin
+ 531              		.loc 1 287 57 view .LVU195
+ 532 00ca 1A51     		str	r2, [r3, r4]
+ 288:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     }
+ 533              		.loc 1 288 25 is_stmt 1 view .LVU196
+ 288:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     }
+ 534              		.loc 1 288 58 is_stmt 0 view .LVU197
+ 535 00cc 0160     		str	r1, [r0]
+ 536              	.LVL50:
+ 537              	.L38:
+ 292:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     }
+ 538              		.loc 1 292 49 is_stmt 1 view .LVU198
+ 295:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 539              		.loc 1 295 21 view .LVU199
+ 295:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 540              		.loc 1 295 51 is_stmt 0 view .LVU200
+ 541 00ce 5A68     		ldr	r2, [r3, #4]
+ 295:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 542              		.loc 1 295 41 view .LVU201
+ 543 00d0 B61A     		subs	r6, r6, r2
+ 544 00d2 1549     		ldr	r1, .L61+4
+ 545 00d4 0E60     		str	r6, [r1]
+ 297:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     {
+ 546              		.loc 1 297 21 is_stmt 1 view .LVU202
+ 297:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     {
+ 547              		.loc 1 297 45 is_stmt 0 view .LVU203
+ 548 00d6 1849     		ldr	r1, .L61+20
+ 549 00d8 0968     		ldr	r1, [r1]
+ 297:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     {
+ 550              		.loc 1 297 23 view .LVU204
+ 551 00da 8E42     		cmp	r6, r1
+ 552 00dc 01D2     		bcs	.L41
+ 299:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     }
+ 553              		.loc 1 299 25 is_stmt 1 view .LVU205
+ 299:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     }
+ 554              		.loc 1 299 56 is_stmt 0 view .LVU206
+ 555 00de 1649     		ldr	r1, .L61+20
+ 556 00e0 0E60     		str	r6, [r1]
+ 557              	.L41:
+ 303:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     }
+ 558              		.loc 1 303 49 is_stmt 1 view .LVU207
+ 306:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 559              		.loc 1 306 21 view .LVU208
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 23
+
+
+ 560              	.LVL51:
+ 310:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     pxBlock->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( NULL );
+ 561              		.loc 1 310 21 view .LVU209
+ 562 00e2 42F00042 		orr	r2, r2, #-2147483648
+ 563              	.LVL52:
+ 310:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     pxBlock->pxNextFreeBlock = heapPROTECT_BLOCK_POINTER( NULL );
+ 564              		.loc 1 310 21 is_stmt 0 view .LVU210
+ 565 00e6 5A60     		str	r2, [r3, #4]
+ 566              	.LVL53:
+ 311:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xNumberOfSuccessfulAllocations++;
+ 567              		.loc 1 311 21 is_stmt 1 view .LVU211
+ 311:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xNumberOfSuccessfulAllocations++;
+ 568              		.loc 1 311 46 is_stmt 0 view .LVU212
+ 569 00e8 0022     		movs	r2, #0
+ 570 00ea 1A60     		str	r2, [r3]
+ 312:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 571              		.loc 1 312 21 is_stmt 1 view .LVU213
+ 312:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 572              		.loc 1 312 51 is_stmt 0 view .LVU214
+ 573 00ec 134A     		ldr	r2, .L61+24
+ 574 00ee 1368     		ldr	r3, [r2]
+ 575              	.LVL54:
+ 312:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 576              		.loc 1 312 51 view .LVU215
+ 577 00f0 0133     		adds	r3, r3, #1
+ 578 00f2 1360     		str	r3, [r2]
+ 579 00f4 08E0     		b	.L24
+ 580              	.LVL55:
+ 581              	.L58:
+ 270:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 582              		.loc 1 270 21 is_stmt 1 discriminator 1 view .LVU216
+ 583 00f6 FFF7FEFF 		bl	ulSetInterruptMask
+ 584              	.LVL56:
+ 585              	.L37:
+ 270:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 586              		.loc 1 270 21 discriminator 3 view .LVU217
+ 270:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 587              		.loc 1 270 21 discriminator 3 view .LVU218
+ 588 00fa FEE7     		b	.L37
+ 589              	.LVL57:
+ 590              	.L59:
+ 279:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 591              		.loc 1 279 25 discriminator 1 view .LVU219
+ 592 00fc FFF7FEFF 		bl	ulSetInterruptMask
+ 593              	.LVL58:
+ 594              	.L40:
+ 279:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 595              		.loc 1 279 25 discriminator 3 view .LVU220
+ 279:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 596              		.loc 1 279 25 discriminator 3 view .LVU221
+ 597 0100 FEE7     		b	.L40
+ 598              	.LVL59:
+ 599              	.L46:
+ 178:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     size_t xAdditionalRequiredSize;
+ 600              		.loc 1 178 12 is_stmt 0 view .LVU222
+ 601 0102 0025     		movs	r5, #0
+ 602 0104 00E0     		b	.L24
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 24
+
+
+ 603              	.L47:
+ 604 0106 0025     		movs	r5, #0
+ 605              	.LVL60:
+ 606              	.L24:
+ 326:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 607              		.loc 1 326 37 is_stmt 1 view .LVU223
+ 329:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 608              		.loc 1 329 53 view .LVU224
+ 332:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 609              		.loc 1 332 9 view .LVU225
+ 334:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 610              		.loc 1 334 5 view .LVU226
+ 334:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 611              		.loc 1 334 14 is_stmt 0 view .LVU227
+ 612 0108 FFF7FEFF 		bl	xTaskResumeAll
+ 613              	.LVL61:
+ 349:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     return pvReturn;
+ 614              		.loc 1 349 5 is_stmt 1 view .LVU228
+ 615 010c 15F0070F 		tst	r5, #7
+ 616 0110 05D1     		bne	.L60
+ 351:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 617              		.loc 1 351 1 is_stmt 0 view .LVU229
+ 618 0112 2846     		mov	r0, r5
+ 619 0114 70BD     		pop	{r4, r5, r6, pc}
+ 620              	.LVL62:
+ 621              	.L48:
+ 178:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     size_t xAdditionalRequiredSize;
+ 622              		.loc 1 178 12 view .LVU230
+ 623 0116 0025     		movs	r5, #0
+ 624 0118 F6E7     		b	.L24
+ 625              	.LVL63:
+ 626              	.L53:
+ 178:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     size_t xAdditionalRequiredSize;
+ 627              		.loc 1 178 12 view .LVU231
+ 628 011a 0025     		movs	r5, #0
+ 629 011c F4E7     		b	.L24
+ 630              	.LVL64:
+ 631              	.L60:
+ 349:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     return pvReturn;
+ 632              		.loc 1 349 5 is_stmt 1 discriminator 1 view .LVU232
+ 633 011e FFF7FEFF 		bl	ulSetInterruptMask
+ 634              	.LVL65:
+ 635              	.L43:
+ 349:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     return pvReturn;
+ 636              		.loc 1 349 5 discriminator 3 view .LVU233
+ 349:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     return pvReturn;
+ 637              		.loc 1 349 5 discriminator 3 view .LVU234
+ 638 0122 FEE7     		b	.L43
+ 639              	.L62:
+ 640              		.align	2
+ 641              	.L61:
+ 642 0124 00000000 		.word	pxEnd
+ 643 0128 00000000 		.word	xFreeBytesRemaining
+ 644 012c 00000000 		.word	xStart
+ 645 0130 00000000 		.word	ucHeap
+ 646 0134 FF030100 		.word	ucHeap+66559
+ 647 0138 00000000 		.word	xMinimumEverFreeBytesRemaining
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 25
+
+
+ 648 013c 00000000 		.word	xNumberOfSuccessfulAllocations
+ 649              		.cfi_endproc
+ 650              	.LFE0:
+ 652              		.section	.text.vPortFree,"ax",%progbits
+ 653              		.align	1
+ 654              		.global	vPortFree
+ 655              		.syntax unified
+ 656              		.thumb
+ 657              		.thumb_func
+ 659              	vPortFree:
+ 660              	.LVL66:
+ 661              	.LFB1:
+ 355:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     uint8_t * puc = ( uint8_t * ) pv;
+ 662              		.loc 1 355 1 view -0
+ 663              		.cfi_startproc
+ 664              		@ args = 0, pretend = 0, frame = 0
+ 665              		@ frame_needed = 0, uses_anonymous_args = 0
+ 356:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxLink;
+ 666              		.loc 1 356 5 view .LVU236
+ 357:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 667              		.loc 1 357 5 view .LVU237
+ 359:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 668              		.loc 1 359 5 view .LVU238
+ 359:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 669              		.loc 1 359 7 is_stmt 0 view .LVU239
+ 670 0000 78B3     		cbz	r0, .L74
+ 355:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     uint8_t * puc = ( uint8_t * ) pv;
+ 671              		.loc 1 355 1 view .LVU240
+ 672 0002 38B5     		push	{r3, r4, r5, lr}
+ 673              	.LCFI2:
+ 674              		.cfi_def_cfa_offset 16
+ 675              		.cfi_offset 3, -16
+ 676              		.cfi_offset 4, -12
+ 677              		.cfi_offset 5, -8
+ 678              		.cfi_offset 14, -4
+ 679 0004 0446     		mov	r4, r0
+ 363:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 680              		.loc 1 363 9 is_stmt 1 view .LVU241
+ 363:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 681              		.loc 1 363 13 is_stmt 0 view .LVU242
+ 682 0006 A0F10805 		sub	r5, r0, #8
+ 683              	.LVL67:
+ 366:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 684              		.loc 1 366 9 is_stmt 1 view .LVU243
+ 368:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( heapBLOCK_IS_ALLOCATED( pxLink ) != 0 );
+ 685              		.loc 1 368 9 view .LVU244
+ 686 000a 164B     		ldr	r3, .L78
+ 687 000c 9D42     		cmp	r5, r3
+ 688 000e 0CD3     		bcc	.L65
+ 368:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( heapBLOCK_IS_ALLOCATED( pxLink ) != 0 );
+ 689              		.loc 1 368 9 is_stmt 0 discriminator 1 view .LVU245
+ 690 0010 154B     		ldr	r3, .L78+4
+ 691 0012 9D42     		cmp	r5, r3
+ 692 0014 09D8     		bhi	.L65
+ 368:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( heapBLOCK_IS_ALLOCATED( pxLink ) != 0 );
+ 693              		.loc 1 368 45 is_stmt 1 discriminator 8 view .LVU246
+ 369:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( pxLink->pxNextFreeBlock == heapPROTECT_BLOCK_POINTER( NULL ) );
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 26
+
+
+ 694              		.loc 1 369 9 view .LVU247
+ 695 0016 50F8043C 		ldr	r3, [r0, #-4]
+ 696 001a 002B     		cmp	r3, #0
+ 697 001c 08DA     		bge	.L77
+ 369:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( pxLink->pxNextFreeBlock == heapPROTECT_BLOCK_POINTER( NULL ) );
+ 698              		.loc 1 369 62 discriminator 2 view .LVU248
+ 370:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 699              		.loc 1 370 9 view .LVU249
+ 700 001e 50F8082C 		ldr	r2, [r0, #-8]
+ 701 0022 42B1     		cbz	r2, .L70
+ 370:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 702              		.loc 1 370 9 discriminator 1 view .LVU250
+ 703 0024 FFF7FEFF 		bl	ulSetInterruptMask
+ 704              	.LVL68:
+ 705              	.L71:
+ 370:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 706              		.loc 1 370 9 discriminator 3 view .LVU251
+ 370:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 707              		.loc 1 370 9 discriminator 3 view .LVU252
+ 708 0028 FEE7     		b	.L71
+ 709              	.LVL69:
+ 710              	.L65:
+ 368:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( heapBLOCK_IS_ALLOCATED( pxLink ) != 0 );
+ 711              		.loc 1 368 9 discriminator 7 view .LVU253
+ 712 002a FFF7FEFF 		bl	ulSetInterruptMask
+ 713              	.LVL70:
+ 714              	.L68:
+ 368:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( heapBLOCK_IS_ALLOCATED( pxLink ) != 0 );
+ 715              		.loc 1 368 9 discriminator 9 view .LVU254
+ 368:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( heapBLOCK_IS_ALLOCATED( pxLink ) != 0 );
+ 716              		.loc 1 368 9 discriminator 9 view .LVU255
+ 717 002e FEE7     		b	.L68
+ 718              	.LVL71:
+ 719              	.L77:
+ 369:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( pxLink->pxNextFreeBlock == heapPROTECT_BLOCK_POINTER( NULL ) );
+ 720              		.loc 1 369 9 discriminator 1 view .LVU256
+ 721 0030 FFF7FEFF 		bl	ulSetInterruptMask
+ 722              	.LVL72:
+ 723              	.L69:
+ 369:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( pxLink->pxNextFreeBlock == heapPROTECT_BLOCK_POINTER( NULL ) );
+ 724              		.loc 1 369 9 discriminator 3 view .LVU257
+ 369:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         configASSERT( pxLink->pxNextFreeBlock == heapPROTECT_BLOCK_POINTER( NULL ) );
+ 725              		.loc 1 369 9 discriminator 3 view .LVU258
+ 726 0034 FEE7     		b	.L69
+ 727              	.LVL73:
+ 728              	.L70:
+ 370:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 729              		.loc 1 370 85 discriminator 2 view .LVU259
+ 372:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 730              		.loc 1 372 9 view .LVU260
+ 374:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 731              		.loc 1 374 13 view .LVU261
+ 378:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 #if ( configHEAP_CLEAR_MEMORY_ON_FREE == 1 )
+ 732              		.loc 1 378 17 view .LVU262
+ 733 0036 23F00043 		bic	r3, r3, #-2147483648
+ 734 003a 40F8043C 		str	r3, [r0, #-4]
+ 390:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 27
+
+
+ 735              		.loc 1 390 17 view .LVU263
+ 736 003e FFF7FEFF 		bl	vTaskSuspendAll
+ 737              	.LVL74:
+ 393:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     traceFREE( pv, pxLink->xBlockSize );
+ 738              		.loc 1 393 21 view .LVU264
+ 393:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     traceFREE( pv, pxLink->xBlockSize );
+ 739              		.loc 1 393 50 is_stmt 0 view .LVU265
+ 740 0042 54F8041C 		ldr	r1, [r4, #-4]
+ 393:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     traceFREE( pv, pxLink->xBlockSize );
+ 741              		.loc 1 393 41 view .LVU266
+ 742 0046 094A     		ldr	r2, .L78+8
+ 743 0048 1368     		ldr	r3, [r2]
+ 744 004a 0B44     		add	r3, r3, r1
+ 745 004c 1360     		str	r3, [r2]
+ 394:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     prvInsertBlockIntoFreeList( ( ( BlockLink_t * ) pxLink ) );
+ 746              		.loc 1 394 56 is_stmt 1 view .LVU267
+ 395:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xNumberOfSuccessfulFrees++;
+ 747              		.loc 1 395 21 view .LVU268
+ 748 004e 2846     		mov	r0, r5
+ 749 0050 FFF7FEFF 		bl	prvInsertBlockIntoFreeList
+ 750              	.LVL75:
+ 396:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 751              		.loc 1 396 21 view .LVU269
+ 396:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 752              		.loc 1 396 45 is_stmt 0 view .LVU270
+ 753 0054 064A     		ldr	r2, .L78+12
+ 754 0056 1368     		ldr	r3, [r2]
+ 755 0058 0133     		adds	r3, r3, #1
+ 756 005a 1360     		str	r3, [r2]
+ 398:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             }
+ 757              		.loc 1 398 17 is_stmt 1 view .LVU271
+ 398:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             }
+ 758              		.loc 1 398 26 is_stmt 0 view .LVU272
+ 759 005c FFF7FEFF 		bl	xTaskResumeAll
+ 760              	.LVL76:
+ 407:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 761              		.loc 1 407 37 is_stmt 1 view .LVU273
+ 410:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 762              		.loc 1 410 1 is_stmt 0 view .LVU274
+ 763 0060 38BD     		pop	{r3, r4, r5, pc}
+ 764              	.LVL77:
+ 765              	.L74:
+ 766              	.LCFI3:
+ 767              		.cfi_def_cfa_offset 0
+ 768              		.cfi_restore 3
+ 769              		.cfi_restore 4
+ 770              		.cfi_restore 5
+ 771              		.cfi_restore 14
+ 410:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 772              		.loc 1 410 1 view .LVU275
+ 773 0062 7047     		bx	lr
+ 774              	.L79:
+ 775              		.align	2
+ 776              	.L78:
+ 777 0064 00000000 		.word	ucHeap
+ 778 0068 FF030100 		.word	ucHeap+66559
+ 779 006c 00000000 		.word	xFreeBytesRemaining
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 28
+
+
+ 780 0070 00000000 		.word	xNumberOfSuccessfulFrees
+ 781              		.cfi_endproc
+ 782              	.LFE1:
+ 784              		.section	.text.xPortGetFreeHeapSize,"ax",%progbits
+ 785              		.align	1
+ 786              		.global	xPortGetFreeHeapSize
+ 787              		.syntax unified
+ 788              		.thumb
+ 789              		.thumb_func
+ 791              	xPortGetFreeHeapSize:
+ 792              	.LFB2:
+ 414:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     return xFreeBytesRemaining;
+ 793              		.loc 1 414 1 is_stmt 1 view -0
+ 794              		.cfi_startproc
+ 795              		@ args = 0, pretend = 0, frame = 0
+ 796              		@ frame_needed = 0, uses_anonymous_args = 0
+ 797              		@ link register save eliminated.
+ 415:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 798              		.loc 1 415 5 view .LVU277
+ 416:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 799              		.loc 1 416 1 is_stmt 0 view .LVU278
+ 800 0000 014B     		ldr	r3, .L81
+ 801 0002 1868     		ldr	r0, [r3]
+ 802 0004 7047     		bx	lr
+ 803              	.L82:
+ 804 0006 00BF     		.align	2
+ 805              	.L81:
+ 806 0008 00000000 		.word	xFreeBytesRemaining
+ 807              		.cfi_endproc
+ 808              	.LFE2:
+ 810              		.section	.text.xPortGetMinimumEverFreeHeapSize,"ax",%progbits
+ 811              		.align	1
+ 812              		.global	xPortGetMinimumEverFreeHeapSize
+ 813              		.syntax unified
+ 814              		.thumb
+ 815              		.thumb_func
+ 817              	xPortGetMinimumEverFreeHeapSize:
+ 818              	.LFB3:
+ 420:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     return xMinimumEverFreeBytesRemaining;
+ 819              		.loc 1 420 1 is_stmt 1 view -0
+ 820              		.cfi_startproc
+ 821              		@ args = 0, pretend = 0, frame = 0
+ 822              		@ frame_needed = 0, uses_anonymous_args = 0
+ 823              		@ link register save eliminated.
+ 421:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 824              		.loc 1 421 5 view .LVU280
+ 422:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 825              		.loc 1 422 1 is_stmt 0 view .LVU281
+ 826 0000 014B     		ldr	r3, .L84
+ 827 0002 1868     		ldr	r0, [r3]
+ 828 0004 7047     		bx	lr
+ 829              	.L85:
+ 830 0006 00BF     		.align	2
+ 831              	.L84:
+ 832 0008 00000000 		.word	xMinimumEverFreeBytesRemaining
+ 833              		.cfi_endproc
+ 834              	.LFE3:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 29
+
+
+ 836              		.section	.text.xPortResetHeapMinimumEverFreeHeapSize,"ax",%progbits
+ 837              		.align	1
+ 838              		.global	xPortResetHeapMinimumEverFreeHeapSize
+ 839              		.syntax unified
+ 840              		.thumb
+ 841              		.thumb_func
+ 843              	xPortResetHeapMinimumEverFreeHeapSize:
+ 844              	.LFB4:
+ 426:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     xMinimumEverFreeBytesRemaining = xFreeBytesRemaining;
+ 845              		.loc 1 426 1 is_stmt 1 view -0
+ 846              		.cfi_startproc
+ 847              		@ args = 0, pretend = 0, frame = 0
+ 848              		@ frame_needed = 0, uses_anonymous_args = 0
+ 849              		@ link register save eliminated.
+ 427:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 850              		.loc 1 427 5 view .LVU283
+ 427:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 851              		.loc 1 427 36 is_stmt 0 view .LVU284
+ 852 0000 024B     		ldr	r3, .L87
+ 853 0002 1A68     		ldr	r2, [r3]
+ 854 0004 024B     		ldr	r3, .L87+4
+ 855 0006 1A60     		str	r2, [r3]
+ 428:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 856              		.loc 1 428 1 view .LVU285
+ 857 0008 7047     		bx	lr
+ 858              	.L88:
+ 859 000a 00BF     		.align	2
+ 860              	.L87:
+ 861 000c 00000000 		.word	xFreeBytesRemaining
+ 862 0010 00000000 		.word	xMinimumEverFreeBytesRemaining
+ 863              		.cfi_endproc
+ 864              	.LFE4:
+ 866              		.section	.text.vPortInitialiseBlocks,"ax",%progbits
+ 867              		.align	1
+ 868              		.global	vPortInitialiseBlocks
+ 869              		.syntax unified
+ 870              		.thumb
+ 871              		.thumb_func
+ 873              	vPortInitialiseBlocks:
+ 874              	.LFB5:
+ 432:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     /* This just exists to keep the linker quiet. */
+ 875              		.loc 1 432 1 is_stmt 1 view -0
+ 876              		.cfi_startproc
+ 877              		@ args = 0, pretend = 0, frame = 0
+ 878              		@ frame_needed = 0, uses_anonymous_args = 0
+ 879              		@ link register save eliminated.
+ 434:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 880              		.loc 1 434 1 view .LVU287
+ 881 0000 7047     		bx	lr
+ 882              		.cfi_endproc
+ 883              	.LFE5:
+ 885              		.section	.text.pvPortCalloc,"ax",%progbits
+ 886              		.align	1
+ 887              		.global	pvPortCalloc
+ 888              		.syntax unified
+ 889              		.thumb
+ 890              		.thumb_func
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 30
+
+
+ 892              	pvPortCalloc:
+ 893              	.LVL78:
+ 894              	.LFB6:
+ 439:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     void * pv = NULL;
+ 895              		.loc 1 439 1 view -0
+ 896              		.cfi_startproc
+ 897              		@ args = 0, pretend = 0, frame = 0
+ 898              		@ frame_needed = 0, uses_anonymous_args = 0
+ 439:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     void * pv = NULL;
+ 899              		.loc 1 439 1 is_stmt 0 view .LVU289
+ 900 0000 38B5     		push	{r3, r4, r5, lr}
+ 901              	.LCFI4:
+ 902              		.cfi_def_cfa_offset 16
+ 903              		.cfi_offset 3, -16
+ 904              		.cfi_offset 4, -12
+ 905              		.cfi_offset 5, -8
+ 906              		.cfi_offset 14, -4
+ 440:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 907              		.loc 1 440 5 is_stmt 1 view .LVU290
+ 908              	.LVL79:
+ 442:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 909              		.loc 1 442 5 view .LVU291
+ 442:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 910              		.loc 1 442 9 is_stmt 0 view .LVU292
+ 911 0002 0346     		mov	r3, r0
+ 912 0004 20B1     		cbz	r0, .L91
+ 913 0006 0022     		movs	r2, #0
+ 914 0008 A1FB0040 		umull	r4, r0, r1, r0
+ 915              	.LVL80:
+ 442:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 916              		.loc 1 442 9 view .LVU293
+ 917 000c 68B9     		cbnz	r0, .L97
+ 918              	.L92:
+ 442:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 919              		.loc 1 442 9 discriminator 1 view .LVU294
+ 920 000e 72B9     		cbnz	r2, .L95
+ 921              	.L91:
+ 444:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 922              		.loc 1 444 9 is_stmt 1 view .LVU295
+ 444:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 923              		.loc 1 444 14 is_stmt 0 view .LVU296
+ 924 0010 01FB03F4 		mul	r4, r1, r3
+ 925 0014 2046     		mov	r0, r4
+ 926 0016 FFF7FEFF 		bl	pvPortMalloc
+ 927              	.LVL81:
+ 446:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 928              		.loc 1 446 9 is_stmt 1 view .LVU297
+ 446:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 929              		.loc 1 446 11 is_stmt 0 view .LVU298
+ 930 001a 0546     		mov	r5, r0
+ 931 001c 18B1     		cbz	r0, .L90
+ 448:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 932              		.loc 1 448 13 is_stmt 1 view .LVU299
+ 448:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 933              		.loc 1 448 22 is_stmt 0 view .LVU300
+ 934 001e 2246     		mov	r2, r4
+ 935 0020 0021     		movs	r1, #0
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 31
+
+
+ 936 0022 FFF7FEFF 		bl	memset
+ 937              	.LVL82:
+ 938              	.L90:
+ 453:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 939              		.loc 1 453 1 view .LVU301
+ 940 0026 2846     		mov	r0, r5
+ 941 0028 38BD     		pop	{r3, r4, r5, pc}
+ 942              	.LVL83:
+ 943              	.L97:
+ 453:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 944              		.loc 1 453 1 view .LVU302
+ 945 002a 0122     		movs	r2, #1
+ 946 002c EFE7     		b	.L92
+ 947              	.L95:
+ 440:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 948              		.loc 1 440 12 view .LVU303
+ 949 002e 0025     		movs	r5, #0
+ 452:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 950              		.loc 1 452 5 is_stmt 1 view .LVU304
+ 452:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 951              		.loc 1 452 12 is_stmt 0 view .LVU305
+ 952 0030 F9E7     		b	.L90
+ 953              		.cfi_endproc
+ 954              	.LFE6:
+ 956              		.section	.text.vPortGetHeapStats,"ax",%progbits
+ 957              		.align	1
+ 958              		.global	vPortGetHeapStats
+ 959              		.syntax unified
+ 960              		.thumb
+ 961              		.thumb_func
+ 963              	vPortGetHeapStats:
+ 964              	.LVL84:
+ 965              	.LFB9:
+ 570:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 571:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 572:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** void vPortGetHeapStats( HeapStats_t * pxHeapStats )
+ 573:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+ 966              		.loc 1 573 1 is_stmt 1 view -0
+ 967              		.cfi_startproc
+ 968              		@ args = 0, pretend = 0, frame = 0
+ 969              		@ frame_needed = 0, uses_anonymous_args = 0
+ 970              		.loc 1 573 1 is_stmt 0 view .LVU307
+ 971 0000 F8B5     		push	{r3, r4, r5, r6, r7, lr}
+ 972              	.LCFI5:
+ 973              		.cfi_def_cfa_offset 24
+ 974              		.cfi_offset 3, -24
+ 975              		.cfi_offset 4, -20
+ 976              		.cfi_offset 5, -16
+ 977              		.cfi_offset 6, -12
+ 978              		.cfi_offset 7, -8
+ 979              		.cfi_offset 14, -4
+ 980 0002 0746     		mov	r7, r0
+ 574:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     BlockLink_t * pxBlock;
+ 981              		.loc 1 574 5 is_stmt 1 view .LVU308
+ 575:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     size_t xBlocks = 0, xMaxSize = 0, xMinSize = portMAX_DELAY; /* portMAX_DELAY used as a portable
+ 982              		.loc 1 575 5 view .LVU309
+ 983              	.LVL85:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 32
+
+
+ 576:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 577:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     vTaskSuspendAll();
+ 984              		.loc 1 577 5 view .LVU310
+ 985 0004 FFF7FEFF 		bl	vTaskSuspendAll
+ 986              	.LVL86:
+ 578:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 579:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxBlock = heapPROTECT_BLOCK_POINTER( xStart.pxNextFreeBlock );
+ 987              		.loc 1 579 9 view .LVU311
+ 988              		.loc 1 579 17 is_stmt 0 view .LVU312
+ 989 0008 174B     		ldr	r3, .L109
+ 990 000a 1B68     		ldr	r3, [r3]
+ 991              	.LVL87:
+ 580:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 581:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         /* pxBlock will be NULL if the heap has not been initialised.  The heap
+ 582:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****          * is initialised automatically when the first allocation is made. */
+ 583:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         if( pxBlock != NULL )
+ 992              		.loc 1 583 9 is_stmt 1 view .LVU313
+ 993              		.loc 1 583 11 is_stmt 0 view .LVU314
+ 994 000c 23B1     		cbz	r3, .L108
+ 575:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 995              		.loc 1 575 39 view .LVU315
+ 996 000e 4FF0FF36 		mov	r6, #-1
+ 575:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 997              		.loc 1 575 25 view .LVU316
+ 998 0012 0025     		movs	r5, #0
+ 575:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 999              		.loc 1 575 12 view .LVU317
+ 1000 0014 2C46     		mov	r4, r5
+ 1001 0016 1AE0     		b	.L99
+ 1002              	.L108:
+ 575:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 1003              		.loc 1 575 39 view .LVU318
+ 1004 0018 4FF0FF36 		mov	r6, #-1
+ 575:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 1005              		.loc 1 575 25 view .LVU319
+ 1006 001c 0025     		movs	r5, #0
+ 575:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 1007              		.loc 1 575 12 view .LVU320
+ 1008 001e 2C46     		mov	r4, r5
+ 1009              	.LVL88:
+ 1010              	.L100:
+ 584:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         {
+ 585:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             while( pxBlock != pxEnd )
+ 586:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 587:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 /* Increment the number of blocks and record the largest block seen
+ 588:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                  * so far. */
+ 589:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 xBlocks++;
+ 590:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 591:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 if( pxBlock->xBlockSize > xMaxSize )
+ 592:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 593:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xMaxSize = pxBlock->xBlockSize;
+ 594:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 595:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 596:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 if( pxBlock->xBlockSize < xMinSize )
+ 597:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 598:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                     xMinSize = pxBlock->xBlockSize;
+ 599:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 33
+
+
+ 600:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 601:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 /* Move to the next block in the chain until the last block is
+ 602:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                  * reached. */
+ 603:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 pxBlock = heapPROTECT_BLOCK_POINTER( pxBlock->pxNextFreeBlock );
+ 604:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             }
+ 605:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         }
+ 606:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 607:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     ( void ) xTaskResumeAll();
+ 1011              		.loc 1 607 5 is_stmt 1 view .LVU321
+ 1012              		.loc 1 607 14 is_stmt 0 view .LVU322
+ 1013 0020 FFF7FEFF 		bl	xTaskResumeAll
+ 1014              	.LVL89:
+ 608:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 609:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     pxHeapStats->xSizeOfLargestFreeBlockInBytes = xMaxSize;
+ 1015              		.loc 1 609 5 is_stmt 1 view .LVU323
+ 1016              		.loc 1 609 49 is_stmt 0 view .LVU324
+ 1017 0024 7D60     		str	r5, [r7, #4]
+ 610:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     pxHeapStats->xSizeOfSmallestFreeBlockInBytes = xMinSize;
+ 1018              		.loc 1 610 5 is_stmt 1 view .LVU325
+ 1019              		.loc 1 610 50 is_stmt 0 view .LVU326
+ 1020 0026 BE60     		str	r6, [r7, #8]
+ 611:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     pxHeapStats->xNumberOfFreeBlocks = xBlocks;
+ 1021              		.loc 1 611 5 is_stmt 1 view .LVU327
+ 1022              		.loc 1 611 38 is_stmt 0 view .LVU328
+ 1023 0028 FC60     		str	r4, [r7, #12]
+ 612:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 613:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     taskENTER_CRITICAL();
+ 1024              		.loc 1 613 5 is_stmt 1 view .LVU329
+ 1025 002a FFF7FEFF 		bl	vPortEnterCritical
+ 1026              	.LVL90:
+ 614:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     {
+ 615:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxHeapStats->xAvailableHeapSpaceInBytes = xFreeBytesRemaining;
+ 1027              		.loc 1 615 9 view .LVU330
+ 1028              		.loc 1 615 49 is_stmt 0 view .LVU331
+ 1029 002e 0F4B     		ldr	r3, .L109+4
+ 1030 0030 1B68     		ldr	r3, [r3]
+ 1031 0032 3B60     		str	r3, [r7]
+ 616:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxHeapStats->xNumberOfSuccessfulAllocations = xNumberOfSuccessfulAllocations;
+ 1032              		.loc 1 616 9 is_stmt 1 view .LVU332
+ 1033              		.loc 1 616 53 is_stmt 0 view .LVU333
+ 1034 0034 0E4B     		ldr	r3, .L109+8
+ 1035 0036 1B68     		ldr	r3, [r3]
+ 1036 0038 7B61     		str	r3, [r7, #20]
+ 617:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxHeapStats->xNumberOfSuccessfulFrees = xNumberOfSuccessfulFrees;
+ 1037              		.loc 1 617 9 is_stmt 1 view .LVU334
+ 1038              		.loc 1 617 47 is_stmt 0 view .LVU335
+ 1039 003a 0E4B     		ldr	r3, .L109+12
+ 1040 003c 1B68     		ldr	r3, [r3]
+ 1041 003e BB61     		str	r3, [r7, #24]
+ 618:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****         pxHeapStats->xMinimumEverFreeBytesRemaining = xMinimumEverFreeBytesRemaining;
+ 1042              		.loc 1 618 9 is_stmt 1 view .LVU336
+ 1043              		.loc 1 618 53 is_stmt 0 view .LVU337
+ 1044 0040 0D4B     		ldr	r3, .L109+16
+ 1045 0042 1B68     		ldr	r3, [r3]
+ 1046 0044 3B61     		str	r3, [r7, #16]
+ 619:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     }
+ 620:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     taskEXIT_CRITICAL();
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 34
+
+
+ 1047              		.loc 1 620 5 is_stmt 1 view .LVU338
+ 1048 0046 FFF7FEFF 		bl	vPortExitCritical
+ 1049              	.LVL91:
+ 621:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 1050              		.loc 1 621 1 is_stmt 0 view .LVU339
+ 1051 004a F8BD     		pop	{r3, r4, r5, r6, r7, pc}
+ 1052              	.LVL92:
+ 1053              	.L102:
+ 603:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             }
+ 1054              		.loc 1 603 17 is_stmt 1 view .LVU340
+ 603:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             }
+ 1055              		.loc 1 603 25 is_stmt 0 view .LVU341
+ 1056 004c 1B68     		ldr	r3, [r3]
+ 1057              	.LVL93:
+ 1058              	.L99:
+ 585:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****             {
+ 1059              		.loc 1 585 28 is_stmt 1 view .LVU342
+ 1060 004e 0B4A     		ldr	r2, .L109+20
+ 1061 0050 1268     		ldr	r2, [r2]
+ 1062 0052 9A42     		cmp	r2, r3
+ 1063 0054 E4D0     		beq	.L100
+ 589:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 1064              		.loc 1 589 17 view .LVU343
+ 589:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 1065              		.loc 1 589 24 is_stmt 0 view .LVU344
+ 1066 0056 0134     		adds	r4, r4, #1
+ 1067              	.LVL94:
+ 591:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 1068              		.loc 1 591 17 is_stmt 1 view .LVU345
+ 591:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 1069              		.loc 1 591 28 is_stmt 0 view .LVU346
+ 1070 0058 5A68     		ldr	r2, [r3, #4]
+ 591:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 1071              		.loc 1 591 19 view .LVU347
+ 1072 005a AA42     		cmp	r2, r5
+ 1073 005c 00D9     		bls	.L101
+ 593:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 1074              		.loc 1 593 30 view .LVU348
+ 1075 005e 1546     		mov	r5, r2
+ 1076              	.LVL95:
+ 1077              	.L101:
+ 596:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 1078              		.loc 1 596 17 is_stmt 1 view .LVU349
+ 596:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 {
+ 1079              		.loc 1 596 19 is_stmt 0 view .LVU350
+ 1080 0060 B242     		cmp	r2, r6
+ 1081 0062 F3D2     		bcs	.L102
+ 598:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 1082              		.loc 1 598 30 view .LVU351
+ 1083 0064 1646     		mov	r6, r2
+ 1084              	.LVL96:
+ 598:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****                 }
+ 1085              		.loc 1 598 30 view .LVU352
+ 1086 0066 F1E7     		b	.L102
+ 1087              	.L110:
+ 1088              		.align	2
+ 1089              	.L109:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 35
+
+
+ 1090 0068 00000000 		.word	xStart
+ 1091 006c 00000000 		.word	xFreeBytesRemaining
+ 1092 0070 00000000 		.word	xNumberOfSuccessfulAllocations
+ 1093 0074 00000000 		.word	xNumberOfSuccessfulFrees
+ 1094 0078 00000000 		.word	xMinimumEverFreeBytesRemaining
+ 1095 007c 00000000 		.word	pxEnd
+ 1096              		.cfi_endproc
+ 1097              	.LFE9:
+ 1099              		.section	.text.vPortHeapResetState,"ax",%progbits
+ 1100              		.align	1
+ 1101              		.global	vPortHeapResetState
+ 1102              		.syntax unified
+ 1103              		.thumb
+ 1104              		.thumb_func
+ 1106              	vPortHeapResetState:
+ 1107              	.LFB10:
+ 622:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*-----------------------------------------------------------*/
+ 623:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 624:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** /*
+ 625:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * Reset the state in this file. This state is normally initialized at start up.
+ 626:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * This function must be called by the application before restarting the
+ 627:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  * scheduler.
+ 628:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****  */
+ 629:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** void vPortHeapResetState( void )
+ 630:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** {
+ 1108              		.loc 1 630 1 is_stmt 1 view -0
+ 1109              		.cfi_startproc
+ 1110              		@ args = 0, pretend = 0, frame = 0
+ 1111              		@ frame_needed = 0, uses_anonymous_args = 0
+ 1112              		@ link register save eliminated.
+ 631:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     pxEnd = NULL;
+ 1113              		.loc 1 631 5 view .LVU354
+ 1114              		.loc 1 631 11 is_stmt 0 view .LVU355
+ 1115 0000 0023     		movs	r3, #0
+ 1116 0002 054A     		ldr	r2, .L112
+ 1117 0004 1360     		str	r3, [r2]
+ 632:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** 
+ 633:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     xFreeBytesRemaining = ( size_t ) 0U;
+ 1118              		.loc 1 633 5 is_stmt 1 view .LVU356
+ 1119              		.loc 1 633 25 is_stmt 0 view .LVU357
+ 1120 0006 054A     		ldr	r2, .L112+4
+ 1121 0008 1360     		str	r3, [r2]
+ 634:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     xMinimumEverFreeBytesRemaining = ( size_t ) 0U;
+ 1122              		.loc 1 634 5 is_stmt 1 view .LVU358
+ 1123              		.loc 1 634 36 is_stmt 0 view .LVU359
+ 1124 000a 054A     		ldr	r2, .L112+8
+ 1125 000c 1360     		str	r3, [r2]
+ 635:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     xNumberOfSuccessfulAllocations = ( size_t ) 0U;
+ 1126              		.loc 1 635 5 is_stmt 1 view .LVU360
+ 1127              		.loc 1 635 36 is_stmt 0 view .LVU361
+ 1128 000e 054A     		ldr	r2, .L112+12
+ 1129 0010 1360     		str	r3, [r2]
+ 636:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c ****     xNumberOfSuccessfulFrees = ( size_t ) 0U;
+ 1130              		.loc 1 636 5 is_stmt 1 view .LVU362
+ 1131              		.loc 1 636 30 is_stmt 0 view .LVU363
+ 1132 0012 054A     		ldr	r2, .L112+16
+ 1133 0014 1360     		str	r3, [r2]
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 36
+
+
+ 637:Middlewares/Third_Party/FreeRTOS/Source/portable/MemMang/heap_4.c **** }
+ 1134              		.loc 1 637 1 view .LVU364
+ 1135 0016 7047     		bx	lr
+ 1136              	.L113:
+ 1137              		.align	2
+ 1138              	.L112:
+ 1139 0018 00000000 		.word	pxEnd
+ 1140 001c 00000000 		.word	xFreeBytesRemaining
+ 1141 0020 00000000 		.word	xMinimumEverFreeBytesRemaining
+ 1142 0024 00000000 		.word	xNumberOfSuccessfulAllocations
+ 1143 0028 00000000 		.word	xNumberOfSuccessfulFrees
+ 1144              		.cfi_endproc
+ 1145              	.LFE10:
+ 1147              		.section	.bss.xNumberOfSuccessfulFrees,"aw",%nobits
+ 1148              		.align	2
+ 1151              	xNumberOfSuccessfulFrees:
+ 1152 0000 00000000 		.space	4
+ 1153              		.section	.bss.xNumberOfSuccessfulAllocations,"aw",%nobits
+ 1154              		.align	2
+ 1157              	xNumberOfSuccessfulAllocations:
+ 1158 0000 00000000 		.space	4
+ 1159              		.section	.bss.xMinimumEverFreeBytesRemaining,"aw",%nobits
+ 1160              		.align	2
+ 1163              	xMinimumEverFreeBytesRemaining:
+ 1164 0000 00000000 		.space	4
+ 1165              		.section	.bss.xFreeBytesRemaining,"aw",%nobits
+ 1166              		.align	2
+ 1169              	xFreeBytesRemaining:
+ 1170 0000 00000000 		.space	4
+ 1171              		.section	.bss.pxEnd,"aw",%nobits
+ 1172              		.align	2
+ 1175              	pxEnd:
+ 1176 0000 00000000 		.space	4
+ 1177              		.section	.bss.xStart,"aw",%nobits
+ 1178              		.align	2
+ 1181              	xStart:
+ 1182 0000 00000000 		.space	8
+ 1182      00000000 
+ 1183              		.section	.bss.ucHeap,"aw",%nobits
+ 1184              		.align	2
+ 1187              	ucHeap:
+ 1188 0000 00000000 		.space	66560
+ 1188      00000000 
+ 1188      00000000 
+ 1188      00000000 
+ 1188      00000000 
+ 1189              		.text
+ 1190              	.Letext0:
+ 1191              		.file 2 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/inc
+ 1192              		.file 3 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 1193              		.file 4 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 1194              		.file 5 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portmacrocom
+ 1195              		.file 6 "Middlewares/Third_Party/FreeRTOS/Source/include/portable.h"
+ 1196              		.file 7 "Middlewares/Third_Party/FreeRTOS/Source/include/task.h"
+ 1197              		.file 8 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 1198              		.file 9 "<built-in>"
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s 			page 37
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 heap_4.c
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:22     .text.prvHeapInit:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:27     .text.prvHeapInit:00000000 prvHeapInit
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:123    .text.prvHeapInit:00000044 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1187   .bss.ucHeap:00000000 ucHeap
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1181   .bss.xStart:00000000 xStart
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1175   .bss.pxEnd:00000000 pxEnd
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1163   .bss.xMinimumEverFreeBytesRemaining:00000000 xMinimumEverFreeBytesRemaining
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1169   .bss.xFreeBytesRemaining:00000000 xFreeBytesRemaining
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:132    .text.prvInsertBlockIntoFreeList:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:137    .text.prvInsertBlockIntoFreeList:00000000 prvInsertBlockIntoFreeList
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:271    .text.prvInsertBlockIntoFreeList:00000068 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:279    .text.pvPortMalloc:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:285    .text.pvPortMalloc:00000000 pvPortMalloc
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:642    .text.pvPortMalloc:00000124 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1157   .bss.xNumberOfSuccessfulAllocations:00000000 xNumberOfSuccessfulAllocations
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:653    .text.vPortFree:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:659    .text.vPortFree:00000000 vPortFree
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:777    .text.vPortFree:00000064 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1151   .bss.xNumberOfSuccessfulFrees:00000000 xNumberOfSuccessfulFrees
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:785    .text.xPortGetFreeHeapSize:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:791    .text.xPortGetFreeHeapSize:00000000 xPortGetFreeHeapSize
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:806    .text.xPortGetFreeHeapSize:00000008 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:811    .text.xPortGetMinimumEverFreeHeapSize:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:817    .text.xPortGetMinimumEverFreeHeapSize:00000000 xPortGetMinimumEverFreeHeapSize
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:832    .text.xPortGetMinimumEverFreeHeapSize:00000008 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:837    .text.xPortResetHeapMinimumEverFreeHeapSize:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:843    .text.xPortResetHeapMinimumEverFreeHeapSize:00000000 xPortResetHeapMinimumEverFreeHeapSize
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:861    .text.xPortResetHeapMinimumEverFreeHeapSize:0000000c $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:867    .text.vPortInitialiseBlocks:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:873    .text.vPortInitialiseBlocks:00000000 vPortInitialiseBlocks
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:886    .text.pvPortCalloc:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:892    .text.pvPortCalloc:00000000 pvPortCalloc
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:957    .text.vPortGetHeapStats:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:963    .text.vPortGetHeapStats:00000000 vPortGetHeapStats
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1090   .text.vPortGetHeapStats:00000068 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1100   .text.vPortHeapResetState:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1106   .text.vPortHeapResetState:00000000 vPortHeapResetState
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1139   .text.vPortHeapResetState:00000018 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1148   .bss.xNumberOfSuccessfulFrees:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1154   .bss.xNumberOfSuccessfulAllocations:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1160   .bss.xMinimumEverFreeBytesRemaining:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1166   .bss.xFreeBytesRemaining:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1172   .bss.pxEnd:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1178   .bss.xStart:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccltHt2Z.s:1184   .bss.ucHeap:00000000 $d
+
+UNDEFINED SYMBOLS
+ulSetInterruptMask
+vTaskSuspendAll
+xTaskResumeAll
+memset
+vPortEnterCritical
+vPortExitCritical

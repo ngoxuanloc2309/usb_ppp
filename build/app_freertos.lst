@@ -1,0 +1,256 @@
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s 			page 1
+
+
+   1              		.cpu cortex-m33
+   2              		.arch armv8-m.main
+   3              		.fpu fpv5-sp-d16
+   4              		.arch_extension dsp
+   5              		.eabi_attribute 27, 1
+   6              		.eabi_attribute 28, 1
+   7              		.eabi_attribute 20, 1
+   8              		.eabi_attribute 21, 1
+   9              		.eabi_attribute 23, 3
+  10              		.eabi_attribute 24, 1
+  11              		.eabi_attribute 25, 1
+  12              		.eabi_attribute 26, 1
+  13              		.eabi_attribute 30, 1
+  14              		.eabi_attribute 34, 1
+  15              		.eabi_attribute 18, 4
+  16              		.file	"app_freertos.c"
+  17              		.text
+  18              	.Ltext0:
+  19              		.cfi_sections	.debug_frame
+  20              		.file 1 "Core/Src/app_freertos.c"
+  21              		.section	.text.StartDefaultTask,"ax",%progbits
+  22              		.align	1
+  23              		.global	StartDefaultTask
+  24              		.syntax unified
+  25              		.thumb
+  26              		.thumb_func
+  28              	StartDefaultTask:
+  29              	.LVL0:
+  30              	.LFB161:
+   1:Core/Src/app_freertos.c **** /* USER CODE BEGIN Header */
+   2:Core/Src/app_freertos.c **** /**
+   3:Core/Src/app_freertos.c ****   ******************************************************************************
+   4:Core/Src/app_freertos.c ****   * File Name          : app_freertos.c
+   5:Core/Src/app_freertos.c ****   * Description        : FreeRTOS applicative file
+   6:Core/Src/app_freertos.c ****   ******************************************************************************
+   7:Core/Src/app_freertos.c ****   * @attention
+   8:Core/Src/app_freertos.c ****   *
+   9:Core/Src/app_freertos.c ****   * Copyright (c) 2026 STMicroelectronics.
+  10:Core/Src/app_freertos.c ****   * All rights reserved.
+  11:Core/Src/app_freertos.c ****   *
+  12:Core/Src/app_freertos.c ****   * This software is licensed under terms that can be found in the LICENSE file
+  13:Core/Src/app_freertos.c ****   * in the root directory of this software component.
+  14:Core/Src/app_freertos.c ****   * If no LICENSE file comes with this software, it is provided AS-IS.
+  15:Core/Src/app_freertos.c ****   *
+  16:Core/Src/app_freertos.c ****   ******************************************************************************
+  17:Core/Src/app_freertos.c ****   */
+  18:Core/Src/app_freertos.c **** /* USER CODE END Header */
+  19:Core/Src/app_freertos.c **** 
+  20:Core/Src/app_freertos.c **** /* Includes ------------------------------------------------------------------*/
+  21:Core/Src/app_freertos.c **** #include "app_freertos.h"
+  22:Core/Src/app_freertos.c **** 
+  23:Core/Src/app_freertos.c **** /* Private includes ----------------------------------------------------------*/
+  24:Core/Src/app_freertos.c **** /* USER CODE BEGIN Includes */
+  25:Core/Src/app_freertos.c **** 
+  26:Core/Src/app_freertos.c **** /* USER CODE END Includes */
+  27:Core/Src/app_freertos.c **** 
+  28:Core/Src/app_freertos.c **** /* Private typedef -----------------------------------------------------------*/
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s 			page 2
+
+
+  29:Core/Src/app_freertos.c **** /* USER CODE BEGIN PTD */
+  30:Core/Src/app_freertos.c **** 
+  31:Core/Src/app_freertos.c **** /* USER CODE END PTD */
+  32:Core/Src/app_freertos.c **** 
+  33:Core/Src/app_freertos.c **** /* Private define ------------------------------------------------------------*/
+  34:Core/Src/app_freertos.c **** /* USER CODE BEGIN PD */
+  35:Core/Src/app_freertos.c **** 
+  36:Core/Src/app_freertos.c **** /* USER CODE END PD */
+  37:Core/Src/app_freertos.c **** 
+  38:Core/Src/app_freertos.c **** /* Private macro -------------------------------------------------------------*/
+  39:Core/Src/app_freertos.c **** /* USER CODE BEGIN PM */
+  40:Core/Src/app_freertos.c **** 
+  41:Core/Src/app_freertos.c **** /* USER CODE END PM */
+  42:Core/Src/app_freertos.c **** 
+  43:Core/Src/app_freertos.c **** /* Private variables ---------------------------------------------------------*/
+  44:Core/Src/app_freertos.c **** /* USER CODE BEGIN Variables */
+  45:Core/Src/app_freertos.c **** 
+  46:Core/Src/app_freertos.c **** /* USER CODE END Variables */
+  47:Core/Src/app_freertos.c **** /* Definitions for defaultTask */
+  48:Core/Src/app_freertos.c **** osThreadId_t defaultTaskHandle;
+  49:Core/Src/app_freertos.c **** const osThreadAttr_t defaultTask_attributes = {
+  50:Core/Src/app_freertos.c ****   .name = "defaultTask",
+  51:Core/Src/app_freertos.c ****   .priority = (osPriority_t) osPriorityNormal,
+  52:Core/Src/app_freertos.c ****   .stack_size = 128 * 4
+  53:Core/Src/app_freertos.c **** };
+  54:Core/Src/app_freertos.c **** 
+  55:Core/Src/app_freertos.c **** /* Private function prototypes -----------------------------------------------*/
+  56:Core/Src/app_freertos.c **** /* USER CODE BEGIN FunctionPrototypes */
+  57:Core/Src/app_freertos.c **** 
+  58:Core/Src/app_freertos.c **** /* USER CODE END FunctionPrototypes */
+  59:Core/Src/app_freertos.c **** 
+  60:Core/Src/app_freertos.c **** /**
+  61:Core/Src/app_freertos.c ****   * @brief  FreeRTOS initialization
+  62:Core/Src/app_freertos.c ****   * @param  None
+  63:Core/Src/app_freertos.c ****   * @retval None
+  64:Core/Src/app_freertos.c ****   */
+  65:Core/Src/app_freertos.c **** void MX_FREERTOS_Init(void) {
+  66:Core/Src/app_freertos.c ****   /* USER CODE BEGIN Init */
+  67:Core/Src/app_freertos.c **** 
+  68:Core/Src/app_freertos.c ****   /* USER CODE END Init */
+  69:Core/Src/app_freertos.c **** 
+  70:Core/Src/app_freertos.c ****   /* USER CODE BEGIN RTOS_MUTEX */
+  71:Core/Src/app_freertos.c ****   /* add mutexes, ... */
+  72:Core/Src/app_freertos.c ****   /* USER CODE END RTOS_MUTEX */
+  73:Core/Src/app_freertos.c **** 
+  74:Core/Src/app_freertos.c ****   /* USER CODE BEGIN RTOS_SEMAPHORES */
+  75:Core/Src/app_freertos.c ****   /* add semaphores, ... */
+  76:Core/Src/app_freertos.c ****   /* USER CODE END RTOS_SEMAPHORES */
+  77:Core/Src/app_freertos.c **** 
+  78:Core/Src/app_freertos.c ****   /* USER CODE BEGIN RTOS_TIMERS */
+  79:Core/Src/app_freertos.c ****   /* start timers, add new ones, ... */
+  80:Core/Src/app_freertos.c ****   /* USER CODE END RTOS_TIMERS */
+  81:Core/Src/app_freertos.c **** 
+  82:Core/Src/app_freertos.c ****   /* USER CODE BEGIN RTOS_QUEUES */
+  83:Core/Src/app_freertos.c ****   /* add queues, ... */
+  84:Core/Src/app_freertos.c ****   /* USER CODE END RTOS_QUEUES */
+  85:Core/Src/app_freertos.c ****   /* creation of defaultTask */
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s 			page 3
+
+
+  86:Core/Src/app_freertos.c ****   defaultTaskHandle = osThreadNew(StartDefaultTask, NULL, &defaultTask_attributes);
+  87:Core/Src/app_freertos.c **** 
+  88:Core/Src/app_freertos.c ****   /* USER CODE BEGIN RTOS_THREADS */
+  89:Core/Src/app_freertos.c ****   /* add threads, ... */
+  90:Core/Src/app_freertos.c ****   /* USER CODE END RTOS_THREADS */
+  91:Core/Src/app_freertos.c **** 
+  92:Core/Src/app_freertos.c ****   /* USER CODE BEGIN RTOS_EVENTS */
+  93:Core/Src/app_freertos.c ****   /* add events, ... */
+  94:Core/Src/app_freertos.c ****   /* USER CODE END RTOS_EVENTS */
+  95:Core/Src/app_freertos.c **** 
+  96:Core/Src/app_freertos.c **** }
+  97:Core/Src/app_freertos.c **** /* USER CODE BEGIN Header_StartDefaultTask */
+  98:Core/Src/app_freertos.c **** /**
+  99:Core/Src/app_freertos.c **** * @brief Function implementing the defaultTask thread.
+ 100:Core/Src/app_freertos.c **** * @param argument: Not used
+ 101:Core/Src/app_freertos.c **** * @retval None
+ 102:Core/Src/app_freertos.c **** */
+ 103:Core/Src/app_freertos.c **** /* USER CODE END Header_StartDefaultTask */
+ 104:Core/Src/app_freertos.c **** void StartDefaultTask(void *argument)
+ 105:Core/Src/app_freertos.c **** {
+  31              		.loc 1 105 1 view -0
+  32              		.cfi_startproc
+  33              		@ Volatile: function does not return.
+  34              		@ args = 0, pretend = 0, frame = 0
+  35              		@ frame_needed = 0, uses_anonymous_args = 0
+  36              		.loc 1 105 1 is_stmt 0 view .LVU1
+  37 0000 08B5     		push	{r3, lr}
+  38              	.LCFI0:
+  39              		.cfi_def_cfa_offset 8
+  40              		.cfi_offset 3, -8
+  41              		.cfi_offset 14, -4
+ 106:Core/Src/app_freertos.c ****   /* USER CODE BEGIN defaultTask */
+ 107:Core/Src/app_freertos.c ****   osThreadExit();
+  42              		.loc 1 107 3 is_stmt 1 view .LVU2
+  43 0002 FFF7FEFF 		bl	osThreadExit
+  44              	.LVL1:
+  45              		.loc 1 107 3 is_stmt 0 view .LVU3
+  46              		.cfi_endproc
+  47              	.LFE161:
+  49              		.section	.text.MX_FREERTOS_Init,"ax",%progbits
+  50              		.align	1
+  51              		.global	MX_FREERTOS_Init
+  52              		.syntax unified
+  53              		.thumb
+  54              		.thumb_func
+  56              	MX_FREERTOS_Init:
+  57              	.LFB160:
+  65:Core/Src/app_freertos.c ****   /* USER CODE BEGIN Init */
+  58              		.loc 1 65 29 is_stmt 1 view -0
+  59              		.cfi_startproc
+  60              		@ args = 0, pretend = 0, frame = 0
+  61              		@ frame_needed = 0, uses_anonymous_args = 0
+  62 0000 08B5     		push	{r3, lr}
+  63              	.LCFI1:
+  64              		.cfi_def_cfa_offset 8
+  65              		.cfi_offset 3, -8
+  66              		.cfi_offset 14, -4
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s 			page 4
+
+
+  86:Core/Src/app_freertos.c **** 
+  67              		.loc 1 86 3 view .LVU5
+  86:Core/Src/app_freertos.c **** 
+  68              		.loc 1 86 23 is_stmt 0 view .LVU6
+  69 0002 044A     		ldr	r2, .L5
+  70 0004 0021     		movs	r1, #0
+  71 0006 0448     		ldr	r0, .L5+4
+  72 0008 FFF7FEFF 		bl	osThreadNew
+  73              	.LVL2:
+  86:Core/Src/app_freertos.c **** 
+  74              		.loc 1 86 21 discriminator 1 view .LVU7
+  75 000c 034B     		ldr	r3, .L5+8
+  76 000e 1860     		str	r0, [r3]
+  96:Core/Src/app_freertos.c **** /* USER CODE BEGIN Header_StartDefaultTask */
+  77              		.loc 1 96 1 view .LVU8
+  78 0010 08BD     		pop	{r3, pc}
+  79              	.L6:
+  80 0012 00BF     		.align	2
+  81              	.L5:
+  82 0014 00000000 		.word	defaultTask_attributes
+  83 0018 00000000 		.word	StartDefaultTask
+  84 001c 00000000 		.word	defaultTaskHandle
+  85              		.cfi_endproc
+  86              	.LFE160:
+  88              		.global	defaultTask_attributes
+  89              		.section	.rodata.str1.4,"aMS",%progbits,1
+  90              		.align	2
+  91              	.LC0:
+  92 0000 64656661 		.ascii	"defaultTask\000"
+  92      756C7454 
+  92      61736B00 
+  93              		.section	.rodata.defaultTask_attributes,"a"
+  94              		.align	2
+  97              	defaultTask_attributes:
+  98 0000 00000000 		.word	.LC0
+  99 0004 00000000 		.space	16
+  99      00000000 
+  99      00000000 
+  99      00000000 
+ 100 0014 00020000 		.word	512
+ 101 0018 18000000 		.word	24
+ 102 001c 00000000 		.space	8
+ 102      00000000 
+ 103              		.global	defaultTaskHandle
+ 104              		.section	.bss.defaultTaskHandle,"aw",%nobits
+ 105              		.align	2
+ 108              	defaultTaskHandle:
+ 109 0000 00000000 		.space	4
+ 110              		.text
+ 111              	.Letext0:
+ 112              		.file 2 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 113              		.file 3 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 114              		.file 4 "Middlewares/Third_Party/CMSIS/RTOS2/Include/cmsis_os2.h"
+ 115              		.file 5 "Core/Inc/app_freertos.h"
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s 			page 5
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 app_freertos.c
+C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s:22     .text.StartDefaultTask:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s:28     .text.StartDefaultTask:00000000 StartDefaultTask
+C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s:50     .text.MX_FREERTOS_Init:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s:56     .text.MX_FREERTOS_Init:00000000 MX_FREERTOS_Init
+C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s:82     .text.MX_FREERTOS_Init:00000014 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s:97     .rodata.defaultTask_attributes:00000000 defaultTask_attributes
+C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s:108    .bss.defaultTaskHandle:00000000 defaultTaskHandle
+C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s:90     .rodata.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s:94     .rodata.defaultTask_attributes:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccCPdXnU.s:105    .bss.defaultTaskHandle:00000000 $d
+
+UNDEFINED SYMBOLS
+osThreadExit
+osThreadNew

@@ -1,0 +1,958 @@
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 1
+
+
+   1              		.cpu cortex-m33
+   2              		.arch armv8-m.main
+   3              		.fpu fpv5-sp-d16
+   4              		.arch_extension dsp
+   5              		.eabi_attribute 27, 1
+   6              		.eabi_attribute 28, 1
+   7              		.eabi_attribute 20, 1
+   8              		.eabi_attribute 21, 1
+   9              		.eabi_attribute 23, 3
+  10              		.eabi_attribute 24, 1
+  11              		.eabi_attribute 25, 1
+  12              		.eabi_attribute 26, 1
+  13              		.eabi_attribute 30, 1
+  14              		.eabi_attribute 34, 1
+  15              		.eabi_attribute 18, 4
+  16              		.file	"logger.c"
+  17              		.text
+  18              	.Ltext0:
+  19              		.cfi_sections	.debug_frame
+  20              		.file 1 "USB_PPP/services/logger/logger.c"
+  21              		.section	.text.serial_write_func,"ax",%progbits
+  22              		.align	1
+  23              		.syntax unified
+  24              		.thumb
+  25              		.thumb_func
+  27              	serial_write_func:
+  28              	.LVL0:
+  29              	.LFB3:
+   1:USB_PPP/services/logger/logger.c **** #include "logger.h"
+   2:USB_PPP/services/logger/logger.c **** 
+   3:USB_PPP/services/logger/logger.c **** 
+   4:USB_PPP/services/logger/logger.c **** #if FREE_RTOS
+   5:USB_PPP/services/logger/logger.c **** 
+   6:USB_PPP/services/logger/logger.c **** #include <FreeRTOS.h>
+   7:USB_PPP/services/logger/logger.c **** #include <semphr.h>
+   8:USB_PPP/services/logger/logger.c **** 
+   9:USB_PPP/services/logger/logger.c **** static SemaphoreHandle_t logger_mutex = NULL;
+  10:USB_PPP/services/logger/logger.c **** 
+  11:USB_PPP/services/logger/logger.c **** #endif
+  12:USB_PPP/services/logger/logger.c **** 
+  13:USB_PPP/services/logger/logger.c **** #include <stdio.h>
+  14:USB_PPP/services/logger/logger.c **** #include <stdarg.h>
+  15:USB_PPP/services/logger/logger.c **** #include <string.h>
+  16:USB_PPP/services/logger/logger.c **** #include <time.h>
+  17:USB_PPP/services/logger/logger.c **** // #include "app_config.h"
+  18:USB_PPP/services/logger/logger.c **** #define LOGGER_EN 1
+  19:USB_PPP/services/logger/logger.c **** // Global variables to keep track of log files.
+  20:USB_PPP/services/logger/logger.c **** static int LOG_LEVEL = LOGGER_INFO;
+  21:USB_PPP/services/logger/logger.c **** // static bool write_to_file = false;
+  22:USB_PPP/services/logger/logger.c **** 
+  23:USB_PPP/services/logger/logger.c **** static void serial_write_func(const char *s);
+  24:USB_PPP/services/logger/logger.c **** 
+  25:USB_PPP/services/logger/logger.c **** static p_log_func serial_write = serial_write_func;
+  26:USB_PPP/services/logger/logger.c **** 
+  27:USB_PPP/services/logger/logger.c **** static void serial_write_func(const char *s)
+  28:USB_PPP/services/logger/logger.c **** {
+  30              		.loc 1 28 1 view -0
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 2
+
+
+  31              		.cfi_startproc
+  32              		@ args = 0, pretend = 0, frame = 0
+  33              		@ frame_needed = 0, uses_anonymous_args = 0
+  34              		.loc 1 28 1 is_stmt 0 view .LVU1
+  35 0000 08B5     		push	{r3, lr}
+  36              	.LCFI0:
+  37              		.cfi_def_cfa_offset 8
+  38              		.cfi_offset 3, -8
+  39              		.cfi_offset 14, -4
+  29:USB_PPP/services/logger/logger.c ****     printf(s);
+  40              		.loc 1 29 5 is_stmt 1 view .LVU2
+  41 0002 FFF7FEFF 		bl	printf
+  42              	.LVL1:
+  30:USB_PPP/services/logger/logger.c **** }
+  43              		.loc 1 30 1 is_stmt 0 view .LVU3
+  44 0006 08BD     		pop	{r3, pc}
+  45              		.cfi_endproc
+  46              	.LFE3:
+  48              		.section	.rodata.log_func.str1.4,"aMS",%progbits,1
+  49              		.align	2
+  50              	.LC0:
+  51 0000 25732573 		.ascii	"%s%s%s : \000"
+  51      2573203A 
+  51      2000
+  52 000a 0000     		.align	2
+  53              	.LC1:
+  54 000c 0D0A00   		.ascii	"\015\012\000"
+  55              		.section	.text.log_func,"ax",%progbits
+  56              		.align	1
+  57              		.global	log_func
+  58              		.syntax unified
+  59              		.thumb
+  60              		.thumb_func
+  62              	log_func:
+  63              	.LVL2:
+  64              	.LFB4:
+  31:USB_PPP/services/logger/logger.c **** 
+  32:USB_PPP/services/logger/logger.c **** static const char *log_level_strings[] = {
+  33:USB_PPP/services/logger/logger.c ****     "[OFF]",
+  34:USB_PPP/services/logger/logger.c ****     "[ERROR]",
+  35:USB_PPP/services/logger/logger.c ****     "[WARNING]",
+  36:USB_PPP/services/logger/logger.c ****     "[INFO]",
+  37:USB_PPP/services/logger/logger.c ****     "[DEBUG]",
+  38:USB_PPP/services/logger/logger.c ****     
+  39:USB_PPP/services/logger/logger.c **** };
+  40:USB_PPP/services/logger/logger.c **** // const char *colors[] = {
+  41:USB_PPP/services/logger/logger.c **** //     "\x1B[34m",
+  42:USB_PPP/services/logger/logger.c **** //     "\x1B[32m",
+  43:USB_PPP/services/logger/logger.c **** //     "\x1B[33m",
+  44:USB_PPP/services/logger/logger.c **** //     "\x1B[31m",
+  45:USB_PPP/services/logger/logger.c **** //     "\x1B[0m",
+  46:USB_PPP/services/logger/logger.c **** // };
+  47:USB_PPP/services/logger/logger.c **** const char *colors[] = {
+  48:USB_PPP/services/logger/logger.c ****     "\x1B[0m",
+  49:USB_PPP/services/logger/logger.c ****     "\x1B[31m",
+  50:USB_PPP/services/logger/logger.c ****     "\x1B[33m",
+  51:USB_PPP/services/logger/logger.c ****     "\x1B[32m",
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 3
+
+
+  52:USB_PPP/services/logger/logger.c ****     "\x1B[34m", 
+  53:USB_PPP/services/logger/logger.c ****     
+  54:USB_PPP/services/logger/logger.c **** };
+  55:USB_PPP/services/logger/logger.c **** static const char *banner =
+  56:USB_PPP/services/logger/logger.c ****     "                                                                         ******               
+  57:USB_PPP/services/logger/logger.c ****     "                                                                           *****,.          ##
+  58:USB_PPP/services/logger/logger.c ****     "                                                                             ,,,,,,,     ,####
+  59:USB_PPP/services/logger/logger.c ****     " ###########                                                     ##     --     ,,,,,,,   #####
+  60:USB_PPP/services/logger/logger.c ****     " ##          (##      ## (##########)  ##########  ###########. #####   ##       ,,,,,,,   #\r
+  61:USB_PPP/services/logger/logger.c ****     "   -------##   ##   (##  (##       ##  ##.......#. ##       ,##  ##     ##         ,,,,,.\r\n"
+  62:USB_PPP/services/logger/logger.c ****     " ###########    (####    (#,       ##  ##       #. #########,##  ##     ##       ,***,..   #\r
+  63:USB_PPP/services/logger/logger.c ****     "                 *##                               ##                          ,,,,,,*   (###(
+  64:USB_PPP/services/logger/logger.c ****     "               ###                                 ##                        ,,,,,,.      ####
+  65:USB_PPP/services/logger/logger.c ****     "                                                                          ......,,         ###
+  66:USB_PPP/services/logger/logger.c **** 
+  67:USB_PPP/services/logger/logger.c **** char buff[4096];
+  68:USB_PPP/services/logger/logger.c **** 
+  69:USB_PPP/services/logger/logger.c **** void log_func(LOGGING_LEVELS level, const char *TAG, const char *frmt, ...)
+  70:USB_PPP/services/logger/logger.c **** {
+  65              		.loc 1 70 1 is_stmt 1 view -0
+  66              		.cfi_startproc
+  67              		@ args = 4, pretend = 8, frame = 8
+  68              		@ frame_needed = 0, uses_anonymous_args = 1
+  69              		.loc 1 70 1 is_stmt 0 view .LVU5
+  70 0000 0CB4     		push	{r2, r3}
+  71              	.LCFI1:
+  72              		.cfi_def_cfa_offset 8
+  73              		.cfi_offset 2, -8
+  74              		.cfi_offset 3, -4
+  75 0002 F0B5     		push	{r4, r5, r6, r7, lr}
+  76              	.LCFI2:
+  77              		.cfi_def_cfa_offset 28
+  78              		.cfi_offset 4, -28
+  79              		.cfi_offset 5, -24
+  80              		.cfi_offset 6, -20
+  81              		.cfi_offset 7, -16
+  82              		.cfi_offset 14, -12
+  83 0004 85B0     		sub	sp, sp, #20
+  84              	.LCFI3:
+  85              		.cfi_def_cfa_offset 48
+  71:USB_PPP/services/logger/logger.c **** #if LOGGER_EN
+  72:USB_PPP/services/logger/logger.c ****     if (LOG_LEVEL < level)
+  86              		.loc 1 72 5 is_stmt 1 view .LVU6
+  87              		.loc 1 72 19 is_stmt 0 view .LVU7
+  88 0006 214B     		ldr	r3, .L8
+  89 0008 1B68     		ldr	r3, [r3]
+  90              		.loc 1 72 8 view .LVU8
+  91 000a 9842     		cmp	r0, r3
+  92 000c 04DD     		ble	.L7
+  93              	.LVL3:
+  94              	.L3:
+  73:USB_PPP/services/logger/logger.c ****     {
+  74:USB_PPP/services/logger/logger.c ****         return;
+  75:USB_PPP/services/logger/logger.c ****     }
+  76:USB_PPP/services/logger/logger.c **** #if FREE_RTOS
+  77:USB_PPP/services/logger/logger.c ****     xSemaphoreTake(logger_mutex, portMAX_DELAY);
+  78:USB_PPP/services/logger/logger.c **** #endif
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 4
+
+
+  79:USB_PPP/services/logger/logger.c ****     char *format = buff;
+  80:USB_PPP/services/logger/logger.c ****     sprintf(format, "%s%s%s : ", colors[level], log_level_strings[level], TAG);
+  81:USB_PPP/services/logger/logger.c ****     va_list argp;
+  82:USB_PPP/services/logger/logger.c ****     va_start(argp, frmt);
+  83:USB_PPP/services/logger/logger.c ****     vsprintf(format + strlen(format), frmt, argp);
+  84:USB_PPP/services/logger/logger.c ****     va_end(argp);
+  85:USB_PPP/services/logger/logger.c ****     //    serial_write(colors[level]);
+  86:USB_PPP/services/logger/logger.c ****     //    serial_write(log_level_strings[level]);
+  87:USB_PPP/services/logger/logger.c ****     //    serial_write(TAG);
+  88:USB_PPP/services/logger/logger.c ****     //    serial_write(" : ");
+  89:USB_PPP/services/logger/logger.c ****     //    format[strlen(format)] = '\n';
+  90:USB_PPP/services/logger/logger.c ****     strcat(format, colors[LOGGER_OFF]);
+  91:USB_PPP/services/logger/logger.c ****     strcat(format, "\r\n");
+  92:USB_PPP/services/logger/logger.c ****     if (serial_write == NULL)
+  93:USB_PPP/services/logger/logger.c ****     {
+  94:USB_PPP/services/logger/logger.c ****         return;
+  95:USB_PPP/services/logger/logger.c ****     }
+  96:USB_PPP/services/logger/logger.c ****     serial_write(format);
+  97:USB_PPP/services/logger/logger.c **** 
+  98:USB_PPP/services/logger/logger.c **** #if FREE_RTOS
+  99:USB_PPP/services/logger/logger.c ****     xSemaphoreGive(logger_mutex);
+ 100:USB_PPP/services/logger/logger.c **** #endif
+ 101:USB_PPP/services/logger/logger.c **** 
+ 102:USB_PPP/services/logger/logger.c **** #endif
+ 103:USB_PPP/services/logger/logger.c **** }
+  95              		.loc 1 103 1 view .LVU9
+  96 000e 05B0     		add	sp, sp, #20
+  97              	.LCFI4:
+  98              		.cfi_remember_state
+  99              		.cfi_def_cfa_offset 28
+ 100              		@ sp needed
+ 101 0010 BDE8F040 		pop	{r4, r5, r6, r7, lr}
+ 102              	.LCFI5:
+ 103              		.cfi_restore 14
+ 104              		.cfi_restore 7
+ 105              		.cfi_restore 6
+ 106              		.cfi_restore 5
+ 107              		.cfi_restore 4
+ 108              		.cfi_def_cfa_offset 8
+ 109 0014 02B0     		add	sp, sp, #8
+ 110              	.LCFI6:
+ 111              		.cfi_restore 3
+ 112              		.cfi_restore 2
+ 113              		.cfi_def_cfa_offset 0
+ 114 0016 7047     		bx	lr
+ 115              	.LVL4:
+ 116              	.L7:
+ 117              	.LCFI7:
+ 118              		.cfi_restore_state
+ 119              		.loc 1 103 1 view .LVU10
+ 120 0018 0446     		mov	r4, r0
+ 121 001a 0D46     		mov	r5, r1
+  77:USB_PPP/services/logger/logger.c **** #endif
+ 122              		.loc 1 77 5 is_stmt 1 view .LVU11
+ 123 001c 4FF0FF31 		mov	r1, #-1
+ 124              	.LVL5:
+  77:USB_PPP/services/logger/logger.c **** #endif
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 5
+
+
+ 125              		.loc 1 77 5 is_stmt 0 view .LVU12
+ 126 0020 1B4B     		ldr	r3, .L8+4
+ 127 0022 1868     		ldr	r0, [r3]
+ 128              	.LVL6:
+  77:USB_PPP/services/logger/logger.c **** #endif
+ 129              		.loc 1 77 5 view .LVU13
+ 130 0024 FFF7FEFF 		bl	xQueueSemaphoreTake
+ 131              	.LVL7:
+  79:USB_PPP/services/logger/logger.c ****     sprintf(format, "%s%s%s : ", colors[level], log_level_strings[level], TAG);
+ 132              		.loc 1 79 5 is_stmt 1 view .LVU14
+  80:USB_PPP/services/logger/logger.c ****     va_list argp;
+ 133              		.loc 1 80 5 view .LVU15
+ 134 0028 1A4F     		ldr	r7, .L8+8
+ 135 002a 1B4E     		ldr	r6, .L8+12
+ 136 002c 0095     		str	r5, [sp]
+ 137 002e 1B4B     		ldr	r3, .L8+16
+ 138 0030 53F82430 		ldr	r3, [r3, r4, lsl #2]
+ 139 0034 57F82420 		ldr	r2, [r7, r4, lsl #2]
+ 140 0038 1949     		ldr	r1, .L8+20
+ 141 003a 3046     		mov	r0, r6
+ 142 003c FFF7FEFF 		bl	sprintf
+ 143              	.LVL8:
+  81:USB_PPP/services/logger/logger.c ****     va_start(argp, frmt);
+ 144              		.loc 1 81 5 view .LVU16
+  82:USB_PPP/services/logger/logger.c ****     vsprintf(format + strlen(format), frmt, argp);
+ 145              		.loc 1 82 5 view .LVU17
+ 146 0040 0BAC     		add	r4, sp, #44
+ 147 0042 0394     		str	r4, [sp, #12]
+  83:USB_PPP/services/logger/logger.c ****     va_end(argp);
+ 148              		.loc 1 83 5 view .LVU18
+  83:USB_PPP/services/logger/logger.c ****     va_end(argp);
+ 149              		.loc 1 83 23 is_stmt 0 view .LVU19
+ 150 0044 3046     		mov	r0, r6
+ 151 0046 FFF7FEFF 		bl	strlen
+ 152              	.LVL9:
+  83:USB_PPP/services/logger/logger.c ****     va_end(argp);
+ 153              		.loc 1 83 5 discriminator 1 view .LVU20
+ 154 004a 2246     		mov	r2, r4
+ 155 004c 0A99     		ldr	r1, [sp, #40]
+ 156 004e 3044     		add	r0, r0, r6
+ 157 0050 FFF7FEFF 		bl	vsprintf
+ 158              	.LVL10:
+  84:USB_PPP/services/logger/logger.c ****     //    serial_write(colors[level]);
+ 159              		.loc 1 84 5 is_stmt 1 view .LVU21
+  90:USB_PPP/services/logger/logger.c ****     strcat(format, "\r\n");
+ 160              		.loc 1 90 5 view .LVU22
+ 161 0054 3968     		ldr	r1, [r7]
+ 162 0056 3046     		mov	r0, r6
+ 163 0058 FFF7FEFF 		bl	strcat
+ 164              	.LVL11:
+  91:USB_PPP/services/logger/logger.c ****     if (serial_write == NULL)
+ 165              		.loc 1 91 5 view .LVU23
+ 166 005c 3046     		mov	r0, r6
+ 167 005e FFF7FEFF 		bl	strlen
+ 168              	.LVL12:
+  91:USB_PPP/services/logger/logger.c ****     if (serial_write == NULL)
+ 169              		.loc 1 91 5 is_stmt 0 discriminator 1 view .LVU24
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 6
+
+
+ 170 0062 8219     		adds	r2, r0, r6
+ 171 0064 0F4B     		ldr	r3, .L8+24
+ 172 0066 1988     		ldrh	r1, [r3]	@ unaligned
+ 173 0068 9B78     		ldrb	r3, [r3, #2]	@ zero_extendqisi2
+ 174 006a 3152     		strh	r1, [r6, r0]	@ unaligned
+ 175 006c 9370     		strb	r3, [r2, #2]
+  92:USB_PPP/services/logger/logger.c ****     {
+ 176              		.loc 1 92 5 is_stmt 1 view .LVU25
+  92:USB_PPP/services/logger/logger.c ****     {
+ 177              		.loc 1 92 22 is_stmt 0 view .LVU26
+ 178 006e 0E4B     		ldr	r3, .L8+28
+ 179 0070 1B68     		ldr	r3, [r3]
+  92:USB_PPP/services/logger/logger.c ****     {
+ 180              		.loc 1 92 8 view .LVU27
+ 181 0072 002B     		cmp	r3, #0
+ 182 0074 CBD0     		beq	.L3
+  96:USB_PPP/services/logger/logger.c **** 
+ 183              		.loc 1 96 5 is_stmt 1 view .LVU28
+ 184 0076 3046     		mov	r0, r6
+ 185 0078 9847     		blx	r3
+ 186              	.LVL13:
+  99:USB_PPP/services/logger/logger.c **** #endif
+ 187              		.loc 1 99 5 view .LVU29
+ 188 007a 0023     		movs	r3, #0
+ 189 007c 1A46     		mov	r2, r3
+ 190 007e 1946     		mov	r1, r3
+ 191 0080 0348     		ldr	r0, .L8+4
+ 192 0082 0068     		ldr	r0, [r0]
+ 193 0084 FFF7FEFF 		bl	xQueueGenericSend
+ 194              	.LVL14:
+ 195 0088 C1E7     		b	.L3
+ 196              	.L9:
+ 197 008a 00BF     		.align	2
+ 198              	.L8:
+ 199 008c 00000000 		.word	LOG_LEVEL
+ 200 0090 00000000 		.word	logger_mutex
+ 201 0094 00000000 		.word	colors
+ 202 0098 00000000 		.word	buff
+ 203 009c 00000000 		.word	log_level_strings
+ 204 00a0 00000000 		.word	.LC0
+ 205 00a4 0C000000 		.word	.LC1
+ 206 00a8 00000000 		.word	serial_write
+ 207              		.cfi_endproc
+ 208              	.LFE4:
+ 210              		.section	.text.logger_set_level,"ax",%progbits
+ 211              		.align	1
+ 212              		.global	logger_set_level
+ 213              		.syntax unified
+ 214              		.thumb
+ 215              		.thumb_func
+ 217              	logger_set_level:
+ 218              	.LVL15:
+ 219              	.LFB5:
+ 104:USB_PPP/services/logger/logger.c **** void logger_set_level(LOGGING_LEVELS level)
+ 105:USB_PPP/services/logger/logger.c **** {
+ 220              		.loc 1 105 1 view -0
+ 221              		.cfi_startproc
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 7
+
+
+ 222              		@ args = 0, pretend = 0, frame = 0
+ 223              		@ frame_needed = 0, uses_anonymous_args = 0
+ 224              		@ link register save eliminated.
+ 106:USB_PPP/services/logger/logger.c ****     LOG_LEVEL = level;
+ 225              		.loc 1 106 5 view .LVU31
+ 226              		.loc 1 106 15 is_stmt 0 view .LVU32
+ 227 0000 014B     		ldr	r3, .L11
+ 228 0002 1860     		str	r0, [r3]
+ 107:USB_PPP/services/logger/logger.c **** }
+ 229              		.loc 1 107 1 view .LVU33
+ 230 0004 7047     		bx	lr
+ 231              	.L12:
+ 232 0006 00BF     		.align	2
+ 233              	.L11:
+ 234 0008 00000000 		.word	LOG_LEVEL
+ 235              		.cfi_endproc
+ 236              	.LFE5:
+ 238              		.section	.rodata.log_print_hex.str1.4,"aMS",%progbits,1
+ 239              		.align	2
+ 240              	.LC2:
+ 241 0000 25303258 		.ascii	"%02X \000"
+ 241      2000
+ 242              		.section	.text.log_print_hex,"ax",%progbits
+ 243              		.align	1
+ 244              		.global	log_print_hex
+ 245              		.syntax unified
+ 246              		.thumb
+ 247              		.thumb_func
+ 249              	log_print_hex:
+ 250              	.LVL16:
+ 251              	.LFB6:
+ 108:USB_PPP/services/logger/logger.c **** void log_print_hex(LOGGING_LEVELS level, const char *TAG, uint8_t *hex_buff, uint16_t length)
+ 109:USB_PPP/services/logger/logger.c **** {
+ 252              		.loc 1 109 1 is_stmt 1 view -0
+ 253              		.cfi_startproc
+ 254              		@ args = 0, pretend = 0, frame = 8
+ 255              		@ frame_needed = 0, uses_anonymous_args = 0
+ 256              		.loc 1 109 1 is_stmt 0 view .LVU35
+ 257 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 258              	.LCFI8:
+ 259              		.cfi_def_cfa_offset 24
+ 260              		.cfi_offset 4, -24
+ 261              		.cfi_offset 5, -20
+ 262              		.cfi_offset 6, -16
+ 263              		.cfi_offset 7, -12
+ 264              		.cfi_offset 8, -8
+ 265              		.cfi_offset 14, -4
+ 266 0004 84B0     		sub	sp, sp, #16
+ 267              	.LCFI9:
+ 268              		.cfi_def_cfa_offset 40
+ 269 0006 1D46     		mov	r5, r3
+ 110:USB_PPP/services/logger/logger.c **** #if LOGGER_EN
+ 111:USB_PPP/services/logger/logger.c ****     if (LOG_LEVEL < level)
+ 270              		.loc 1 111 5 is_stmt 1 view .LVU36
+ 271              		.loc 1 111 19 is_stmt 0 view .LVU37
+ 272 0008 1F4B     		ldr	r3, .L20
+ 273              	.LVL17:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 8
+
+
+ 274              		.loc 1 111 19 view .LVU38
+ 275 000a 1B68     		ldr	r3, [r3]
+ 276              		.loc 1 111 8 view .LVU39
+ 277 000c 9842     		cmp	r0, r3
+ 278 000e 02DD     		ble	.L19
+ 279              	.LVL18:
+ 280              	.L13:
+ 112:USB_PPP/services/logger/logger.c ****     {
+ 113:USB_PPP/services/logger/logger.c ****         return;
+ 114:USB_PPP/services/logger/logger.c ****     }
+ 115:USB_PPP/services/logger/logger.c ****     char *format = buff;
+ 116:USB_PPP/services/logger/logger.c ****     memset(buff, 0, 2048);
+ 117:USB_PPP/services/logger/logger.c ****     sprintf(format, "%s%s%s : ", colors[level], log_level_strings[level], TAG);
+ 118:USB_PPP/services/logger/logger.c ****     char hex[6];
+ 119:USB_PPP/services/logger/logger.c ****     hex[5] = 0;
+ 120:USB_PPP/services/logger/logger.c ****     for (uint16_t i = 0; i < length; i++)
+ 121:USB_PPP/services/logger/logger.c ****     {
+ 122:USB_PPP/services/logger/logger.c ****         sprintf(hex, "%02X ", hex_buff[i]);
+ 123:USB_PPP/services/logger/logger.c ****         strcat(format, hex);
+ 124:USB_PPP/services/logger/logger.c ****     }
+ 125:USB_PPP/services/logger/logger.c ****     strcat(format, "\r\n");
+ 126:USB_PPP/services/logger/logger.c ****     if (serial_write == NULL)
+ 127:USB_PPP/services/logger/logger.c ****     {
+ 128:USB_PPP/services/logger/logger.c ****         return;
+ 129:USB_PPP/services/logger/logger.c ****     }
+ 130:USB_PPP/services/logger/logger.c ****     serial_write(format);
+ 131:USB_PPP/services/logger/logger.c **** #endif
+ 132:USB_PPP/services/logger/logger.c **** }
+ 281              		.loc 1 132 1 view .LVU40
+ 282 0010 04B0     		add	sp, sp, #16
+ 283              	.LCFI10:
+ 284              		.cfi_remember_state
+ 285              		.cfi_def_cfa_offset 24
+ 286              		@ sp needed
+ 287 0012 BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 288              	.LVL19:
+ 289              	.L19:
+ 290              	.LCFI11:
+ 291              		.cfi_restore_state
+ 292              		.loc 1 132 1 view .LVU41
+ 293 0016 0446     		mov	r4, r0
+ 294 0018 0F46     		mov	r7, r1
+ 295 001a 1646     		mov	r6, r2
+ 115:USB_PPP/services/logger/logger.c ****     memset(buff, 0, 2048);
+ 296              		.loc 1 115 5 is_stmt 1 view .LVU42
+ 297              	.LVL20:
+ 116:USB_PPP/services/logger/logger.c ****     sprintf(format, "%s%s%s : ", colors[level], log_level_strings[level], TAG);
+ 298              		.loc 1 116 5 view .LVU43
+ 299 001c DFF87C80 		ldr	r8, .L20+20
+ 300 0020 4FF40062 		mov	r2, #2048
+ 301              	.LVL21:
+ 116:USB_PPP/services/logger/logger.c ****     sprintf(format, "%s%s%s : ", colors[level], log_level_strings[level], TAG);
+ 302              		.loc 1 116 5 is_stmt 0 view .LVU44
+ 303 0024 0021     		movs	r1, #0
+ 304              	.LVL22:
+ 116:USB_PPP/services/logger/logger.c ****     sprintf(format, "%s%s%s : ", colors[level], log_level_strings[level], TAG);
+ 305              		.loc 1 116 5 view .LVU45
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 9
+
+
+ 306 0026 4046     		mov	r0, r8
+ 307              	.LVL23:
+ 116:USB_PPP/services/logger/logger.c ****     sprintf(format, "%s%s%s : ", colors[level], log_level_strings[level], TAG);
+ 308              		.loc 1 116 5 view .LVU46
+ 309 0028 FFF7FEFF 		bl	memset
+ 310              	.LVL24:
+ 117:USB_PPP/services/logger/logger.c ****     char hex[6];
+ 311              		.loc 1 117 5 is_stmt 1 view .LVU47
+ 312 002c 0097     		str	r7, [sp]
+ 313 002e 174B     		ldr	r3, .L20+4
+ 314 0030 53F82430 		ldr	r3, [r3, r4, lsl #2]
+ 315 0034 164A     		ldr	r2, .L20+8
+ 316 0036 52F82420 		ldr	r2, [r2, r4, lsl #2]
+ 317 003a 1649     		ldr	r1, .L20+12
+ 318 003c 4046     		mov	r0, r8
+ 319 003e FFF7FEFF 		bl	sprintf
+ 320              	.LVL25:
+ 118:USB_PPP/services/logger/logger.c ****     hex[5] = 0;
+ 321              		.loc 1 118 5 view .LVU48
+ 119:USB_PPP/services/logger/logger.c ****     for (uint16_t i = 0; i < length; i++)
+ 322              		.loc 1 119 5 view .LVU49
+ 119:USB_PPP/services/logger/logger.c ****     for (uint16_t i = 0; i < length; i++)
+ 323              		.loc 1 119 12 is_stmt 0 view .LVU50
+ 324 0042 0024     		movs	r4, #0
+ 325 0044 8DF80D40 		strb	r4, [sp, #13]
+ 120:USB_PPP/services/logger/logger.c ****     {
+ 326              		.loc 1 120 5 is_stmt 1 view .LVU51
+ 327              	.LBB2:
+ 120:USB_PPP/services/logger/logger.c ****     {
+ 328              		.loc 1 120 10 view .LVU52
+ 329              	.LVL26:
+ 120:USB_PPP/services/logger/logger.c ****     {
+ 330              		.loc 1 120 5 is_stmt 0 view .LVU53
+ 331 0048 0AE0     		b	.L15
+ 332              	.LVL27:
+ 333              	.L16:
+ 122:USB_PPP/services/logger/logger.c ****         strcat(format, hex);
+ 334              		.loc 1 122 9 is_stmt 1 view .LVU54
+ 335 004a 325D     		ldrb	r2, [r6, r4]	@ zero_extendqisi2
+ 336 004c 1249     		ldr	r1, .L20+16
+ 337 004e 02A8     		add	r0, sp, #8
+ 338 0050 FFF7FEFF 		bl	sprintf
+ 339              	.LVL28:
+ 123:USB_PPP/services/logger/logger.c ****     }
+ 340              		.loc 1 123 9 view .LVU55
+ 341 0054 02A9     		add	r1, sp, #8
+ 342 0056 1148     		ldr	r0, .L20+20
+ 343 0058 FFF7FEFF 		bl	strcat
+ 344              	.LVL29:
+ 120:USB_PPP/services/logger/logger.c ****     {
+ 345              		.loc 1 120 39 discriminator 3 view .LVU56
+ 346 005c 0134     		adds	r4, r4, #1
+ 347              	.LVL30:
+ 120:USB_PPP/services/logger/logger.c ****     {
+ 348              		.loc 1 120 39 is_stmt 0 discriminator 3 view .LVU57
+ 349 005e A4B2     		uxth	r4, r4
+ 350              	.LVL31:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 10
+
+
+ 351              	.L15:
+ 120:USB_PPP/services/logger/logger.c ****     {
+ 352              		.loc 1 120 28 is_stmt 1 discriminator 1 view .LVU58
+ 353 0060 AC42     		cmp	r4, r5
+ 354 0062 F2D3     		bcc	.L16
+ 355              	.LBE2:
+ 125:USB_PPP/services/logger/logger.c ****     if (serial_write == NULL)
+ 356              		.loc 1 125 5 view .LVU59
+ 357 0064 0D4C     		ldr	r4, .L20+20
+ 358              	.LVL32:
+ 125:USB_PPP/services/logger/logger.c ****     if (serial_write == NULL)
+ 359              		.loc 1 125 5 is_stmt 0 view .LVU60
+ 360 0066 2046     		mov	r0, r4
+ 361 0068 FFF7FEFF 		bl	strlen
+ 362              	.LVL33:
+ 125:USB_PPP/services/logger/logger.c ****     if (serial_write == NULL)
+ 363              		.loc 1 125 5 discriminator 1 view .LVU61
+ 364 006c 0219     		adds	r2, r0, r4
+ 365 006e 0C4B     		ldr	r3, .L20+24
+ 366 0070 1988     		ldrh	r1, [r3]	@ unaligned
+ 367 0072 9B78     		ldrb	r3, [r3, #2]	@ zero_extendqisi2
+ 368 0074 2152     		strh	r1, [r4, r0]	@ unaligned
+ 369 0076 9370     		strb	r3, [r2, #2]
+ 126:USB_PPP/services/logger/logger.c ****     {
+ 370              		.loc 1 126 5 is_stmt 1 view .LVU62
+ 126:USB_PPP/services/logger/logger.c ****     {
+ 371              		.loc 1 126 22 is_stmt 0 view .LVU63
+ 372 0078 0A4B     		ldr	r3, .L20+28
+ 373 007a 1B68     		ldr	r3, [r3]
+ 126:USB_PPP/services/logger/logger.c ****     {
+ 374              		.loc 1 126 8 view .LVU64
+ 375 007c 002B     		cmp	r3, #0
+ 376 007e C7D0     		beq	.L13
+ 130:USB_PPP/services/logger/logger.c **** #endif
+ 377              		.loc 1 130 5 is_stmt 1 view .LVU65
+ 378 0080 2046     		mov	r0, r4
+ 379 0082 9847     		blx	r3
+ 380              	.LVL34:
+ 381 0084 C4E7     		b	.L13
+ 382              	.L21:
+ 383 0086 00BF     		.align	2
+ 384              	.L20:
+ 385 0088 00000000 		.word	LOG_LEVEL
+ 386 008c 00000000 		.word	log_level_strings
+ 387 0090 00000000 		.word	colors
+ 388 0094 00000000 		.word	.LC0
+ 389 0098 00000000 		.word	.LC2
+ 390 009c 00000000 		.word	buff
+ 391 00a0 0C000000 		.word	.LC1
+ 392 00a4 00000000 		.word	serial_write
+ 393              		.cfi_endproc
+ 394              	.LFE6:
+ 396              		.section	.rodata.logger_init.str1.4,"aMS",%progbits,1
+ 397              		.align	2
+ 398              	.LC3:
+ 399 0000 0D0A0D0A 		.ascii	"\015\012\015\012\000"
+ 399      00
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 11
+
+
+ 400 0005 000000   		.align	2
+ 401              	.LC4:
+ 402 0008 20202020 		.ascii	"                                                   "
+ 402      20202020 
+ 402      20202020 
+ 402      20202020 
+ 402      20202020 
+ 403 003b 20202020 		.ascii	"                      ******               ((((((\015"
+ 403      20202020 
+ 403      20202020 
+ 403      20202020 
+ 403      20202020 
+ 404 006d 0A202020 		.ascii	"\012                                               "
+ 404      20202020 
+ 404      20202020 
+ 404      20202020 
+ 404      20202020 
+ 405 009d 20202020 		.ascii	"                            *****,.          ######"
+ 405      20202020 
+ 405      20202020 
+ 405      20202020 
+ 405      20202020 
+ 406 00d0 0D0A2020 		.ascii	"\015\012                                           "
+ 406      20202020 
+ 406      20202020 
+ 406      20202020 
+ 406      20202020 
+ 407 00fd 20202020 		.ascii	"                                  ,,,,,,,     ,####"
+ 407      20202020 
+ 407      20202020 
+ 407      20202020 
+ 407      20202020 
+ 408 0130 23230D0A 		.ascii	"##\015\012 ###########                             "
+ 408      20232323 
+ 408      23232323 
+ 408      23232323 
+ 408      20202020 
+ 409 015d 20202020 		.ascii	"                        ##     --     ,,,,,,,   ###"
+ 409      20202020 
+ 409      20202020 
+ 409      20202020 
+ 409      20202020 
+ 410 0190 23230D0A 		.ascii	"##\015\012 ##          (##      ## (##########)  ##"
+ 410      20232320 
+ 410      20202020 
+ 410      20202020 
+ 410      20282323 
+ 411 01bd 23232323 		.ascii	"########  ###########. #####   ##       ,,,,,,,   #"
+ 411      23232323 
+ 411      20202323 
+ 411      23232323 
+ 411      23232323 
+ 412 01f0 0D0A2020 		.ascii	"\015\012   -------##   ##   (##  (##       ##  ##.."
+ 412      202D2D2D 
+ 412      2D2D2D2D 
+ 412      23232020 
+ 412      20232320 
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 12
+
+
+ 413 021d 2E2E2E2E 		.ascii	".....#. ##       ,##  ##     ##         ,,,,,.\015\012"
+ 413      2E232E20 
+ 413      23232020 
+ 413      20202020 
+ 413      202C2323 
+ 414 024d 20232323 		.ascii	" ###########    (####    (#,       ##  ##       #. "
+ 414      23232323 
+ 414      23232323 
+ 414      20202020 
+ 414      28232323 
+ 415 0280 23232323 		.ascii	"#########,##  ##     ##       ,***,..   #\015\012  "
+ 415      23232323 
+ 415      232C2323 
+ 415      20202323 
+ 415      20202020 
+ 416 02ad 20202020 		.ascii	"               *##                               ##"
+ 416      20202020 
+ 416      20202020 
+ 416      2020202A 
+ 416      23232020 
+ 417 02e0 20202020 		.ascii	"                          ,,,,,,*   (###(\015\012  "
+ 417      20202020 
+ 417      20202020 
+ 417      20202020 
+ 417      20202020 
+ 418 030d 20202020 		.ascii	"             ###                                 ##"
+ 418      20202020 
+ 418      20202020 
+ 418      20232323 
+ 418      20202020 
+ 419 0340 20202020 		.ascii	"                        ,,,,,,.      ######\015\012"
+ 419      20202020 
+ 419      20202020 
+ 419      20202020 
+ 419      20202020 
+ 420 036d 20202020 		.ascii	"                                                   "
+ 420      20202020 
+ 420      20202020 
+ 420      20202020 
+ 420      20202020 
+ 421 03a0 20202020 		.ascii	"                       ......,,         ######\015\012"
+ 421      20202020 
+ 421      20202020 
+ 421      20202020 
+ 421      20202020 
+ 422 03d0 00       		.ascii	"\000"
+ 423              		.section	.text.logger_init,"ax",%progbits
+ 424              		.align	1
+ 425              		.global	logger_init
+ 426              		.syntax unified
+ 427              		.thumb
+ 428              		.thumb_func
+ 430              	logger_init:
+ 431              	.LVL35:
+ 432              	.LFB7:
+ 133:USB_PPP/services/logger/logger.c **** void logger_init(LOGGING_LEVELS level, p_log_func p_func)
+ 134:USB_PPP/services/logger/logger.c **** {
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 13
+
+
+ 433              		.loc 1 134 1 view -0
+ 434              		.cfi_startproc
+ 435              		@ args = 0, pretend = 0, frame = 0
+ 436              		@ frame_needed = 0, uses_anonymous_args = 0
+ 437              		.loc 1 134 1 is_stmt 0 view .LVU67
+ 438 0000 70B5     		push	{r4, r5, r6, lr}
+ 439              	.LCFI12:
+ 440              		.cfi_def_cfa_offset 16
+ 441              		.cfi_offset 4, -16
+ 442              		.cfi_offset 5, -12
+ 443              		.cfi_offset 6, -8
+ 444              		.cfi_offset 14, -4
+ 445 0002 0446     		mov	r4, r0
+ 446 0004 0D46     		mov	r5, r1
+ 135:USB_PPP/services/logger/logger.c **** #if FREE_RTOS
+ 136:USB_PPP/services/logger/logger.c ****     logger_mutex = xSemaphoreCreateMutex();
+ 447              		.loc 1 136 5 is_stmt 1 view .LVU68
+ 448              		.loc 1 136 20 is_stmt 0 view .LVU69
+ 449 0006 0120     		movs	r0, #1
+ 450              	.LVL36:
+ 451              		.loc 1 136 20 view .LVU70
+ 452 0008 FFF7FEFF 		bl	xQueueCreateMutex
+ 453              	.LVL37:
+ 454              		.loc 1 136 18 discriminator 1 view .LVU71
+ 455 000c 0B4B     		ldr	r3, .L24
+ 456 000e 1860     		str	r0, [r3]
+ 137:USB_PPP/services/logger/logger.c **** #endif
+ 138:USB_PPP/services/logger/logger.c ****     LOG_LEVEL = level;
+ 457              		.loc 1 138 5 is_stmt 1 view .LVU72
+ 458              		.loc 1 138 15 is_stmt 0 view .LVU73
+ 459 0010 0B4B     		ldr	r3, .L24+4
+ 460 0012 1C60     		str	r4, [r3]
+ 139:USB_PPP/services/logger/logger.c ****     serial_write = p_func;
+ 461              		.loc 1 139 5 is_stmt 1 view .LVU74
+ 462              		.loc 1 139 18 is_stmt 0 view .LVU75
+ 463 0014 0B4C     		ldr	r4, .L24+8
+ 464              	.LVL38:
+ 465              		.loc 1 139 18 view .LVU76
+ 466 0016 2560     		str	r5, [r4]
+ 140:USB_PPP/services/logger/logger.c ****     serial_write(colors[LOGGER_DEBUG]);
+ 467              		.loc 1 140 5 is_stmt 1 view .LVU77
+ 468 0018 0B4E     		ldr	r6, .L24+12
+ 469 001a 3069     		ldr	r0, [r6, #16]
+ 470 001c A847     		blx	r5
+ 471              	.LVL39:
+ 141:USB_PPP/services/logger/logger.c ****     serial_write("\r\n\r\n");
+ 472              		.loc 1 141 5 view .LVU78
+ 473 001e 0B4D     		ldr	r5, .L24+16
+ 474              	.LVL40:
+ 475              		.loc 1 141 5 is_stmt 0 view .LVU79
+ 476 0020 2368     		ldr	r3, [r4]
+ 477 0022 2846     		mov	r0, r5
+ 478 0024 9847     		blx	r3
+ 479              	.LVL41:
+ 142:USB_PPP/services/logger/logger.c ****     serial_write(banner);
+ 480              		.loc 1 142 5 is_stmt 1 view .LVU80
+ 481 0026 2368     		ldr	r3, [r4]
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 14
+
+
+ 482 0028 0948     		ldr	r0, .L24+20
+ 483 002a 9847     		blx	r3
+ 484              	.LVL42:
+ 143:USB_PPP/services/logger/logger.c ****     serial_write("\r\n\r\n");
+ 485              		.loc 1 143 5 view .LVU81
+ 486 002c 2368     		ldr	r3, [r4]
+ 487 002e 2846     		mov	r0, r5
+ 488 0030 9847     		blx	r3
+ 489              	.LVL43:
+ 144:USB_PPP/services/logger/logger.c ****     serial_write(colors[LOGGER_INFO]);
+ 490              		.loc 1 144 5 view .LVU82
+ 491 0032 2368     		ldr	r3, [r4]
+ 492 0034 F068     		ldr	r0, [r6, #12]
+ 493 0036 9847     		blx	r3
+ 494              	.LVL44:
+ 145:USB_PPP/services/logger/logger.c **** }
+ 495              		.loc 1 145 1 is_stmt 0 view .LVU83
+ 496 0038 70BD     		pop	{r4, r5, r6, pc}
+ 497              	.L25:
+ 498 003a 00BF     		.align	2
+ 499              	.L24:
+ 500 003c 00000000 		.word	logger_mutex
+ 501 0040 00000000 		.word	LOG_LEVEL
+ 502 0044 00000000 		.word	serial_write
+ 503 0048 00000000 		.word	colors
+ 504 004c 00000000 		.word	.LC3
+ 505 0050 08000000 		.word	.LC4
+ 506              		.cfi_endproc
+ 507              	.LFE7:
+ 509              		.global	buff
+ 510              		.section	.bss.buff,"aw",%nobits
+ 511              		.align	2
+ 514              	buff:
+ 515 0000 00000000 		.space	4096
+ 515      00000000 
+ 515      00000000 
+ 515      00000000 
+ 515      00000000 
+ 516              		.global	colors
+ 517              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 518              		.align	2
+ 519              	.LC5:
+ 520 0000 1B5B306D 		.ascii	"\033[0m\000"
+ 520      00
+ 521 0005 000000   		.align	2
+ 522              	.LC6:
+ 523 0008 1B5B3331 		.ascii	"\033[31m\000"
+ 523      6D00
+ 524 000e 0000     		.align	2
+ 525              	.LC7:
+ 526 0010 1B5B3333 		.ascii	"\033[33m\000"
+ 526      6D00
+ 527 0016 0000     		.align	2
+ 528              	.LC8:
+ 529 0018 1B5B3332 		.ascii	"\033[32m\000"
+ 529      6D00
+ 530 001e 0000     		.align	2
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 15
+
+
+ 531              	.LC9:
+ 532 0020 1B5B3334 		.ascii	"\033[34m\000"
+ 532      6D00
+ 533              		.section	.data.colors,"aw"
+ 534              		.align	2
+ 537              	colors:
+ 538 0000 00000000 		.word	.LC5
+ 539 0004 08000000 		.word	.LC6
+ 540 0008 10000000 		.word	.LC7
+ 541 000c 18000000 		.word	.LC8
+ 542 0010 20000000 		.word	.LC9
+ 543              		.section	.rodata.str1.4
+ 544 0026 0000     		.align	2
+ 545              	.LC10:
+ 546 0028 5B4F4646 		.ascii	"[OFF]\000"
+ 546      5D00
+ 547 002e 0000     		.align	2
+ 548              	.LC11:
+ 549 0030 5B455252 		.ascii	"[ERROR]\000"
+ 549      4F525D00 
+ 550              		.align	2
+ 551              	.LC12:
+ 552 0038 5B574152 		.ascii	"[WARNING]\000"
+ 552      4E494E47 
+ 552      5D00
+ 553 0042 0000     		.align	2
+ 554              	.LC13:
+ 555 0044 5B494E46 		.ascii	"[INFO]\000"
+ 555      4F5D00
+ 556 004b 00       		.align	2
+ 557              	.LC14:
+ 558 004c 5B444542 		.ascii	"[DEBUG]\000"
+ 558      55475D00 
+ 559              		.section	.rodata.log_level_strings,"a"
+ 560              		.align	2
+ 563              	log_level_strings:
+ 564 0000 28000000 		.word	.LC10
+ 565 0004 30000000 		.word	.LC11
+ 566 0008 38000000 		.word	.LC12
+ 567 000c 44000000 		.word	.LC13
+ 568 0010 4C000000 		.word	.LC14
+ 569              		.section	.data.serial_write,"aw"
+ 570              		.align	2
+ 573              	serial_write:
+ 574 0000 00000000 		.word	serial_write_func
+ 575              		.section	.data.LOG_LEVEL,"aw"
+ 576              		.align	2
+ 579              	LOG_LEVEL:
+ 580 0000 03000000 		.word	3
+ 581              		.section	.bss.logger_mutex,"aw",%nobits
+ 582              		.align	2
+ 585              	logger_mutex:
+ 586 0000 00000000 		.space	4
+ 587              		.text
+ 588              	.Letext0:
+ 589              		.file 2 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/inc
+ 590              		.file 3 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 16
+
+
+ 591              		.file 4 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 592              		.file 5 "USB_PPP/services/logger/logger.h"
+ 593              		.file 6 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portmacrocom
+ 594              		.file 7 "Middlewares/Third_Party/FreeRTOS/Source/include/queue.h"
+ 595              		.file 8 "Middlewares/Third_Party/FreeRTOS/Source/include/semphr.h"
+ 596              		.file 9 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/inc
+ 597              		.file 10 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/..
+ 598              		.file 11 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/..
+ 599              		.file 12 "<built-in>"
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s 			page 17
+
+
+DEFINED SYMBOLS
+                            *ABS*:00000000 logger.c
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:22     .text.serial_write_func:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:27     .text.serial_write_func:00000000 serial_write_func
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:49     .rodata.log_func.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:56     .text.log_func:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:62     .text.log_func:00000000 log_func
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:199    .text.log_func:0000008c $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:579    .data.LOG_LEVEL:00000000 LOG_LEVEL
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:585    .bss.logger_mutex:00000000 logger_mutex
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:537    .data.colors:00000000 colors
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:514    .bss.buff:00000000 buff
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:563    .rodata.log_level_strings:00000000 log_level_strings
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:573    .data.serial_write:00000000 serial_write
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:211    .text.logger_set_level:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:217    .text.logger_set_level:00000000 logger_set_level
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:234    .text.logger_set_level:00000008 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:239    .rodata.log_print_hex.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:243    .text.log_print_hex:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:249    .text.log_print_hex:00000000 log_print_hex
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:385    .text.log_print_hex:00000088 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:397    .rodata.logger_init.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:424    .text.logger_init:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:430    .text.logger_init:00000000 logger_init
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:500    .text.logger_init:0000003c $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:511    .bss.buff:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:518    .rodata.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:534    .data.colors:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:560    .rodata.log_level_strings:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:570    .data.serial_write:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:576    .data.LOG_LEVEL:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccA2rkDP.s:582    .bss.logger_mutex:00000000 $d
+
+UNDEFINED SYMBOLS
+printf
+xQueueSemaphoreTake
+sprintf
+strlen
+vsprintf
+strcat
+xQueueGenericSend
+memset
+xQueueCreateMutex
