@@ -97,6 +97,7 @@ void modem_at_task(void *arg) {
 
     for (;;) {
         osThreadFlagsWait(0x01, osFlagsWaitAny, osWaitForever);
+        osDelay(3636);
         log_info(TAG, "AT sequence begin");
 
         modem_state = MODEM_STATE_INIT;
