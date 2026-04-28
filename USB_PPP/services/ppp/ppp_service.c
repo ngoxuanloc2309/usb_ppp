@@ -1,0 +1,123 @@
+#include "ppp_service.h"
+#include "usb_ppp_host.h"
+#include "netif/ppp/pppos.h"
+#include "netif/ppp/pppapi.h"
+#include "lwip/tcpip.h"
+#include "lwip/dns.h"
+#include "logger.h"
+#include <string.h>
+
+#define TAG "PPP_SERVICE"
+
+static ppp_pcb         *ppp_ctrl  = NULL;
+static struct netif     ppp_netif;
+static bool             connected = false;
+
+static osThreadId_t     ppp_task_handle;
+static const osThreadAttr_t ppp_task_attr = {
+    .name       = "ppp_svc",
+    .stack_size = PPP_SERVICE_TASK_STACK_SIZE * 4,
+    .priority   = PPP_SERVICE_TASK_PRIORITY
+};
+
+static osMessageQueueId_t ppp_rx_queue;
+
+typedef struct {
+    uint8_t  data[PPP_INPUT_BUF_SIZE];
+    uint32_t len;
+} ppp_rx_msg_t;
+
+static u32_t ppp_output_cb(ppp_pcb *pcb, const void *data, u32_t len, void *ctx) {
+    (void)pcb;
+    (void)ctx;
+    if (!usb_ppp_host_cdc_mounted()) return 0;
+    tuh_cdc_write(usb_ppp_host_cdc_idx(), data, len);
+    tuh_cdc_write_flush(usb_ppp_host_cdc_idx());
+    return len;
+}
+
+static void ppp_link_status_cb(ppp_pcb *pcb, int err_code, void *ctx) {
+    (void)ctx;
+    struct netif *netif = ppp_netif_to_netif(pcb);
+
+    switch (err_code) {
+        case PPPERR_NONE:
+            connected = true;
+            log_info(TAG, "connected");
+            log_info(TAG, "IP: %s", ipaddr_ntoa(&netif->ip_addr));
+            log_info(TAG, "GW: %s", ipaddr_ntoa(&netif->gw));
+            log_info(TAG, "NM: %s", ipaddr_ntoa(&netif->netmask));
+            break;
+
+        case PPPERR_CONNECT:
+            connected = false;
+            log_warn(TAG, "disconnected");
+            break;
+
+        case PPPERR_AUTHFAIL:
+            connected = false;
+            log_error(TAG, "auth failed");
+            break;
+
+        case PPPERR_PROTOCOL:
+            connected = false;
+            log_error(TAG, "protocol error");
+            break;
+
+        case PPPERR_PEERDEAD:
+            connected = false;
+            log_error(TAG, "peer dead");
+            break;
+
+        default:
+            connected = false;
+            log_error(TAG, "link error: %d", err_code);
+            break;
+    }
+}
+
+static void ppp_service_task(void *arg) {
+    (void)arg;
+    log_info(TAG, "task started");
+
+    ppp_rx_msg_t msg;
+
+    for (;;) {
+        if (osMessageQueueGet(ppp_rx_queue, &msg, NULL, osWaitForever) == osOK) {
+            pppos_input(ppp_ctrl, msg.data, msg.len);
+        }
+    }
+}
+
+void ppp_service_init(void) {
+    log_info(TAG, "init");
+
+    tcpip_init(NULL, NULL);
+
+    ppp_rx_queue = osMessageQueueNew(8, sizeof(ppp_rx_msg_t), NULL);
+
+    ppp_ctrl = pppos_create(&ppp_netif, ppp_output_cb, ppp_link_status_cb, NULL);
+    if (ppp_ctrl == NULL) {
+        log_error(TAG, "pppos_create failed");
+        return;
+    }
+
+    ppp_set_default(ppp_ctrl);
+    ppp_connect(ppp_ctrl, 0);
+
+    ppp_task_handle = osThreadNew(ppp_service_task, NULL, &ppp_task_attr);
+    log_info(TAG, "PPPoS started");
+}
+
+void ppp_service_input(const uint8_t *data, uint32_t len) {
+    if (ppp_ctrl == NULL) return;
+    ppp_rx_msg_t msg;
+    uint32_t copy_len = len < PPP_INPUT_BUF_SIZE ? len : PPP_INPUT_BUF_SIZE;
+    memcpy(msg.data, data, copy_len);
+    msg.len = copy_len;
+    osMessageQueuePut(ppp_rx_queue, &msg, 0, 0);
+}
+
+bool ppp_service_is_connected(void) {
+    return connected;
+}
