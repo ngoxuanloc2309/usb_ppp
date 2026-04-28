@@ -38,15 +38,15 @@ static u32_t ppp_output_cb(ppp_pcb *pcb, const void *data, u32_t len, void *ctx)
 
 static void ppp_link_status_cb(ppp_pcb *pcb, int err_code, void *ctx) {
     (void)ctx;
-    struct netif *netif = ppp_netif_to_netif(pcb);
+    (void)pcb;
 
     switch (err_code) {
         case PPPERR_NONE:
             connected = true;
             log_info(TAG, "connected");
-            log_info(TAG, "IP: %s", ipaddr_ntoa(&netif->ip_addr));
-            log_info(TAG, "GW: %s", ipaddr_ntoa(&netif->gw));
-            log_info(TAG, "NM: %s", ipaddr_ntoa(&netif->netmask));
+            log_info(TAG, "IP: %s", ipaddr_ntoa(&ppp_netif.ip_addr));
+            log_info(TAG, "GW: %s", ipaddr_ntoa(&ppp_netif.gw));
+            log_info(TAG, "NM: %s", ipaddr_ntoa(&ppp_netif.netmask));
             break;
 
         case PPPERR_CONNECT:

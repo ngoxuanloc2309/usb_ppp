@@ -20,8 +20,8 @@
 #define MEMP_NUM_PPP_PCB            1
 
 /* Pbuf */
-#define PBUF_POOL_SIZE              8
-#define PBUF_POOL_BUFSIZE           512
+#define PBUF_POOL_SIZE              16
+#define PBUF_POOL_BUFSIZE           1600
 
 /* TCP */
 #define LWIP_TCP                    1
@@ -74,6 +74,11 @@
 #define DEFAULT_ACCEPTMBOX_SIZE     8
 
 /* Debug */
-#define LWIP_DEBUG                  0
+#define LWIP_DEBUG                  1
+#define PPP_DEBUG                   LWIP_DBG_ON
+#define LCP_DEBUG                   LWIP_DBG_ON
+#define IPCP_DEBUG                  LWIP_DBG_ON
+#define PAP_DEBUG                   LWIP_DBG_ON
+#define CHAP_DEBUG                  LWIP_DBG_ON
 
 #endif

@@ -1,6 +1,7 @@
 #include "app.h"
 #include "usb_ppp_host.h"
 #include "modem_at.h"
+#include "ppp_service.h"
 #include "logger.h"
 #include <string.h>
 #include "usart.h"
@@ -24,6 +25,8 @@ int __io_putchar(int ch) {
 }
 
 static void on_ppp_ready(void) {
+    usb_ppp_host_set_ppp_mode(true);
+    ppp_service_init();
     osThreadFlagsSet(app_task_handle, 0x01);
 }
 
@@ -42,16 +45,11 @@ void app_task(void *arg) {
     for (;;) {
         uint32_t flags = osThreadFlagsWait(0x01, osFlagsWaitAny, osWaitForever);
         if (flags & 0x01) {
-            log_info(TAG, "PPP ready, starting ppp_service");
-            // goi ppp_service after
+            log_info(TAG, "PPP connected, ready for socket");
         }
     }
 }
 
-/*USB IRQ Handler*/
-void USB_DRD_FS_IRQHandler(void)
-{
-  /* USER CODE BEGIN USB_DRD_FS_IRQn 0 */
-  tuh_int_handler(0, true);
-  /* USER CODE END USB_DRD_FS_IRQn 0 */
+void USB_DRD_FS_IRQHandler(void) {
+    tuh_int_handler(0, true);
 }

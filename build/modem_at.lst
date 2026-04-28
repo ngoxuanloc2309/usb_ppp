@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 1
 
 
    1              		.cpu cortex-m33
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
    3:USB_PPP/components/modem/modem_at.c **** #include "usb_ppp_host.h"
    4:USB_PPP/components/modem/modem_at.c **** #include "tusb.h"
    5:USB_PPP/components/modem/modem_at.c **** #include "logger.h"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 2
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 2
 
 
    6:USB_PPP/components/modem/modem_at.c **** #include <string.h>
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
   60:USB_PPP/components/modem/modem_at.c **** }
   61:USB_PPP/components/modem/modem_at.c **** 
   62:USB_PPP/components/modem/modem_at.c **** void modem_at_on_rx(const uint8_t *data, uint32_t len) {
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 3
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 3
 
 
   63:USB_PPP/components/modem/modem_at.c ****     modem_rx_msg_t msg;
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
   87:USB_PPP/components/modem/modem_at.c ****         }
   88:USB_PPP/components/modem/modem_at.c ****         elapsed += step;
   72              		.loc 1 88 9 is_stmt 1 view .LVU8
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 4
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 4
 
 
   73              		.loc 1 88 17 is_stmt 0 view .LVU9
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  116              		.loc 1 85 24 is_stmt 0 view .LVU20
  117 0048 0120     		movs	r0, #1
  118 004a 06E0     		b	.L4
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 5
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 5
 
 
  119              	.L7:
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  169              		.cfi_def_cfa_offset 8
  170              		.cfi_offset 3, -8
  171              		.cfi_offset 14, -4
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 6
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 6
 
 
   31:USB_PPP/components/modem/modem_at.c ****     modem_rx_queue    = osMessageQueueNew(4, sizeof(modem_rx_msg_t), NULL);
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  216              		.section	.text.modem_at_start,"ax",%progbits
  217              		.align	1
  218              		.global	modem_at_start
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 7
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 7
 
 
  219              		.syntax unified
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  270              	.LFB123:
   42:USB_PPP/components/modem/modem_at.c ****     return modem_state;
  271              		.loc 1 42 40 is_stmt 1 view -0
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 8
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 8
 
 
  272              		.cfi_startproc
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  319      20736B69 
  320 0019 000000   		.align	2
  321              	.LC7:
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 9
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 9
 
 
  322 001c 54583A20 		.ascii	"TX: %s\000"
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  367              		.loc 1 57 5 is_stmt 1 view .LVU56
  368 0020 FFF7FEFF 		bl	usb_ppp_host_cdc_idx
  369              	.LVL21:
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 10
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 10
 
 
   57:USB_PPP/components/modem/modem_at.c ****     tuh_cdc_write_flush(usb_ppp_host_cdc_idx());
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  417              		@ args = 0, pretend = 0, frame = 0
  418              		@ frame_needed = 0, uses_anonymous_args = 0
   71:USB_PPP/components/modem/modem_at.c ****     modem_at_send(cmd);
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 11
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 11
 
 
  419              		.loc 1 71 39 is_stmt 0 view .LVU66
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  457      6E6F7420 
  457      72656164 
  457      7900
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 12
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 12
 
 
  458 0072 0000     		.align	2
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  488              		.align	2
  489              	.LC26:
  490 0108 50505020 		.ascii	"PPP ready\000"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 13
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 13
 
 
  490      72656164 
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  530 0016 FFF7FEFF 		bl	log_func
  531              	.LVL32:
  107:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 14
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 14
 
 
  532              		.loc 1 107 13 view .LVU75
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  575 0056 DBD0     		beq	.L45
  109:USB_PPP/components/modem/modem_at.c ****         }
  110:USB_PPP/components/modem/modem_at.c **** 
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 15
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 15
 
 
  111:USB_PPP/components/modem/modem_at.c ****         modem_state = MODEM_STATE_CHECK_SIM;
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  613              		.loc 1 127 21 is_stmt 0 view .LVU101
  614 008c 374B     		ldr	r3, .L51+12
  615 008e 0422     		movs	r2, #4
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 16
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 16
 
 
  616 0090 1A70     		strb	r2, [r3]
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  142:USB_PPP/components/modem/modem_at.c ****             continue;
  143:USB_PPP/components/modem/modem_at.c ****         }
  144:USB_PPP/components/modem/modem_at.c **** 
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 17
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 17
 
 
  145:USB_PPP/components/modem/modem_at.c ****         modem_state = MODEM_STATE_DIAL;
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  695              		.loc 1 159 9 view .LVU127
  696 00fe 0020     		movs	r0, #0
  697 0100 FFF7FEFF 		bl	osThreadSuspend
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 18
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 18
 
 
  698              	.LVL51:
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  740              		.loc 1 132 13 is_stmt 1 view .LVU139
  741 013a 71E7     		b	.L34
  742              	.L49:
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 19
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 19
 
 
  140:USB_PPP/components/modem/modem_at.c ****             modem_state = MODEM_STATE_ERROR;
@@ -1138,7 +1138,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  789 01a0 00000000 		.word	ppp_ready_cb
  790 01a4 64000000 		.word	.LC15
  791 01a8 80000000 		.word	.LC17
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 20
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 20
 
 
  792 01ac 9C000000 		.word	.LC19
@@ -1198,7 +1198,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  840              	.LVL61:
   65:USB_PPP/components/modem/modem_at.c ****     msg.data[copy_len] = 0;
  841              		.loc 1 65 5 view .LVU156
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 21
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 21
 
 
  842 0014 FFF7FEFF 		bl	memcpy
@@ -1258,7 +1258,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  886      00000000 
  887              		.section	.bss.ppp_ready_cb,"aw",%nobits
  888              		.align	2
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 22
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 22
 
 
  891              	ppp_ready_cb:
@@ -1287,53 +1287,53 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 1
  920              		.file 10 "USB_PPP/lib/tinyusb/src/class/cdc/cdc_host.h"
  921              		.file 11 "USB_PPP/components/usb_host/usb_ppp_host.h"
  922              		.file 12 "<built-in>"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 23
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 23
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 modem_at.c
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:22     .rodata.wait_response.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:35     .text.wait_response:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:40     .text.wait_response:00000000 wait_response
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:142    .text.wait_response:00000060 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:902    .bss.modem_rx_queue:00000000 modem_rx_queue
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:151    .rodata.modem_at_init.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:155    .text.modem_at_init:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:161    .text.modem_at_init:00000000 modem_at_init
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:203    .text.modem_at_init:0000002c $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:881    .rodata.modem_task_attr:00000000 modem_task_attr
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:498    .text.modem_at_task:00000000 modem_at_task
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:908    .bss.modem_task_handle:00000000 modem_task_handle
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:213    .rodata.modem_at_start.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:217    .text.modem_at_start:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:223    .text.modem_at_start:00000000 modem_at_start
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:255    .text.modem_at_start:0000001c $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:896    .bss.modem_state:00000000 modem_state
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:263    .text.modem_at_get_state:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:269    .text.modem_at_get_state:00000000 modem_at_get_state
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:284    .text.modem_at_get_state:00000008 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:289    .text.modem_at_register_ppp_ready_cb:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:295    .text.modem_at_register_ppp_ready_cb:00000000 modem_at_register_ppp_ready_cb
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:312    .text.modem_at_register_ppp_ready_cb:00000008 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:891    .bss.ppp_ready_cb:00000000 ppp_ready_cb
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:317    .rodata.modem_at_send.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:324    .text.modem_at_send:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:330    .text.modem_at_send:00000000 modem_at_send
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:400    .text.modem_at_send:00000044 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:407    .text.send_cmd:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:412    .text.send_cmd:00000000 send_cmd
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:434    .rodata.modem_at_task.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:492    .text.modem_at_task:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:773    .text.modem_at_task:00000160 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:800    .text.modem_at_on_rx:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:806    .text.modem_at_on_rx:00000000 modem_at_on_rx
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:869    .text.modem_at_on_rx:00000030 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:874    .rodata.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:878    .rodata.modem_task_attr:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:888    .bss.ppp_ready_cb:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:897    .bss.modem_state:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:899    .bss.modem_rx_queue:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s:905    .bss.modem_task_handle:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:22     .rodata.wait_response.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:35     .text.wait_response:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:40     .text.wait_response:00000000 wait_response
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:142    .text.wait_response:00000060 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:902    .bss.modem_rx_queue:00000000 modem_rx_queue
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:151    .rodata.modem_at_init.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:155    .text.modem_at_init:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:161    .text.modem_at_init:00000000 modem_at_init
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:203    .text.modem_at_init:0000002c $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:881    .rodata.modem_task_attr:00000000 modem_task_attr
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:498    .text.modem_at_task:00000000 modem_at_task
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:908    .bss.modem_task_handle:00000000 modem_task_handle
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:213    .rodata.modem_at_start.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:217    .text.modem_at_start:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:223    .text.modem_at_start:00000000 modem_at_start
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:255    .text.modem_at_start:0000001c $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:896    .bss.modem_state:00000000 modem_state
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:263    .text.modem_at_get_state:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:269    .text.modem_at_get_state:00000000 modem_at_get_state
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:284    .text.modem_at_get_state:00000008 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:289    .text.modem_at_register_ppp_ready_cb:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:295    .text.modem_at_register_ppp_ready_cb:00000000 modem_at_register_ppp_ready_cb
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:312    .text.modem_at_register_ppp_ready_cb:00000008 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:891    .bss.ppp_ready_cb:00000000 ppp_ready_cb
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:317    .rodata.modem_at_send.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:324    .text.modem_at_send:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:330    .text.modem_at_send:00000000 modem_at_send
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:400    .text.modem_at_send:00000044 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:407    .text.send_cmd:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:412    .text.send_cmd:00000000 send_cmd
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:434    .rodata.modem_at_task.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:492    .text.modem_at_task:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:773    .text.modem_at_task:00000160 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:800    .text.modem_at_on_rx:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:806    .text.modem_at_on_rx:00000000 modem_at_on_rx
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:869    .text.modem_at_on_rx:00000030 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:874    .rodata.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:878    .rodata.modem_task_attr:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:888    .bss.ppp_ready_cb:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:897    .bss.modem_state:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:899    .bss.modem_rx_queue:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s:905    .bss.modem_task_handle:00000000 $d
 
 UNDEFINED SYMBOLS
 osMessageQueueGet
@@ -1347,7 +1347,7 @@ strlen
 usb_ppp_host_cdc_idx
 tuh_cdc_write
 tuh_cdc_write_flush
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cceSV1kb.s 			page 24
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccglXe5Q.s 			page 24
 
 
 osThreadFlagsWait

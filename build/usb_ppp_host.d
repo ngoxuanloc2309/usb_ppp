@@ -61,7 +61,8 @@ build/usb_ppp_host.o: USB_PPP/components/usb_host/usb_ppp_host.c \
  Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_hcd.h \
  Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_ll_usb.h \
  Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_exti.h \
- USB_PPP/components/modem/modem_at.h USB_PPP/services/logger/logger.h
+ USB_PPP/components/modem/modem_at.h USB_PPP/services/ppp/ppp_service.h \
+ USB_PPP/services/logger/logger.h
 USB_PPP/components/usb_host/usb_ppp_host.h:
 USB_PPP/app/app_config.h:
 Middlewares/Third_Party/CMSIS/RTOS2/Include/cmsis_os2.h:
@@ -131,4 +132,5 @@ Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_hcd.h:
 Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_ll_usb.h:
 Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_exti.h:
 USB_PPP/components/modem/modem_at.h:
+USB_PPP/services/ppp/ppp_service.h:
 USB_PPP/services/logger/logger.h:

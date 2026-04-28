@@ -1,6 +1,7 @@
 #include "usb_ppp_host.h"
 #include "usb.h"
 #include "modem_at.h"
+#include "ppp_service.h"
 #include "app_config.h"
 #include "logger.h"
 
@@ -14,6 +15,7 @@ static const osThreadAttr_t usb_host_task_attr = {
 };
 
 static bool    cdc_mounted = false;
+static bool    ppp_mode    = false;
 static uint8_t cdc_idx     = 0;
 
 static void usb_host_task(void *arg);
@@ -31,10 +33,14 @@ uint8_t usb_ppp_host_cdc_idx(void) {
     return cdc_idx;
 }
 
+void usb_ppp_host_set_ppp_mode(bool enable) {
+    ppp_mode = enable;
+    log_info(TAG, "ppp mode: %s", enable ? "on" : "off");
+}
+
 static void usb_host_task(void *arg) {
     (void)arg;
 
-    // setup clock, GPIO, NVIC cho USB hardware
     HCD_HandleTypeDef hhcd = {0};
     hhcd.Instance = USB_DRD_FS;
     HAL_HCD_MspInit(&hhcd);
@@ -63,6 +69,7 @@ void tuh_mount_cb(uint8_t dev_addr) {
 void tuh_umount_cb(uint8_t dev_addr) {
     log_warn(TAG, "device unmounted addr=%d", dev_addr);
     cdc_mounted = false;
+    ppp_mode    = false;
 }
 
 void tuh_cdc_mount_cb(uint8_t idx) {
@@ -78,15 +85,19 @@ void tuh_cdc_mount_cb(uint8_t idx) {
 void tuh_cdc_umount_cb(uint8_t idx) {
     tuh_itf_info_t itf_info = {0};
     tuh_cdc_itf_get_info(idx, &itf_info);
-    log_warn(TAG, "CDC unmounted idx=%d addr=%d",
-             idx, itf_info.daddr);
+    log_warn(TAG, "CDC unmounted idx=%d addr=%d", idx, itf_info.daddr);
     cdc_mounted = false;
+    ppp_mode    = false;
 }
 
 void tuh_cdc_rx_cb(uint8_t idx) {
-    uint8_t buf[MODEM_AT_BUF_SIZE];
+    uint8_t  buf[MODEM_AT_BUF_SIZE];
     uint32_t count = tuh_cdc_read(idx, buf, sizeof(buf) - 1);
-    if (count > 0) {
+    if (count == 0) return;
+
+    if (ppp_mode) {
+        ppp_service_input(buf, count);
+    } else {
         buf[count] = 0;
         log_debug(TAG, "RX[%d]: %s", idx, (char *)buf);
         modem_at_on_rx(buf, count);
