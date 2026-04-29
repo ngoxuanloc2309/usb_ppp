@@ -28,7 +28,7 @@
 #define USB_RH_PORT                 0
 
 /* Modem */
-#define MODEM_APN                   ""
+#define MODEM_APN                   "m3-world"
 #define MODEM_AT_TIMEOUT_MS         3000
 #define MODEM_AT_BUF_SIZE           256
 
@@ -46,6 +46,6 @@
 #define MQTT_TOPIC_PUB          "stm32/data"
 #define MQTT_TOPIC_SUB          "stm32/cmd"
 #define MQTT_KEEPALIVE_SEC      60
-#define MQTT_RECONNECT_DELAY_MS 5000
+#define MQTT_RECONNECT_DELAY_MS 8000
 
 #endif

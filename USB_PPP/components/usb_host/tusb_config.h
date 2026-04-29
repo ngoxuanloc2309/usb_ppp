@@ -70,6 +70,6 @@
 
 #define CFG_TUH_DEVICE_MAX        3
 
-#define CFG_TUSB_DEBUG  2
+#define CFG_TUSB_DEBUG  0//2
 
 #endif

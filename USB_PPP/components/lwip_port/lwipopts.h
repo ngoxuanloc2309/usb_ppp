@@ -74,11 +74,18 @@
 #define DEFAULT_ACCEPTMBOX_SIZE     8
 
 /* Debug */
-#define LWIP_DEBUG                  1
+#define LWIP_DEBUG                  0
 #define PPP_DEBUG                   LWIP_DBG_ON
 #define LCP_DEBUG                   LWIP_DBG_ON
 #define IPCP_DEBUG                  LWIP_DBG_ON
 #define PAP_DEBUG                   LWIP_DBG_ON
 #define CHAP_DEBUG                  LWIP_DBG_ON
+
+/*Configure NAK*/
+// #define PPP_OUR_NAME                "STM32"
+#define VJ_SUPPORT                  0
+
+#define LWIP_IPV4    1
+#define PPP_IPV4_SUPPORT    1
 
 #endif

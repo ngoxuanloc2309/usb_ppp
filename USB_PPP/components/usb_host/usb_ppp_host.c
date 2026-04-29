@@ -77,6 +77,13 @@ void tuh_cdc_mount_cb(uint8_t idx) {
     tuh_cdc_itf_get_info(idx, &itf_info);
     log_info(TAG, "CDC mounted idx=%d addr=%d itf=%d",
              idx, itf_info.daddr, itf_info.desc.bInterfaceNumber);
+
+    if (itf_info.desc.bInterfaceNumber != 3) {
+        log_warn(TAG, "ignore itf=%d, not AT port", itf_info.desc.bInterfaceNumber);
+        cdc_mounted = false;
+        return;
+    }
+
     cdc_idx     = idx;
     cdc_mounted = true;
     modem_at_start();
@@ -88,6 +95,7 @@ void tuh_cdc_umount_cb(uint8_t idx) {
     log_warn(TAG, "CDC unmounted idx=%d addr=%d", idx, itf_info.daddr);
     cdc_mounted = false;
     ppp_mode    = false;
+    usb_ppp_notify_disconnect();  // notify app layer
 }
 
 void tuh_cdc_rx_cb(uint8_t idx) {

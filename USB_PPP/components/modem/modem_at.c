@@ -36,7 +36,16 @@ void modem_at_init(void) {
 void modem_at_start(void) {
     log_info(TAG, "start sequence");
     modem_state = MODEM_STATE_INIT;
-    osThreadFlagsSet(modem_task_handle, 0x01);
+    if (osThreadGetState(modem_task_handle) == osThreadBlocked ||
+        osThreadGetState(modem_task_handle) == osThreadReady) {
+        osThreadFlagsSet(modem_task_handle, 0x01);
+    } else if (osThreadGetState(modem_task_handle) == osThreadTerminated ||
+               osThreadGetState(modem_task_handle) == osThreadInactive) {
+        modem_task_handle = osThreadNew(modem_at_task, NULL, &modem_task_attr);
+    } else {
+        osThreadResume(modem_task_handle);
+        osThreadFlagsSet(modem_task_handle, 0x01);
+    }
 }
 
 modem_state_t modem_at_get_state(void) {

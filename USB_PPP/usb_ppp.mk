@@ -68,7 +68,8 @@ COMPONENT_FILES = \
 # Services
 SERVICES_FILES = \
     $(USB_PPP_DIR)/services/logger/logger.c \
-    $(USB_PPP_DIR)/services/ppp/ppp_service.c
+    $(USB_PPP_DIR)/services/ppp/ppp_service.c \
+    $(USB_PPP_DIR)/services/mqtt/mqtt_service.c \
 
 # TinyUSB
 TINYUSB_FILES = \
@@ -115,7 +116,8 @@ LWIP_CORE_FILES = \
     $(LWIP_SRC)/api/netdb.c \
     $(LWIP_SRC)/api/netifapi.c \
     $(LWIP_SRC)/api/sockets.c \
-    $(LWIP_SRC)/api/tcpip.c
+    $(LWIP_SRC)/api/tcpip.c \
+    $(LWIP_SRC)/apps/mqtt/mqtt.c \
 
 # LwIP PPP
 PPP_FILES = \
@@ -165,6 +167,7 @@ USB_PPP_INCLUDES = \
     -I$(USB_PPP_DIR)/components/modem \
     -I$(USB_PPP_DIR)/services/logger \
     -I$(USB_PPP_DIR)/services/ppp \
+    -I$(USB_PPP_DIR)/services/mqtt \
     -I$(TINYUSB_SRC) \
     -I$(TINYUSB_DIR)/lib/CMSIS_5/CMSIS/Core/Include \
     -I$(LWIP_SRC)/include \

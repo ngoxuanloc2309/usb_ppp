@@ -33,7 +33,8 @@ build/app.o: USB_PPP/app/app.c USB_PPP/app/app.h \
  USB_PPP/lib/tinyusb/src/class/cdc/cdc.h \
  USB_PPP/components/usb_host/tusb_config.h \
  USB_PPP/components/modem/modem_at.h USB_PPP/services/ppp/ppp_service.h \
- USB_PPP/services/logger/logger.h Core/Inc/usart.h Core/Inc/main.h \
+ USB_PPP/services/mqtt/mqtt_service.h USB_PPP/services/logger/logger.h \
+ Core/Inc/usart.h Core/Inc/main.h \
  Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal.h \
  Core/Inc/stm32h5xx_hal_conf.h \
  Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_rcc.h \
@@ -102,6 +103,7 @@ USB_PPP/lib/tinyusb/src/class/cdc/cdc.h:
 USB_PPP/components/usb_host/tusb_config.h:
 USB_PPP/components/modem/modem_at.h:
 USB_PPP/services/ppp/ppp_service.h:
+USB_PPP/services/mqtt/mqtt_service.h:
 USB_PPP/services/logger/logger.h:
 Core/Inc/usart.h:
 Core/Inc/main.h:

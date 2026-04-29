@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s 			page 1
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 1
 
 
    1              		.cpu cortex-m33
@@ -27,71 +27,83 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s 			page 1
   24              		.thumb
   25              		.thumb_func
   27              	on_ppp_ready:
-  28              	.LFB283:
+  28              	.LFB277:
    1:USB_PPP/app/app.c **** #include "app.h"
    2:USB_PPP/app/app.c **** #include "usb_ppp_host.h"
    3:USB_PPP/app/app.c **** #include "modem_at.h"
    4:USB_PPP/app/app.c **** #include "ppp_service.h"
-   5:USB_PPP/app/app.c **** #include "logger.h"
-   6:USB_PPP/app/app.c **** #include <string.h>
-   7:USB_PPP/app/app.c **** #include "usart.h"
-   8:USB_PPP/app/app.c **** 
-   9:USB_PPP/app/app.c **** #define TAG "APP"
-  10:USB_PPP/app/app.c **** 
-  11:USB_PPP/app/app.c **** static osThreadId_t app_task_handle;
-  12:USB_PPP/app/app.c **** static const osThreadAttr_t app_task_attr = {
-  13:USB_PPP/app/app.c ****     .name       = "app_task",
-  14:USB_PPP/app/app.c ****     .stack_size = APP_TASK_STACK_SIZE * 4,
-  15:USB_PPP/app/app.c ****     .priority   = APP_TASK_PRIORITY
-  16:USB_PPP/app/app.c **** };
-  17:USB_PPP/app/app.c **** 
-  18:USB_PPP/app/app.c **** static void uart_log_write(const char *s) {
-  19:USB_PPP/app/app.c ****     HAL_UART_Transmit(&huart3, (uint8_t *)s, strlen(s), HAL_MAX_DELAY);
-  20:USB_PPP/app/app.c **** }
+   5:USB_PPP/app/app.c **** #include "mqtt_service.h"
+   6:USB_PPP/app/app.c **** #include "logger.h"
+   7:USB_PPP/app/app.c **** #include <string.h>
+   8:USB_PPP/app/app.c **** #include "usart.h"
+   9:USB_PPP/app/app.c **** 
+  10:USB_PPP/app/app.c **** #define TAG "APP"
+  11:USB_PPP/app/app.c **** 
+  12:USB_PPP/app/app.c **** static osThreadId_t app_task_handle;
+  13:USB_PPP/app/app.c **** 
+  14:USB_PPP/app/app.c **** static bool connected = false;
+  15:USB_PPP/app/app.c **** 
+  16:USB_PPP/app/app.c **** static const osThreadAttr_t app_task_attr = {
+  17:USB_PPP/app/app.c ****     .name       = "app_task",
+  18:USB_PPP/app/app.c ****     .stack_size = APP_TASK_STACK_SIZE * 4,
+  19:USB_PPP/app/app.c ****     .priority   = APP_TASK_PRIORITY
+  20:USB_PPP/app/app.c **** };
   21:USB_PPP/app/app.c **** 
-  22:USB_PPP/app/app.c **** int __io_putchar(int ch) {
-  23:USB_PPP/app/app.c ****     HAL_UART_Transmit(&huart3, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
-  24:USB_PPP/app/app.c ****     return ch;
-  25:USB_PPP/app/app.c **** }
-  26:USB_PPP/app/app.c **** 
-  27:USB_PPP/app/app.c **** static void on_ppp_ready(void) {
-  29              		.loc 1 27 32 view -0
+  22:USB_PPP/app/app.c **** static void uart_log_write(const char *s) {
+  23:USB_PPP/app/app.c ****     HAL_UART_Transmit(&huart3, (uint8_t *)s, strlen(s), 100);
+  24:USB_PPP/app/app.c **** }
+  25:USB_PPP/app/app.c **** 
+  26:USB_PPP/app/app.c **** // int __io_putchar(int ch) {
+  27:USB_PPP/app/app.c **** //     HAL_UART_Transmit(&huart3, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
+  28:USB_PPP/app/app.c **** //     return ch;
+  29:USB_PPP/app/app.c **** // }
+  30:USB_PPP/app/app.c **** 
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 2
+
+
+  31:USB_PPP/app/app.c **** static void on_mqtt_incoming(const char *topic, const uint8_t *payload, uint16_t len) {
+  32:USB_PPP/app/app.c ****     char buf[128] = {0};
+  33:USB_PPP/app/app.c ****     uint16_t copy_len = len < sizeof(buf) - 1 ? len : sizeof(buf) - 1;
+  34:USB_PPP/app/app.c ****     memcpy(buf, payload, copy_len);
+  35:USB_PPP/app/app.c ****     buf[copy_len] = 0;
+  36:USB_PPP/app/app.c ****     log_info(TAG, "MQTT RX topic=%s data=%s len=%d", topic, buf, len);
+  37:USB_PPP/app/app.c **** }
+  38:USB_PPP/app/app.c **** 
+  39:USB_PPP/app/app.c **** static void on_ppp_ready(void) {
+  29              		.loc 1 39 32 view -0
   30              		.cfi_startproc
   31              		@ args = 0, pretend = 0, frame = 0
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s 			page 2
-
-
   32              		@ frame_needed = 0, uses_anonymous_args = 0
   33 0000 08B5     		push	{r3, lr}
   34              	.LCFI0:
   35              		.cfi_def_cfa_offset 8
   36              		.cfi_offset 3, -8
   37              		.cfi_offset 14, -4
-  28:USB_PPP/app/app.c ****     usb_ppp_host_set_ppp_mode(true);
-  38              		.loc 1 28 5 view .LVU1
+  40:USB_PPP/app/app.c ****     usb_ppp_host_set_ppp_mode(true);
+  38              		.loc 1 40 5 view .LVU1
   39 0002 0120     		movs	r0, #1
   40 0004 FFF7FEFF 		bl	usb_ppp_host_set_ppp_mode
   41              	.LVL0:
-  29:USB_PPP/app/app.c ****     ppp_service_init();
-  42              		.loc 1 29 5 view .LVU2
+  41:USB_PPP/app/app.c ****     ppp_service_init();
+  42              		.loc 1 41 5 view .LVU2
   43 0008 FFF7FEFF 		bl	ppp_service_init
   44              	.LVL1:
-  30:USB_PPP/app/app.c ****     osThreadFlagsSet(app_task_handle, 0x01);
-  45              		.loc 1 30 5 view .LVU3
+  42:USB_PPP/app/app.c ****     osThreadFlagsSet(app_task_handle, 0x01);
+  45              		.loc 1 42 5 view .LVU3
   46 000c 0121     		movs	r1, #1
   47 000e 024B     		ldr	r3, .L3
   48 0010 1868     		ldr	r0, [r3]
   49 0012 FFF7FEFF 		bl	osThreadFlagsSet
   50              	.LVL2:
-  31:USB_PPP/app/app.c **** }
-  51              		.loc 1 31 1 is_stmt 0 view .LVU4
+  43:USB_PPP/app/app.c **** }
+  51              		.loc 1 43 1 is_stmt 0 view .LVU4
   52 0016 08BD     		pop	{r3, pc}
   53              	.L4:
   54              		.align	2
   55              	.L3:
   56 0018 00000000 		.word	app_task_handle
   57              		.cfi_endproc
-  58              	.LFE283:
+  58              	.LFE277:
   60              		.section	.text.uart_log_write,"ax",%progbits
   61              		.align	1
   62              		.syntax unified
@@ -99,390 +111,733 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s 			page 1
   64              		.thumb_func
   66              	uart_log_write:
   67              	.LVL3:
-  68              	.LFB281:
-  18:USB_PPP/app/app.c ****     HAL_UART_Transmit(&huart3, (uint8_t *)s, strlen(s), HAL_MAX_DELAY);
-  69              		.loc 1 18 43 is_stmt 1 view -0
+  68              	.LFB275:
+  22:USB_PPP/app/app.c ****     HAL_UART_Transmit(&huart3, (uint8_t *)s, strlen(s), 100);
+  69              		.loc 1 22 43 is_stmt 1 view -0
   70              		.cfi_startproc
   71              		@ args = 0, pretend = 0, frame = 0
   72              		@ frame_needed = 0, uses_anonymous_args = 0
-  18:USB_PPP/app/app.c ****     HAL_UART_Transmit(&huart3, (uint8_t *)s, strlen(s), HAL_MAX_DELAY);
-  73              		.loc 1 18 43 is_stmt 0 view .LVU6
+  22:USB_PPP/app/app.c ****     HAL_UART_Transmit(&huart3, (uint8_t *)s, strlen(s), 100);
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 3
+
+
+  73              		.loc 1 22 43 is_stmt 0 view .LVU6
   74 0000 10B5     		push	{r4, lr}
   75              	.LCFI1:
   76              		.cfi_def_cfa_offset 8
   77              		.cfi_offset 4, -8
   78              		.cfi_offset 14, -4
   79 0002 0446     		mov	r4, r0
-  19:USB_PPP/app/app.c **** }
-  80              		.loc 1 19 5 is_stmt 1 view .LVU7
-  19:USB_PPP/app/app.c **** }
-  81              		.loc 1 19 46 is_stmt 0 view .LVU8
+  23:USB_PPP/app/app.c **** }
+  80              		.loc 1 23 5 is_stmt 1 view .LVU7
+  23:USB_PPP/app/app.c **** }
+  81              		.loc 1 23 46 is_stmt 0 view .LVU8
   82 0004 FFF7FEFF 		bl	strlen
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s 			page 3
-
-
   83              	.LVL4:
-  19:USB_PPP/app/app.c **** }
-  84              		.loc 1 19 5 discriminator 1 view .LVU9
-  85 0008 4FF0FF33 		mov	r3, #-1
-  86 000c 82B2     		uxth	r2, r0
-  87 000e 2146     		mov	r1, r4
-  88 0010 0148     		ldr	r0, .L7
-  89 0012 FFF7FEFF 		bl	HAL_UART_Transmit
+  23:USB_PPP/app/app.c **** }
+  84              		.loc 1 23 5 discriminator 1 view .LVU9
+  85 0008 6423     		movs	r3, #100
+  86 000a 82B2     		uxth	r2, r0
+  87 000c 2146     		mov	r1, r4
+  88 000e 0248     		ldr	r0, .L7
+  89 0010 FFF7FEFF 		bl	HAL_UART_Transmit
   90              	.LVL5:
-  20:USB_PPP/app/app.c **** 
-  91              		.loc 1 20 1 view .LVU10
-  92 0016 10BD     		pop	{r4, pc}
+  24:USB_PPP/app/app.c **** 
+  91              		.loc 1 24 1 view .LVU10
+  92 0014 10BD     		pop	{r4, pc}
   93              	.LVL6:
   94              	.L8:
-  20:USB_PPP/app/app.c **** 
-  95              		.loc 1 20 1 view .LVU11
-  96              		.align	2
+  24:USB_PPP/app/app.c **** 
+  95              		.loc 1 24 1 view .LVU11
+  96 0016 00BF     		.align	2
   97              	.L7:
   98 0018 00000000 		.word	huart3
   99              		.cfi_endproc
- 100              	.LFE281:
+ 100              	.LFE275:
  102              		.section	.rodata.app_task.str1.4,"aMS",%progbits,1
  103              		.align	2
  104              	.LC0:
- 105 0000 7461736B 		.ascii	"task started, waiting for PPP\000"
- 105      20737461 
- 105      72746564 
- 105      2C207761 
- 105      6974696E 
- 106 001e 0000     		.align	2
+ 105 0000 4F4B00   		.ascii	"OK\000"
+ 106 0003 00       		.align	2
  107              	.LC1:
- 108 0020 41505000 		.ascii	"APP\000"
- 109              		.align	2
+ 108 0004 4641494C 		.ascii	"FAIL\000"
+ 108      00
+ 109 0009 000000   		.align	2
  110              	.LC2:
- 111 0024 50505020 		.ascii	"PPP connected, ready for socket\000"
- 111      636F6E6E 
- 111      65637465 
- 111      642C2072 
- 111      65616479 
- 112              		.section	.text.app_task,"ax",%progbits
- 113              		.align	1
- 114              		.global	app_task
- 115              		.syntax unified
- 116              		.thumb
- 117              		.thumb_func
- 119              	app_task:
- 120              	.LVL7:
- 121              	.LFB285:
-  32:USB_PPP/app/app.c **** 
-  33:USB_PPP/app/app.c **** void app_init(void) {
-  34:USB_PPP/app/app.c ****     logger_init(LOGGER_DEBUG, uart_log_write);
-  35:USB_PPP/app/app.c ****     log_info(TAG, "app init");
-  36:USB_PPP/app/app.c ****     usb_ppp_host_init();
-  37:USB_PPP/app/app.c ****     modem_at_init();
-  38:USB_PPP/app/app.c ****     modem_at_register_ppp_ready_cb(on_ppp_ready);
-  39:USB_PPP/app/app.c ****     app_task_handle = osThreadNew(app_task, NULL, &app_task_attr);
-  40:USB_PPP/app/app.c **** }
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s 			page 4
+ 111 000c 7461736B 		.ascii	"task started, waiting for PPP\000"
+ 111      20737461 
+ 111      72746564 
+ 111      2C207761 
+ 111      6974696E 
+ 112 002a 0000     		.align	2
+ 113              	.LC3:
+ 114 002c 41505000 		.ascii	"APP\000"
+ 115              		.align	2
+ 116              	.LC4:
+ 117 0030 55534220 		.ascii	"USB disconnect event, waiting for reconnect\000"
+ 117      64697363 
+ 117      6F6E6E65 
+ 117      63742065 
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 4
 
 
-  41:USB_PPP/app/app.c **** 
-  42:USB_PPP/app/app.c **** void app_task(void *arg) {
- 122              		.loc 1 42 26 is_stmt 1 view -0
- 123              		.cfi_startproc
- 124              		@ args = 0, pretend = 0, frame = 0
- 125              		@ frame_needed = 0, uses_anonymous_args = 0
- 126              		.loc 1 42 26 is_stmt 0 view .LVU13
- 127 0000 08B5     		push	{r3, lr}
- 128              	.LCFI2:
- 129              		.cfi_def_cfa_offset 8
- 130              		.cfi_offset 3, -8
- 131              		.cfi_offset 14, -4
-  43:USB_PPP/app/app.c ****     (void)arg;
- 132              		.loc 1 43 5 is_stmt 1 view .LVU14
-  44:USB_PPP/app/app.c ****     log_info(TAG, "task started, waiting for PPP");
- 133              		.loc 1 44 5 view .LVU15
- 134 0002 0A4A     		ldr	r2, .L13
- 135 0004 0A49     		ldr	r1, .L13+4
- 136 0006 0320     		movs	r0, #3
- 137              	.LVL8:
- 138              		.loc 1 44 5 is_stmt 0 view .LVU16
- 139 0008 FFF7FEFF 		bl	log_func
- 140              	.LVL9:
- 141              	.L10:
-  45:USB_PPP/app/app.c ****     for (;;) {
- 142              		.loc 1 45 5 is_stmt 1 view .LVU17
- 143              	.LBB2:
-  46:USB_PPP/app/app.c ****         uint32_t flags = osThreadFlagsWait(0x01, osFlagsWaitAny, osWaitForever);
- 144              		.loc 1 46 9 view .LVU18
- 145              		.loc 1 46 26 is_stmt 0 view .LVU19
- 146 000c 4FF0FF32 		mov	r2, #-1
- 147 0010 0021     		movs	r1, #0
- 148 0012 0120     		movs	r0, #1
- 149 0014 FFF7FEFF 		bl	osThreadFlagsWait
- 150              	.LVL10:
-  47:USB_PPP/app/app.c ****         if (flags & 0x01) {
- 151              		.loc 1 47 9 is_stmt 1 view .LVU20
- 152              		.loc 1 47 12 is_stmt 0 view .LVU21
- 153 0018 10F0010F 		tst	r0, #1
- 154 001c F6D0     		beq	.L10
-  48:USB_PPP/app/app.c ****             log_info(TAG, "PPP connected, ready for socket");
- 155              		.loc 1 48 13 is_stmt 1 view .LVU22
- 156 001e 054A     		ldr	r2, .L13+8
- 157 0020 0349     		ldr	r1, .L13+4
- 158 0022 0320     		movs	r0, #3
- 159              	.LVL11:
- 160              		.loc 1 48 13 is_stmt 0 view .LVU23
- 161 0024 FFF7FEFF 		bl	log_func
- 162              	.LVL12:
- 163 0028 F0E7     		b	.L10
- 164              	.L14:
- 165 002a 00BF     		.align	2
- 166              	.L13:
- 167 002c 00000000 		.word	.LC0
- 168 0030 20000000 		.word	.LC1
- 169 0034 24000000 		.word	.LC2
- 170              	.LBE2:
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s 			page 5
+ 117      76656E74 
+ 118              		.align	2
+ 119              	.LC5:
+ 120 005c 50505020 		.ascii	"PPP connected, waiting for IP\000"
+ 120      636F6E6E 
+ 120      65637465 
+ 120      642C2077 
+ 120      61697469 
+ 121 007a 0000     		.align	2
+ 122              	.LC6:
+ 123 007c 49502072 		.ascii	"IP ready, starting MQTT\000"
+ 123      65616479 
+ 123      2C207374 
+ 123      61727469 
+ 123      6E67204D 
+ 124              		.align	2
+ 125              	.LC7:
+ 126 0094 68656C6C 		.ascii	"hello from STM32H563\000"
+ 126      6F206672 
+ 126      6F6D2053 
+ 126      544D3332 
+ 126      48353633 
+ 127 00a9 000000   		.align	2
+ 128              	.LC8:
+ 129 00ac 73746D33 		.ascii	"stm32/data\000"
+ 129      322F6461 
+ 129      746100
+ 130 00b7 00       		.align	2
+ 131              	.LC9:
+ 132 00b8 7075626C 		.ascii	"publish result: %s\000"
+ 132      69736820 
+ 132      72657375 
+ 132      6C743A20 
+ 132      257300
+ 133              		.section	.text.app_task,"ax",%progbits
+ 134              		.align	1
+ 135              		.global	app_task
+ 136              		.syntax unified
+ 137              		.thumb
+ 138              		.thumb_func
+ 140              	app_task:
+ 141              	.LVL7:
+ 142              	.LFB280:
+  44:USB_PPP/app/app.c **** 
+  45:USB_PPP/app/app.c **** void usb_ppp_notify_disconnect(void) {
+  46:USB_PPP/app/app.c ****     log_warn(TAG, "USB disconnected, resetting state");
+  47:USB_PPP/app/app.c ****     ppp_service_stop();
+  48:USB_PPP/app/app.c ****     osThreadFlagsSet(app_task_handle, 0x02);  // flag disconnect
+  49:USB_PPP/app/app.c **** }
+  50:USB_PPP/app/app.c **** 
+  51:USB_PPP/app/app.c **** void app_init(void) {
+  52:USB_PPP/app/app.c ****     logger_init(LOGGER_DEBUG, uart_log_write);
+  53:USB_PPP/app/app.c ****     log_info(TAG, "app init");
+  54:USB_PPP/app/app.c ****     usb_ppp_host_init();
+  55:USB_PPP/app/app.c ****     modem_at_init();
+  56:USB_PPP/app/app.c ****     modem_at_register_ppp_ready_cb(on_ppp_ready);
+  57:USB_PPP/app/app.c ****     app_task_handle = osThreadNew(app_task, NULL, &app_task_attr);
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 5
 
 
- 171              		.cfi_endproc
- 172              	.LFE285:
- 174              		.section	.text.__io_putchar,"ax",%progbits
- 175              		.align	1
- 176              		.global	__io_putchar
- 177              		.syntax unified
- 178              		.thumb
- 179              		.thumb_func
- 181              	__io_putchar:
+  58:USB_PPP/app/app.c **** }
+  59:USB_PPP/app/app.c **** 
+  60:USB_PPP/app/app.c **** void app_task(void *arg) {
+ 143              		.loc 1 60 26 is_stmt 1 view -0
+ 144              		.cfi_startproc
+ 145              		@ args = 0, pretend = 0, frame = 0
+ 146              		@ frame_needed = 0, uses_anonymous_args = 0
+ 147              		.loc 1 60 26 is_stmt 0 view .LVU13
+ 148 0000 00B5     		push	{lr}
+ 149              	.LCFI2:
+ 150              		.cfi_def_cfa_offset 4
+ 151              		.cfi_offset 14, -4
+ 152 0002 83B0     		sub	sp, sp, #12
+ 153              	.LCFI3:
+ 154              		.cfi_def_cfa_offset 16
+  61:USB_PPP/app/app.c ****     (void)arg;
+ 155              		.loc 1 61 5 is_stmt 1 view .LVU14
+  62:USB_PPP/app/app.c ****     log_info(TAG, "task started, waiting for PPP");
+ 156              		.loc 1 62 5 view .LVU15
+ 157 0004 244A     		ldr	r2, .L21
+ 158 0006 2549     		ldr	r1, .L21+4
+ 159 0008 0320     		movs	r0, #3
+ 160              	.LVL8:
+ 161              		.loc 1 62 5 is_stmt 0 view .LVU16
+ 162 000a FFF7FEFF 		bl	log_func
+ 163              	.LVL9:
+ 164 000e 07E0     		b	.L10
+ 165              	.LVL10:
+ 166              	.L20:
+ 167              	.LBB2:
+  63:USB_PPP/app/app.c **** 
+  64:USB_PPP/app/app.c ****     for (;;) {
+  65:USB_PPP/app/app.c ****         uint32_t flags = osThreadFlagsWait(0x03, osFlagsWaitAny, osWaitForever);
+  66:USB_PPP/app/app.c **** 
+  67:USB_PPP/app/app.c ****         if (flags & 0x02) {
+  68:USB_PPP/app/app.c ****             // USB disconnected — reset MQTT
+  69:USB_PPP/app/app.c ****             log_warn(TAG, "USB disconnect event, waiting for reconnect");
+ 168              		.loc 1 69 13 is_stmt 1 view .LVU17
+ 169 0010 234A     		ldr	r2, .L21+8
+ 170 0012 2249     		ldr	r1, .L21+4
+ 171 0014 0220     		movs	r0, #2
+ 172              	.LVL11:
+ 173              		.loc 1 69 13 is_stmt 0 view .LVU18
+ 174 0016 FFF7FEFF 		bl	log_func
+ 175              	.LVL12:
+  70:USB_PPP/app/app.c ****             connected = false;
+ 176              		.loc 1 70 13 is_stmt 1 view .LVU19
+ 177              		.loc 1 70 23 is_stmt 0 view .LVU20
+ 178 001a 224B     		ldr	r3, .L21+12
+ 179 001c 0022     		movs	r2, #0
+ 180 001e 1A70     		strb	r2, [r3]
+  71:USB_PPP/app/app.c ****             continue;
+ 181              		.loc 1 71 13 is_stmt 1 view .LVU21
  182              	.LVL13:
- 183              	.LFB282:
-  22:USB_PPP/app/app.c ****     HAL_UART_Transmit(&huart3, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
- 184              		.loc 1 22 26 is_stmt 1 view -0
- 185              		.cfi_startproc
- 186              		@ args = 0, pretend = 0, frame = 8
- 187              		@ frame_needed = 0, uses_anonymous_args = 0
-  22:USB_PPP/app/app.c ****     HAL_UART_Transmit(&huart3, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
- 188              		.loc 1 22 26 is_stmt 0 view .LVU25
- 189 0000 00B5     		push	{lr}
- 190              	.LCFI3:
- 191              		.cfi_def_cfa_offset 4
- 192              		.cfi_offset 14, -4
- 193 0002 83B0     		sub	sp, sp, #12
- 194              	.LCFI4:
- 195              		.cfi_def_cfa_offset 16
- 196 0004 0190     		str	r0, [sp, #4]
-  23:USB_PPP/app/app.c ****     return ch;
- 197              		.loc 1 23 5 is_stmt 1 view .LVU26
- 198 0006 4FF0FF33 		mov	r3, #-1
- 199 000a 0122     		movs	r2, #1
- 200 000c 01A9     		add	r1, sp, #4
- 201 000e 0348     		ldr	r0, .L17
- 202              	.LVL14:
-  23:USB_PPP/app/app.c ****     return ch;
- 203              		.loc 1 23 5 is_stmt 0 view .LVU27
- 204 0010 FFF7FEFF 		bl	HAL_UART_Transmit
- 205              	.LVL15:
-  24:USB_PPP/app/app.c **** }
- 206              		.loc 1 24 5 is_stmt 1 view .LVU28
-  25:USB_PPP/app/app.c **** 
- 207              		.loc 1 25 1 is_stmt 0 view .LVU29
- 208 0014 0198     		ldr	r0, [sp, #4]
- 209 0016 03B0     		add	sp, sp, #12
- 210              	.LCFI5:
- 211              		.cfi_def_cfa_offset 4
- 212              		@ sp needed
- 213 0018 5DF804FB 		ldr	pc, [sp], #4
- 214              	.L18:
- 215              		.align	2
- 216              	.L17:
- 217 001c 00000000 		.word	huart3
- 218              		.cfi_endproc
- 219              	.LFE282:
- 221              		.section	.rodata.app_init.str1.4,"aMS",%progbits,1
- 222              		.align	2
- 223              	.LC3:
- 224 0000 61707020 		.ascii	"app init\000"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s 			page 6
+ 183              	.L10:
+ 184              		.loc 1 71 13 is_stmt 0 view .LVU22
+ 185              	.LBE2:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 6
 
 
- 224      696E6974 
- 224      00
- 225              		.section	.text.app_init,"ax",%progbits
- 226              		.align	1
- 227              		.global	app_init
- 228              		.syntax unified
- 229              		.thumb
- 230              		.thumb_func
- 232              	app_init:
- 233              	.LFB284:
-  33:USB_PPP/app/app.c ****     logger_init(LOGGER_DEBUG, uart_log_write);
- 234              		.loc 1 33 21 is_stmt 1 view -0
- 235              		.cfi_startproc
- 236              		@ args = 0, pretend = 0, frame = 0
- 237              		@ frame_needed = 0, uses_anonymous_args = 0
- 238 0000 08B5     		push	{r3, lr}
- 239              	.LCFI6:
- 240              		.cfi_def_cfa_offset 8
- 241              		.cfi_offset 3, -8
- 242              		.cfi_offset 14, -4
-  34:USB_PPP/app/app.c ****     log_info(TAG, "app init");
- 243              		.loc 1 34 5 view .LVU31
- 244 0002 0C49     		ldr	r1, .L21
- 245 0004 0420     		movs	r0, #4
- 246 0006 FFF7FEFF 		bl	logger_init
- 247              	.LVL16:
-  35:USB_PPP/app/app.c ****     usb_ppp_host_init();
- 248              		.loc 1 35 5 view .LVU32
- 249 000a 0B4A     		ldr	r2, .L21+4
- 250 000c 0B49     		ldr	r1, .L21+8
- 251 000e 0320     		movs	r0, #3
- 252 0010 FFF7FEFF 		bl	log_func
- 253              	.LVL17:
-  36:USB_PPP/app/app.c ****     modem_at_init();
- 254              		.loc 1 36 5 view .LVU33
- 255 0014 FFF7FEFF 		bl	usb_ppp_host_init
- 256              	.LVL18:
-  37:USB_PPP/app/app.c ****     modem_at_register_ppp_ready_cb(on_ppp_ready);
- 257              		.loc 1 37 5 view .LVU34
- 258 0018 FFF7FEFF 		bl	modem_at_init
- 259              	.LVL19:
-  38:USB_PPP/app/app.c ****     app_task_handle = osThreadNew(app_task, NULL, &app_task_attr);
- 260              		.loc 1 38 5 view .LVU35
- 261 001c 0848     		ldr	r0, .L21+12
- 262 001e FFF7FEFF 		bl	modem_at_register_ppp_ready_cb
- 263              	.LVL20:
-  39:USB_PPP/app/app.c **** }
- 264              		.loc 1 39 5 view .LVU36
-  39:USB_PPP/app/app.c **** }
- 265              		.loc 1 39 23 is_stmt 0 view .LVU37
- 266 0022 084A     		ldr	r2, .L21+16
- 267 0024 0021     		movs	r1, #0
- 268 0026 0848     		ldr	r0, .L21+20
- 269 0028 FFF7FEFF 		bl	osThreadNew
- 270              	.LVL21:
-  39:USB_PPP/app/app.c **** }
- 271              		.loc 1 39 21 discriminator 1 view .LVU38
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s 			page 7
+  64:USB_PPP/app/app.c ****         uint32_t flags = osThreadFlagsWait(0x03, osFlagsWaitAny, osWaitForever);
+ 186              		.loc 1 64 5 is_stmt 1 view .LVU23
+ 187              	.LBB4:
+  65:USB_PPP/app/app.c **** 
+ 188              		.loc 1 65 9 view .LVU24
+  65:USB_PPP/app/app.c **** 
+ 189              		.loc 1 65 26 is_stmt 0 view .LVU25
+ 190 0020 4FF0FF32 		mov	r2, #-1
+ 191 0024 0021     		movs	r1, #0
+ 192 0026 0320     		movs	r0, #3
+ 193 0028 FFF7FEFF 		bl	osThreadFlagsWait
+ 194              	.LVL14:
+  67:USB_PPP/app/app.c ****             // USB disconnected — reset MQTT
+ 195              		.loc 1 67 9 is_stmt 1 view .LVU26
+  67:USB_PPP/app/app.c ****             // USB disconnected — reset MQTT
+ 196              		.loc 1 67 12 is_stmt 0 view .LVU27
+ 197 002c 10F0020F 		tst	r0, #2
+ 198 0030 EED1     		bne	.L20
+  72:USB_PPP/app/app.c ****         }
+  73:USB_PPP/app/app.c **** 
+  74:USB_PPP/app/app.c ****         if (flags & 0x01) {
+ 199              		.loc 1 74 9 is_stmt 1 view .LVU28
+ 200              		.loc 1 74 12 is_stmt 0 view .LVU29
+ 201 0032 10F0010F 		tst	r0, #1
+ 202 0036 F3D0     		beq	.L10
+ 203              	.LBB3:
+  75:USB_PPP/app/app.c ****             log_info(TAG, "PPP connected, waiting for IP");
+ 204              		.loc 1 75 13 is_stmt 1 view .LVU30
+ 205 0038 1B4A     		ldr	r2, .L21+16
+ 206 003a 1849     		ldr	r1, .L21+4
+ 207 003c 0320     		movs	r0, #3
+ 208              	.LVL15:
+ 209              		.loc 1 75 13 is_stmt 0 view .LVU31
+ 210 003e FFF7FEFF 		bl	log_func
+ 211              	.LVL16:
+  76:USB_PPP/app/app.c **** 
+  77:USB_PPP/app/app.c ****             while (!ppp_service_is_connected()) {
+ 212              		.loc 1 77 13 is_stmt 1 view .LVU32
+ 213              		.loc 1 77 19 is_stmt 0 view .LVU33
+ 214 0042 02E0     		b	.L13
+ 215              	.L14:
+  78:USB_PPP/app/app.c ****                 osDelay(100);
+ 216              		.loc 1 78 17 is_stmt 1 view .LVU34
+ 217 0044 6420     		movs	r0, #100
+ 218 0046 FFF7FEFF 		bl	osDelay
+ 219              	.LVL17:
+ 220              	.L13:
+  77:USB_PPP/app/app.c ****                 osDelay(100);
+ 221              		.loc 1 77 20 view .LVU35
+  77:USB_PPP/app/app.c ****                 osDelay(100);
+ 222              		.loc 1 77 21 is_stmt 0 view .LVU36
+ 223 004a FFF7FEFF 		bl	ppp_service_is_connected
+ 224              	.LVL18:
+  77:USB_PPP/app/app.c ****                 osDelay(100);
+ 225              		.loc 1 77 20 discriminator 1 view .LVU37
+ 226 004e 0028     		cmp	r0, #0
+ 227 0050 F8D0     		beq	.L14
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 7
 
 
- 272 002c 074B     		ldr	r3, .L21+24
- 273 002e 1860     		str	r0, [r3]
-  40:USB_PPP/app/app.c **** 
- 274              		.loc 1 40 1 view .LVU39
- 275 0030 08BD     		pop	{r3, pc}
- 276              	.L22:
- 277 0032 00BF     		.align	2
- 278              	.L21:
- 279 0034 00000000 		.word	uart_log_write
- 280 0038 00000000 		.word	.LC3
- 281 003c 20000000 		.word	.LC1
- 282 0040 00000000 		.word	on_ppp_ready
- 283 0044 00000000 		.word	app_task_attr
- 284 0048 00000000 		.word	app_task
- 285 004c 00000000 		.word	app_task_handle
- 286              		.cfi_endproc
- 287              	.LFE284:
- 289              		.section	.text.USB_DRD_FS_IRQHandler,"ax",%progbits
- 290              		.align	1
- 291              		.global	USB_DRD_FS_IRQHandler
- 292              		.syntax unified
- 293              		.thumb
- 294              		.thumb_func
- 296              	USB_DRD_FS_IRQHandler:
- 297              	.LFB286:
-  49:USB_PPP/app/app.c ****         }
-  50:USB_PPP/app/app.c ****     }
-  51:USB_PPP/app/app.c **** }
-  52:USB_PPP/app/app.c **** 
-  53:USB_PPP/app/app.c **** void USB_DRD_FS_IRQHandler(void) {
- 298              		.loc 1 53 34 is_stmt 1 view -0
- 299              		.cfi_startproc
- 300              		@ args = 0, pretend = 0, frame = 0
- 301              		@ frame_needed = 0, uses_anonymous_args = 0
- 302 0000 08B5     		push	{r3, lr}
- 303              	.LCFI7:
- 304              		.cfi_def_cfa_offset 8
- 305              		.cfi_offset 3, -8
- 306              		.cfi_offset 14, -4
-  54:USB_PPP/app/app.c ****     tuh_int_handler(0, true);
- 307              		.loc 1 54 5 view .LVU41
- 308 0002 0121     		movs	r1, #1
- 309 0004 0020     		movs	r0, #0
- 310 0006 FFF7FEFF 		bl	hcd_int_handler
- 311              	.LVL22:
-  55:USB_PPP/app/app.c **** }...
- 312              		.loc 1 55 1 is_stmt 0 view .LVU42
- 313 000a 08BD     		pop	{r3, pc}
- 314              		.cfi_endproc
- 315              	.LFE286:
- 317              		.section	.rodata.str1.4,"aMS",%progbits,1
- 318              		.align	2
- 319              	.LC4:
- 320 0000 6170705F 		.ascii	"app_task\000"
- 320      7461736B 
- 320      00
- 321              		.section	.rodata.app_task_attr,"a"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s 			page 8
+  79:USB_PPP/app/app.c ****             }
+  80:USB_PPP/app/app.c **** 
+  81:USB_PPP/app/app.c ****             log_info(TAG, "IP ready, starting MQTT");
+ 228              		.loc 1 81 13 is_stmt 1 view .LVU38
+ 229 0052 164A     		ldr	r2, .L21+20
+ 230 0054 1149     		ldr	r1, .L21+4
+ 231 0056 0320     		movs	r0, #3
+ 232 0058 FFF7FEFF 		bl	log_func
+ 233              	.LVL19:
+  82:USB_PPP/app/app.c ****             mqtt_service_register_incoming_cb(on_mqtt_incoming);
+ 234              		.loc 1 82 13 view .LVU39
+ 235 005c 1448     		ldr	r0, .L21+24
+ 236 005e FFF7FEFF 		bl	mqtt_service_register_incoming_cb
+ 237              	.LVL20:
+  83:USB_PPP/app/app.c ****             mqtt_service_init();
+ 238              		.loc 1 83 13 view .LVU40
+ 239 0062 FFF7FEFF 		bl	mqtt_service_init
+ 240              	.LVL21:
+  84:USB_PPP/app/app.c **** 
+  85:USB_PPP/app/app.c ****             while (!mqtt_service_is_connected()) {
+ 241              		.loc 1 85 13 view .LVU41
+ 242              		.loc 1 85 19 is_stmt 0 view .LVU42
+ 243 0066 02E0     		b	.L15
+ 244              	.L16:
+  86:USB_PPP/app/app.c ****                 osDelay(100);
+ 245              		.loc 1 86 17 is_stmt 1 view .LVU43
+ 246 0068 6420     		movs	r0, #100
+ 247 006a FFF7FEFF 		bl	osDelay
+ 248              	.LVL22:
+ 249              	.L15:
+  85:USB_PPP/app/app.c ****                 osDelay(100);
+ 250              		.loc 1 85 20 view .LVU44
+  85:USB_PPP/app/app.c ****                 osDelay(100);
+ 251              		.loc 1 85 21 is_stmt 0 view .LVU45
+ 252 006e FFF7FEFF 		bl	mqtt_service_is_connected
+ 253              	.LVL23:
+  85:USB_PPP/app/app.c ****                 osDelay(100);
+ 254              		.loc 1 85 20 discriminator 1 view .LVU46
+ 255 0072 0028     		cmp	r0, #0
+ 256 0074 F8D0     		beq	.L16
+  87:USB_PPP/app/app.c ****             }
+  88:USB_PPP/app/app.c **** 
+  89:USB_PPP/app/app.c ****             const char *msg = "hello from STM32H563";
+ 257              		.loc 1 89 13 is_stmt 1 view .LVU47
+ 258              	.LVL24:
+  90:USB_PPP/app/app.c ****             bool ok = mqtt_service_publish(MQTT_TOPIC_PUB,
+ 259              		.loc 1 90 13 view .LVU48
+ 260              		.loc 1 90 23 is_stmt 0 view .LVU49
+ 261 0076 0023     		movs	r3, #0
+ 262 0078 0093     		str	r3, [sp]
+ 263 007a 1422     		movs	r2, #20
+ 264 007c 0D49     		ldr	r1, .L21+28
+ 265 007e 0E48     		ldr	r0, .L21+32
+ 266 0080 FFF7FEFF 		bl	mqtt_service_publish
+ 267              	.LVL25:
+  91:USB_PPP/app/app.c ****                                            msg, strlen(msg), 0, 0);
+  92:USB_PPP/app/app.c ****             log_info(TAG, "publish result: %s", ok ? "OK" : "FAIL");
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 8
 
 
- 322              		.align	2
- 325              	app_task_attr:
- 326 0000 00000000 		.word	.LC4
- 327 0004 00000000 		.space	16
- 327      00000000 
- 327      00000000 
- 327      00000000 
- 328 0014 00080000 		.word	2048
- 329 0018 18000000 		.word	24
- 330 001c 00000000 		.space	8
- 330      00000000 
- 331              		.section	.bss.app_task_handle,"aw",%nobits
- 332              		.align	2
- 335              	app_task_handle:
- 336 0000 00000000 		.space	4
- 337              		.text
- 338              	.Letext0:
- 339              		.file 2 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
- 340              		.file 3 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
- 341              		.file 4 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/inc
- 342              		.file 5 "Middlewares/Third_Party/CMSIS/RTOS2/Include/cmsis_os2.h"
- 343              		.file 6 "USB_PPP/components/modem/modem_at.h"
- 344              		.file 7 "USB_PPP/services/logger/logger.h"
- 345              		.file 8 "Drivers/CMSIS/Device/ST/STM32H5xx/Include/stm32h563xx.h"
- 346              		.file 9 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_def.h"
- 347              		.file 10 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_dma.h"
- 348              		.file 11 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_dma_ex.h"
- 349              		.file 12 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_uart.h"
- 350              		.file 13 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/..
- 351              		.file 14 "USB_PPP/lib/tinyusb/src/host/usbh.h"
- 352              		.file 15 "USB_PPP/services/ppp/ppp_service.h"
- 353              		.file 16 "USB_PPP/components/usb_host/usb_ppp_host.h"
- 354              		.file 17 "Core/Inc/usart.h"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s 			page 9
+ 268              		.loc 1 92 13 is_stmt 1 view .LVU50
+ 269 0084 30B1     		cbz	r0, .L18
+ 270              		.loc 1 92 13 is_stmt 0 discriminator 1 view .LVU51
+ 271 0086 0D4B     		ldr	r3, .L21+36
+ 272              	.L17:
+ 273              		.loc 1 92 13 discriminator 4 view .LVU52
+ 274 0088 0D4A     		ldr	r2, .L21+40
+ 275 008a 0449     		ldr	r1, .L21+4
+ 276 008c 0320     		movs	r0, #3
+ 277              	.LVL26:
+ 278              		.loc 1 92 13 discriminator 4 view .LVU53
+ 279 008e FFF7FEFF 		bl	log_func
+ 280              	.LVL27:
+ 281 0092 C5E7     		b	.L10
+ 282              	.LVL28:
+ 283              	.L18:
+ 284              		.loc 1 92 13 discriminator 2 view .LVU54
+ 285 0094 0B4B     		ldr	r3, .L21+44
+ 286 0096 F7E7     		b	.L17
+ 287              	.L22:
+ 288              		.align	2
+ 289              	.L21:
+ 290 0098 0C000000 		.word	.LC2
+ 291 009c 2C000000 		.word	.LC3
+ 292 00a0 30000000 		.word	.LC4
+ 293 00a4 00000000 		.word	connected
+ 294 00a8 5C000000 		.word	.LC5
+ 295 00ac 7C000000 		.word	.LC6
+ 296 00b0 00000000 		.word	on_mqtt_incoming
+ 297 00b4 94000000 		.word	.LC7
+ 298 00b8 AC000000 		.word	.LC8
+ 299 00bc 00000000 		.word	.LC0
+ 300 00c0 B8000000 		.word	.LC9
+ 301 00c4 04000000 		.word	.LC1
+ 302              	.LBE3:
+ 303              	.LBE4:
+ 304              		.cfi_endproc
+ 305              	.LFE280:
+ 307              		.section	.rodata.on_mqtt_incoming.str1.4,"aMS",%progbits,1
+ 308              		.align	2
+ 309              	.LC10:
+ 310 0000 4D515454 		.ascii	"MQTT RX topic=%s data=%s len=%d\000"
+ 310      20525820 
+ 310      746F7069 
+ 310      633D2573 
+ 310      20646174 
+ 311              		.section	.text.on_mqtt_incoming,"ax",%progbits
+ 312              		.align	1
+ 313              		.syntax unified
+ 314              		.thumb
+ 315              		.thumb_func
+ 317              	on_mqtt_incoming:
+ 318              	.LVL29:
+ 319              	.LFB276:
+  31:USB_PPP/app/app.c ****     char buf[128] = {0};
+ 320              		.loc 1 31 87 is_stmt 1 view -0
+ 321              		.cfi_startproc
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 9
+
+
+ 322              		@ args = 0, pretend = 0, frame = 128
+ 323              		@ frame_needed = 0, uses_anonymous_args = 0
+  31:USB_PPP/app/app.c ****     char buf[128] = {0};
+ 324              		.loc 1 31 87 is_stmt 0 view .LVU56
+ 325 0000 2DE9F041 		push	{r4, r5, r6, r7, r8, lr}
+ 326              	.LCFI4:
+ 327              		.cfi_def_cfa_offset 24
+ 328              		.cfi_offset 4, -24
+ 329              		.cfi_offset 5, -20
+ 330              		.cfi_offset 6, -16
+ 331              		.cfi_offset 7, -12
+ 332              		.cfi_offset 8, -8
+ 333              		.cfi_offset 14, -4
+ 334 0004 A2B0     		sub	sp, sp, #136
+ 335              	.LCFI5:
+ 336              		.cfi_def_cfa_offset 160
+ 337 0006 0646     		mov	r6, r0
+ 338 0008 8846     		mov	r8, r1
+ 339 000a 1446     		mov	r4, r2
+  32:USB_PPP/app/app.c ****     uint16_t copy_len = len < sizeof(buf) - 1 ? len : sizeof(buf) - 1;
+ 340              		.loc 1 32 5 is_stmt 1 view .LVU57
+  32:USB_PPP/app/app.c ****     uint16_t copy_len = len < sizeof(buf) - 1 ? len : sizeof(buf) - 1;
+ 341              		.loc 1 32 10 is_stmt 0 view .LVU58
+ 342 000c 02AF     		add	r7, sp, #8
+ 343 000e 8022     		movs	r2, #128
+ 344              	.LVL30:
+  32:USB_PPP/app/app.c ****     uint16_t copy_len = len < sizeof(buf) - 1 ? len : sizeof(buf) - 1;
+ 345              		.loc 1 32 10 view .LVU59
+ 346 0010 0021     		movs	r1, #0
+ 347              	.LVL31:
+  32:USB_PPP/app/app.c ****     uint16_t copy_len = len < sizeof(buf) - 1 ? len : sizeof(buf) - 1;
+ 348              		.loc 1 32 10 view .LVU60
+ 349 0012 3846     		mov	r0, r7
+ 350              	.LVL32:
+  32:USB_PPP/app/app.c ****     uint16_t copy_len = len < sizeof(buf) - 1 ? len : sizeof(buf) - 1;
+ 351              		.loc 1 32 10 view .LVU61
+ 352 0014 FFF7FEFF 		bl	memset
+ 353              	.LVL33:
+  33:USB_PPP/app/app.c ****     memcpy(buf, payload, copy_len);
+ 354              		.loc 1 33 5 is_stmt 1 view .LVU62
+  33:USB_PPP/app/app.c ****     memcpy(buf, payload, copy_len);
+ 355              		.loc 1 33 14 is_stmt 0 view .LVU63
+ 356 0018 2546     		mov	r5, r4
+ 357 001a 7F2C     		cmp	r4, #127
+ 358 001c 28BF     		it	cs
+ 359 001e 7F25     		movcs	r5, #127
+ 360              	.LVL34:
+  34:USB_PPP/app/app.c ****     buf[copy_len] = 0;
+ 361              		.loc 1 34 5 is_stmt 1 view .LVU64
+ 362 0020 2A46     		mov	r2, r5
+ 363 0022 4146     		mov	r1, r8
+ 364 0024 3846     		mov	r0, r7
+ 365 0026 FFF7FEFF 		bl	memcpy
+ 366              	.LVL35:
+  35:USB_PPP/app/app.c ****     log_info(TAG, "MQTT RX topic=%s data=%s len=%d", topic, buf, len);
+ 367              		.loc 1 35 5 view .LVU65
+  35:USB_PPP/app/app.c ****     log_info(TAG, "MQTT RX topic=%s data=%s len=%d", topic, buf, len);
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 10
+
+
+ 368              		.loc 1 35 19 is_stmt 0 view .LVU66
+ 369 002a 05F18803 		add	r3, r5, #136
+ 370 002e 0DEB0305 		add	r5, sp, r3
+ 371              	.LVL36:
+  35:USB_PPP/app/app.c ****     log_info(TAG, "MQTT RX topic=%s data=%s len=%d", topic, buf, len);
+ 372              		.loc 1 35 19 view .LVU67
+ 373 0032 0023     		movs	r3, #0
+ 374              	.LVL37:
+  35:USB_PPP/app/app.c ****     log_info(TAG, "MQTT RX topic=%s data=%s len=%d", topic, buf, len);
+ 375              		.loc 1 35 19 view .LVU68
+ 376 0034 05F8803C 		strb	r3, [r5, #-128]
+  36:USB_PPP/app/app.c **** }
+ 377              		.loc 1 36 5 is_stmt 1 view .LVU69
+ 378 0038 0194     		str	r4, [sp, #4]
+ 379 003a 0097     		str	r7, [sp]
+ 380 003c 3346     		mov	r3, r6
+ 381 003e 044A     		ldr	r2, .L25
+ 382 0040 0449     		ldr	r1, .L25+4
+ 383 0042 0320     		movs	r0, #3
+ 384 0044 FFF7FEFF 		bl	log_func
+ 385              	.LVL38:
+  37:USB_PPP/app/app.c **** 
+ 386              		.loc 1 37 1 is_stmt 0 view .LVU70
+ 387 0048 22B0     		add	sp, sp, #136
+ 388              	.LCFI6:
+ 389              		.cfi_def_cfa_offset 24
+ 390              		@ sp needed
+ 391 004a BDE8F081 		pop	{r4, r5, r6, r7, r8, pc}
+ 392              	.LVL39:
+ 393              	.L26:
+  37:USB_PPP/app/app.c **** 
+ 394              		.loc 1 37 1 view .LVU71
+ 395 004e 00BF     		.align	2
+ 396              	.L25:
+ 397 0050 00000000 		.word	.LC10
+ 398 0054 2C000000 		.word	.LC3
+ 399              		.cfi_endproc
+ 400              	.LFE276:
+ 402              		.section	.rodata.usb_ppp_notify_disconnect.str1.4,"aMS",%progbits,1
+ 403              		.align	2
+ 404              	.LC11:
+ 405 0000 55534220 		.ascii	"USB disconnected, resetting state\000"
+ 405      64697363 
+ 405      6F6E6E65 
+ 405      63746564 
+ 405      2C207265 
+ 406              		.section	.text.usb_ppp_notify_disconnect,"ax",%progbits
+ 407              		.align	1
+ 408              		.global	usb_ppp_notify_disconnect
+ 409              		.syntax unified
+ 410              		.thumb
+ 411              		.thumb_func
+ 413              	usb_ppp_notify_disconnect:
+ 414              	.LFB278:
+  45:USB_PPP/app/app.c ****     log_warn(TAG, "USB disconnected, resetting state");
+ 415              		.loc 1 45 38 is_stmt 1 view -0
+ 416              		.cfi_startproc
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 11
+
+
+ 417              		@ args = 0, pretend = 0, frame = 0
+ 418              		@ frame_needed = 0, uses_anonymous_args = 0
+ 419 0000 08B5     		push	{r3, lr}
+ 420              	.LCFI7:
+ 421              		.cfi_def_cfa_offset 8
+ 422              		.cfi_offset 3, -8
+ 423              		.cfi_offset 14, -4
+  46:USB_PPP/app/app.c ****     ppp_service_stop();
+ 424              		.loc 1 46 5 view .LVU73
+ 425 0002 064A     		ldr	r2, .L29
+ 426 0004 0649     		ldr	r1, .L29+4
+ 427 0006 0220     		movs	r0, #2
+ 428 0008 FFF7FEFF 		bl	log_func
+ 429              	.LVL40:
+  47:USB_PPP/app/app.c ****     osThreadFlagsSet(app_task_handle, 0x02);  // flag disconnect
+ 430              		.loc 1 47 5 view .LVU74
+ 431 000c FFF7FEFF 		bl	ppp_service_stop
+ 432              	.LVL41:
+  48:USB_PPP/app/app.c **** }
+ 433              		.loc 1 48 5 view .LVU75
+ 434 0010 0221     		movs	r1, #2
+ 435 0012 044B     		ldr	r3, .L29+8
+ 436 0014 1868     		ldr	r0, [r3]
+ 437 0016 FFF7FEFF 		bl	osThreadFlagsSet
+ 438              	.LVL42:
+  49:USB_PPP/app/app.c **** 
+ 439              		.loc 1 49 1 is_stmt 0 view .LVU76
+ 440 001a 08BD     		pop	{r3, pc}
+ 441              	.L30:
+ 442              		.align	2
+ 443              	.L29:
+ 444 001c 00000000 		.word	.LC11
+ 445 0020 2C000000 		.word	.LC3
+ 446 0024 00000000 		.word	app_task_handle
+ 447              		.cfi_endproc
+ 448              	.LFE278:
+ 450              		.section	.rodata.app_init.str1.4,"aMS",%progbits,1
+ 451              		.align	2
+ 452              	.LC12:
+ 453 0000 61707020 		.ascii	"app init\000"
+ 453      696E6974 
+ 453      00
+ 454              		.section	.text.app_init,"ax",%progbits
+ 455              		.align	1
+ 456              		.global	app_init
+ 457              		.syntax unified
+ 458              		.thumb
+ 459              		.thumb_func
+ 461              	app_init:
+ 462              	.LFB279:
+  51:USB_PPP/app/app.c ****     logger_init(LOGGER_DEBUG, uart_log_write);
+ 463              		.loc 1 51 21 is_stmt 1 view -0
+ 464              		.cfi_startproc
+ 465              		@ args = 0, pretend = 0, frame = 0
+ 466              		@ frame_needed = 0, uses_anonymous_args = 0
+ 467 0000 08B5     		push	{r3, lr}
+ 468              	.LCFI8:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 12
+
+
+ 469              		.cfi_def_cfa_offset 8
+ 470              		.cfi_offset 3, -8
+ 471              		.cfi_offset 14, -4
+  52:USB_PPP/app/app.c ****     log_info(TAG, "app init");
+ 472              		.loc 1 52 5 view .LVU78
+ 473 0002 0C49     		ldr	r1, .L33
+ 474 0004 0420     		movs	r0, #4
+ 475 0006 FFF7FEFF 		bl	logger_init
+ 476              	.LVL43:
+  53:USB_PPP/app/app.c ****     usb_ppp_host_init();
+ 477              		.loc 1 53 5 view .LVU79
+ 478 000a 0B4A     		ldr	r2, .L33+4
+ 479 000c 0B49     		ldr	r1, .L33+8
+ 480 000e 0320     		movs	r0, #3
+ 481 0010 FFF7FEFF 		bl	log_func
+ 482              	.LVL44:
+  54:USB_PPP/app/app.c ****     modem_at_init();
+ 483              		.loc 1 54 5 view .LVU80
+ 484 0014 FFF7FEFF 		bl	usb_ppp_host_init
+ 485              	.LVL45:
+  55:USB_PPP/app/app.c ****     modem_at_register_ppp_ready_cb(on_ppp_ready);
+ 486              		.loc 1 55 5 view .LVU81
+ 487 0018 FFF7FEFF 		bl	modem_at_init
+ 488              	.LVL46:
+  56:USB_PPP/app/app.c ****     app_task_handle = osThreadNew(app_task, NULL, &app_task_attr);
+ 489              		.loc 1 56 5 view .LVU82
+ 490 001c 0848     		ldr	r0, .L33+12
+ 491 001e FFF7FEFF 		bl	modem_at_register_ppp_ready_cb
+ 492              	.LVL47:
+  57:USB_PPP/app/app.c **** }
+ 493              		.loc 1 57 5 view .LVU83
+  57:USB_PPP/app/app.c **** }
+ 494              		.loc 1 57 23 is_stmt 0 view .LVU84
+ 495 0022 084A     		ldr	r2, .L33+16
+ 496 0024 0021     		movs	r1, #0
+ 497 0026 0848     		ldr	r0, .L33+20
+ 498 0028 FFF7FEFF 		bl	osThreadNew
+ 499              	.LVL48:
+  57:USB_PPP/app/app.c **** }
+ 500              		.loc 1 57 21 discriminator 1 view .LVU85
+ 501 002c 074B     		ldr	r3, .L33+24
+ 502 002e 1860     		str	r0, [r3]
+  58:USB_PPP/app/app.c **** 
+ 503              		.loc 1 58 1 view .LVU86
+ 504 0030 08BD     		pop	{r3, pc}
+ 505              	.L34:
+ 506 0032 00BF     		.align	2
+ 507              	.L33:
+ 508 0034 00000000 		.word	uart_log_write
+ 509 0038 00000000 		.word	.LC12
+ 510 003c 2C000000 		.word	.LC3
+ 511 0040 00000000 		.word	on_ppp_ready
+ 512 0044 00000000 		.word	app_task_attr
+ 513 0048 00000000 		.word	app_task
+ 514 004c 00000000 		.word	app_task_handle
+ 515              		.cfi_endproc
+ 516              	.LFE279:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 13
+
+
+ 518              		.section	.text.USB_DRD_FS_IRQHandler,"ax",%progbits
+ 519              		.align	1
+ 520              		.global	USB_DRD_FS_IRQHandler
+ 521              		.syntax unified
+ 522              		.thumb
+ 523              		.thumb_func
+ 525              	USB_DRD_FS_IRQHandler:
+ 526              	.LFB281:
+  93:USB_PPP/app/app.c ****         }
+  94:USB_PPP/app/app.c ****     }
+  95:USB_PPP/app/app.c **** }
+  96:USB_PPP/app/app.c **** 
+  97:USB_PPP/app/app.c **** void USB_DRD_FS_IRQHandler(void) {
+ 527              		.loc 1 97 34 is_stmt 1 view -0
+ 528              		.cfi_startproc
+ 529              		@ args = 0, pretend = 0, frame = 0
+ 530              		@ frame_needed = 0, uses_anonymous_args = 0
+ 531 0000 08B5     		push	{r3, lr}
+ 532              	.LCFI9:
+ 533              		.cfi_def_cfa_offset 8
+ 534              		.cfi_offset 3, -8
+ 535              		.cfi_offset 14, -4
+  98:USB_PPP/app/app.c ****     tuh_int_handler(0, true);
+ 536              		.loc 1 98 5 view .LVU88
+ 537 0002 0121     		movs	r1, #1
+ 538 0004 0020     		movs	r0, #0
+ 539 0006 FFF7FEFF 		bl	hcd_int_handler
+ 540              	.LVL49:
+  99:USB_PPP/app/app.c **** }...
+ 541              		.loc 1 99 1 is_stmt 0 view .LVU89
+ 542 000a 08BD     		pop	{r3, pc}
+ 543              		.cfi_endproc
+ 544              	.LFE281:
+ 546              		.section	.rodata.str1.4,"aMS",%progbits,1
+ 547              		.align	2
+ 548              	.LC13:
+ 549 0000 6170705F 		.ascii	"app_task\000"
+ 549      7461736B 
+ 549      00
+ 550              		.section	.rodata.app_task_attr,"a"
+ 551              		.align	2
+ 554              	app_task_attr:
+ 555 0000 00000000 		.word	.LC13
+ 556 0004 00000000 		.space	16
+ 556      00000000 
+ 556      00000000 
+ 556      00000000 
+ 557 0014 00080000 		.word	2048
+ 558 0018 18000000 		.word	24
+ 559 001c 00000000 		.space	8
+ 559      00000000 
+ 560              		.section	.bss.connected,"aw",%nobits
+ 563              	connected:
+ 564 0000 00       		.space	1
+ 565              		.section	.bss.app_task_handle,"aw",%nobits
+ 566              		.align	2
+ 569              	app_task_handle:
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 14
+
+
+ 570 0000 00000000 		.space	4
+ 571              		.text
+ 572              	.Letext0:
+ 573              		.file 2 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 574              		.file 3 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
+ 575              		.file 4 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/inc
+ 576              		.file 5 "Middlewares/Third_Party/CMSIS/RTOS2/Include/cmsis_os2.h"
+ 577              		.file 6 "USB_PPP/components/modem/modem_at.h"
+ 578              		.file 7 "USB_PPP/services/mqtt/mqtt_service.h"
+ 579              		.file 8 "USB_PPP/services/logger/logger.h"
+ 580              		.file 9 "Drivers/CMSIS/Device/ST/STM32H5xx/Include/stm32h563xx.h"
+ 581              		.file 10 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_def.h"
+ 582              		.file 11 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_dma.h"
+ 583              		.file 12 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_dma_ex.h"
+ 584              		.file 13 "Drivers/STM32H5xx_HAL_Driver/Inc/stm32h5xx_hal_uart.h"
+ 585              		.file 14 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/..
+ 586              		.file 15 "USB_PPP/lib/tinyusb/src/host/usbh.h"
+ 587              		.file 16 "USB_PPP/services/ppp/ppp_service.h"
+ 588              		.file 17 "USB_PPP/components/usb_host/usb_ppp_host.h"
+ 589              		.file 18 "Core/Inc/usart.h"
+ 590              		.file 19 "<built-in>"
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 15
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 app.c
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:22     .text.on_ppp_ready:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:27     .text.on_ppp_ready:00000000 on_ppp_ready
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:56     .text.on_ppp_ready:00000018 $d
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:335    .bss.app_task_handle:00000000 app_task_handle
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:61     .text.uart_log_write:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:66     .text.uart_log_write:00000000 uart_log_write
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:98     .text.uart_log_write:00000018 $d
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:103    .rodata.app_task.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:113    .text.app_task:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:119    .text.app_task:00000000 app_task
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:167    .text.app_task:0000002c $d
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:175    .text.__io_putchar:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:181    .text.__io_putchar:00000000 __io_putchar
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:217    .text.__io_putchar:0000001c $d
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:222    .rodata.app_init.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:226    .text.app_init:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:232    .text.app_init:00000000 app_init
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:279    .text.app_init:00000034 $d
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:325    .rodata.app_task_attr:00000000 app_task_attr
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:290    .text.USB_DRD_FS_IRQHandler:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:296    .text.USB_DRD_FS_IRQHandler:00000000 USB_DRD_FS_IRQHandler
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:318    .rodata.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:322    .rodata.app_task_attr:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\cct2UqeU.s:332    .bss.app_task_handle:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:22     .text.on_ppp_ready:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:27     .text.on_ppp_ready:00000000 on_ppp_ready
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:56     .text.on_ppp_ready:00000018 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:569    .bss.app_task_handle:00000000 app_task_handle
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:61     .text.uart_log_write:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:66     .text.uart_log_write:00000000 uart_log_write
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:98     .text.uart_log_write:00000018 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:103    .rodata.app_task.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:134    .text.app_task:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:140    .text.app_task:00000000 app_task
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:290    .text.app_task:00000098 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:563    .bss.connected:00000000 connected
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:317    .text.on_mqtt_incoming:00000000 on_mqtt_incoming
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:308    .rodata.on_mqtt_incoming.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:312    .text.on_mqtt_incoming:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:397    .text.on_mqtt_incoming:00000050 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:403    .rodata.usb_ppp_notify_disconnect.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:407    .text.usb_ppp_notify_disconnect:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:413    .text.usb_ppp_notify_disconnect:00000000 usb_ppp_notify_disconnect
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:444    .text.usb_ppp_notify_disconnect:0000001c $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:451    .rodata.app_init.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:455    .text.app_init:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:461    .text.app_init:00000000 app_init
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:508    .text.app_init:00000034 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:554    .rodata.app_task_attr:00000000 app_task_attr
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:519    .text.USB_DRD_FS_IRQHandler:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:525    .text.USB_DRD_FS_IRQHandler:00000000 USB_DRD_FS_IRQHandler
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:547    .rodata.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:551    .rodata.app_task_attr:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:564    .bss.connected:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s:566    .bss.app_task_handle:00000000 $d
 
 UNDEFINED SYMBOLS
 usb_ppp_host_set_ppp_mode
@@ -493,9 +848,21 @@ HAL_UART_Transmit
 huart3
 log_func
 osThreadFlagsWait
+osDelay
+ppp_service_is_connected
+mqtt_service_register_incoming_cb
+mqtt_service_init
+mqtt_service_is_connected
+mqtt_service_publish
+memset
+memcpy
+ppp_service_stop
 logger_init
 usb_ppp_host_init
 modem_at_init
 modem_at_register_ppp_ready_cb
 osThreadNew
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccQpiaLe.s 			page 16
+
+
 hcd_int_handler
