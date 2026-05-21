@@ -10,8 +10,7 @@
 #define TAG "APP"
 
 static osThreadId_t app_task_handle;
-
-static bool connected = false;
+static bool         mqtt_started = false;
 
 static const osThreadAttr_t app_task_attr = {
     .name       = "app_task",
@@ -20,13 +19,8 @@ static const osThreadAttr_t app_task_attr = {
 };
 
 static void uart_log_write(const char *s) {
-    HAL_UART_Transmit(&huart3, (uint8_t *)s, strlen(s), 100);
+    HAL_UART_Transmit(&huart3, (uint8_t *)s, strlen(s), 5);
 }
-
-// int __io_putchar(int ch) {
-//     HAL_UART_Transmit(&huart3, (uint8_t *)&ch, 1, HAL_MAX_DELAY);
-//     return ch;
-// }
 
 static void on_mqtt_incoming(const char *topic, const uint8_t *payload, uint16_t len) {
     char buf[128] = {0};
@@ -36,16 +30,22 @@ static void on_mqtt_incoming(const char *topic, const uint8_t *payload, uint16_t
     log_info(TAG, "MQTT RX topic=%s data=%s len=%d", topic, buf, len);
 }
 
+// static void on_ppp_ready(void) {
+//     usb_ppp_host_set_ppp_mode(true);
+//     ppp_service_init();
+//     osThreadFlagsSet(app_task_handle, 0x01);
+// }
+
 static void on_ppp_ready(void) {
     usb_ppp_host_set_ppp_mode(true);
-    ppp_service_init();
-    osThreadFlagsSet(app_task_handle, 0x01);
+    osThreadFlagsSet(app_task_handle, 0x01); 
 }
 
 void usb_ppp_notify_disconnect(void) {
     log_warn(TAG, "USB disconnected, resetting state");
     ppp_service_stop();
-    osThreadFlagsSet(app_task_handle, 0x02);  // flag disconnect
+    mqtt_started = false;
+    osThreadFlagsSet(app_task_handle, 0x02);
 }
 
 void app_init(void) {
@@ -65,30 +65,34 @@ void app_task(void *arg) {
         uint32_t flags = osThreadFlagsWait(0x03, osFlagsWaitAny, osWaitForever);
 
         if (flags & 0x02) {
-            // USB disconnected — reset MQTT
             log_warn(TAG, "USB disconnect event, waiting for reconnect");
-            connected = false;
+            mqtt_service_stop();
+            mqtt_started = false;
             continue;
         }
 
         if (flags & 0x01) {
-            log_info(TAG, "PPP connected, waiting for IP");
+            log_info(TAG, "PPP connected, init PPP service");
+            ppp_service_init(); 
 
+            log_info(TAG, "waiting for IP");
             while (!ppp_service_is_connected()) {
                 osDelay(100);
             }
 
             log_info(TAG, "IP ready, starting MQTT");
-            mqtt_service_register_incoming_cb(on_mqtt_incoming);
-            mqtt_service_init();
+            if (!mqtt_started) {
+                mqtt_service_register_incoming_cb(on_mqtt_incoming);
+                mqtt_service_init();
+                mqtt_started = true;
+            }
 
             while (!mqtt_service_is_connected()) {
                 osDelay(100);
             }
 
             const char *msg = "hello from STM32H563";
-            bool ok = mqtt_service_publish(MQTT_TOPIC_PUB,
-                                           msg, strlen(msg), 0, 0);
+            bool ok = mqtt_service_publish(MQTT_TOPIC_PUB, msg, strlen(msg), 0, 0);
             log_info(TAG, "publish result: %s", ok ? "OK" : "FAIL");
         }
     }

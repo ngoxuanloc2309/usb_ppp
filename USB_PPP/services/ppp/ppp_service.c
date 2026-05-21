@@ -4,6 +4,8 @@
 #include "netif/ppp/pppapi.h"
 #include "lwip/tcpip.h"
 #include "lwip/dns.h"
+#include "lwip/mem.h"
+#include "lwip/pbuf.h"
 #include "logger.h"
 #include <string.h>
 
@@ -28,6 +30,11 @@ typedef struct {
     uint8_t  data[PPP_INPUT_BUF_SIZE];
     uint32_t len;
 } ppp_rx_msg_t;
+
+typedef struct {
+    ppp_pcb     *pcb;
+    struct pbuf *pb;
+} pppos_input_args_t;
 
 static u32_t ppp_output_cb(ppp_pcb *pcb, const void *data, u32_t len, void *ctx);
 static void  ppp_link_status_cb(ppp_pcb *pcb, int err_code, void *ctx);
@@ -96,6 +103,13 @@ static void ppp_link_status_cb(ppp_pcb *pcb, int err_code, void *ctx) {
     }
 }
 
+static void pppos_input_tcpip_cb(void *ctx) {
+    pppos_input_args_t *args = (pppos_input_args_t *)ctx;
+    pppos_input(args->pcb, (u8_t *)args->pb->payload, args->pb->len);
+    pbuf_free(args->pb);
+    mem_free(args);
+}
+
 static void ppp_service_task(void *arg) {
     (void)arg;
     log_info(TAG, "task started");
@@ -104,7 +118,21 @@ static void ppp_service_task(void *arg) {
 
     for (;;) {
         if (osMessageQueueGet(ppp_rx_queue, &msg, NULL, osWaitForever) == osOK) {
-            pppos_input(ppp_ctrl, msg.data, msg.len);
+            struct pbuf *pb = pbuf_alloc(PBUF_RAW, msg.len, PBUF_RAM);
+            if (pb != NULL) {
+                memcpy(pb->payload, msg.data, msg.len);
+                pppos_input_args_t *args = mem_malloc(sizeof(pppos_input_args_t));
+                if (args != NULL) {
+                    args->pcb = ppp_ctrl;
+                    args->pb  = pb;
+                    tcpip_callback(pppos_input_tcpip_cb, args);
+                } else {
+                    pbuf_free(pb);
+                    log_warn(TAG, "mem_malloc failed");
+                }
+            } else {
+                log_warn(TAG, "pbuf_alloc failed");
+            }
         }
     }
 }

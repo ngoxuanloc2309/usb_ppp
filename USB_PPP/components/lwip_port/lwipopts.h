@@ -11,7 +11,7 @@
 
 /* Memory */
 #define MEM_ALIGNMENT               4
-#define MEM_SIZE                    (16 * 1024)
+#define MEM_SIZE                    (32 * 1024)
 #define MEMP_NUM_PBUF               16
 #define MEMP_NUM_TCP_SEG            16
 #define MEMP_NUM_SYS_TIMEOUT        10

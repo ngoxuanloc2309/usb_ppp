@@ -1,4 +1,5 @@
 #include "mqtt_service.h"
+#include "ppp_service.h"
 #include "lwip/apps/mqtt.h"
 #include "lwip/dns.h"
 #include "lwip/tcpip.h"
@@ -66,6 +67,12 @@ static void dns_resolve_cb(const char *name, const ip_addr_t *ipaddr, void *arg)
 
     log_info(TAG, "broker IP: %s", ipaddr_ntoa(ipaddr));
 
+    if (mqtt_client == NULL) {
+        log_error(TAG, "mqtt_client is NULL in dns_resolve_cb");
+        osThreadFlagsSet(mqtt_task_handle, 0x02);
+        return;
+    }
+
     struct mqtt_connect_client_info_t ci = {
         .client_id   = MQTT_CLIENT_ID,
         .client_user = NULL,
@@ -85,33 +92,35 @@ static void dns_resolve_cb(const char *name, const ip_addr_t *ipaddr, void *arg)
     }
 }
 
+static void mqtt_cleanup(void) {
+    if (mqtt_client != NULL) {
+        mqtt_client_free(mqtt_client);
+        mqtt_client = NULL;
+    }
+    connected = false;
+}
+
 static void mqtt_service_task(void *arg) {
     (void)arg;
     log_info(TAG, "task started");
 
-    mqtt_client = mqtt_client_new();
-    if (mqtt_client == NULL) {
-        log_error(TAG, "mqtt_client_new failed");
-        osThreadExit();
-        return;
-    }
-
-    mqtt_set_inpub_callback(mqtt_client, mqtt_incoming_publish_cb,
-                            mqtt_incoming_data_cb, NULL);
-
     for (;;) {
+        // wait for PPP before doing anything
+        if (!ppp_service_is_connected()) {
+            osDelay(500);
+            continue;
+        }
+
         if (!connected) {
-            // free old client if exists
-            if (mqtt_client != NULL) {
-                mqtt_client_free(mqtt_client);
-                mqtt_client = NULL;
-            }
+            mqtt_cleanup();
+
             mqtt_client = mqtt_client_new();
             if (mqtt_client == NULL) {
                 log_error(TAG, "mqtt_client_new failed");
                 osDelay(MQTT_RECONNECT_DELAY_MS);
                 continue;
             }
+
             mqtt_set_inpub_callback(mqtt_client, mqtt_incoming_publish_cb,
                                     mqtt_incoming_data_cb, NULL);
 
@@ -122,21 +131,21 @@ static void mqtt_service_task(void *arg) {
                                           dns_resolve_cb, NULL);
 
             if (err == ERR_OK) {
-                // DNS already resolved (cached)
                 dns_resolve_cb(MQTT_BROKER_HOST, &broker_ip, NULL);
             } else if (err == ERR_INPROGRESS) {
                 log_info(TAG, "DNS in progress, waiting...");
             } else {
                 log_error(TAG, "dns_gethostbyname failed: %d", err);
+                mqtt_cleanup();
                 osDelay(MQTT_RECONNECT_DELAY_MS);
                 continue;
             }
 
-            // wait for connection result or DNS fail
             uint32_t flags = osThreadFlagsWait(0x03, osFlagsWaitAny,
-                                   MQTT_RECONNECT_DELAY_MS * 4);
+                                               MQTT_RECONNECT_DELAY_MS * 4);
             if (flags & 0x02) {
                 log_warn(TAG, "connect failed, retry in %dms", MQTT_RECONNECT_DELAY_MS);
+                mqtt_cleanup();
                 osDelay(MQTT_RECONNECT_DELAY_MS);
             }
         } else {
@@ -173,4 +182,9 @@ bool mqtt_service_publish(const char *topic, const void *payload,
 
 void mqtt_service_register_incoming_cb(mqtt_incoming_cb_t cb) {
     incoming_cb = cb;
+}
+
+void mqtt_service_stop(void) {
+    mqtt_cleanup();
+    log_info(TAG, "stopped");
 }

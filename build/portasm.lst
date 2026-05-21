@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 1
 
 
    1              		.cpu cortex-m33
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
   27:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****  * https://github.com/FreeRTOS
   28:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****  *
   29:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****  */
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 2
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 2
 
 
   30:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c **** 
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
   84:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "    stmia r2, {r4-r11}                           \n" /* Write 4 set of RBAR/RLAR regis
   85:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "    movs r3, #12                                 \n" /* r3 = 12. */
   86:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "    str r3, [r1]                                 \n" /* Program RNR = 12. */
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 3
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 3
 
 
   87:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "    ldmia r0!, {r4-r11}                          \n" /* Read 4 sets of RBAR/RLAR regis
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
   37              	@ 133 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c" 1
   38              		   .syntax unified                                 
   39              	                                                   
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 4
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 4
 
 
   40 0000 0A4A     	   ldr  r2, =pxCurrentTCB                          
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
   66              		.global	xIsPrivileged
   67              		.syntax unified
   68              		.thumb
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 5
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 5
 
 
   69              		.thumb_func
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
  183:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c **** 
  184:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c **** void vRaisePrivilege( void ) /* __attribute__ (( naked )) PRIVILEGED_FUNCTION */
  185:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c **** {
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 6
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 6
 
 
  106              		.loc 1 185 1 is_stmt 1 view -0
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
  146              	                                                   
  147 0000 EFF31480 	   mrs r0, control                                 
  148 0004 40F00100 	   orr r0, #1                                      
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 7
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 7
 
 
  149 0008 80F31488 	   msr control, r0                                 
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
  217:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****     (
  218:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****         "   .syntax unified                                 \n"
  219:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****         "                                                   \n"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 8
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 8
 
 
  220:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****         "   ldr r0, =0xe000ed08                             \n" /* Use the NVIC offset register to 
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
  243:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****         "   msr basepri, r1                                 \n" /* Disable interrupts up to configM
  244:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****         "   dsb                                             \n"
  245:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****         "   isb                                             \n"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 9
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 9
 
 
  246:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****         "   bx lr                                           \n" /* Return. */
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
  261              		.section	.text.PendSV_Handler,"ax",%progbits
  262              		.align	1
  263              		.global	PendSV_Handler
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 10
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 10
 
 
  264              		.syntax unified
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
  314:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "    mov r0, #0                                   \n" /* r0 = 0. */
  315:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "    msr basepri, r0                              \n" /* Enable interrupts. */
  316:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "                                                 \n"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 11
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 11
 
 
  317:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             " program_mpu:                                    \n"
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
  371:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****         #endif /* configENABLE_PAC */
  372:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "    ldmdb r1!, {r2-r4, lr}                       \n" /* r2 = original PSP, r3 = PSPLIM
  373:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "    msr psp, r2                                  \n"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 12
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 12
 
 
  374:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "    msr psplim, r3                               \n"
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
  297 0028 4FF00000 	   mov r0, #0                                      
  298 002c 80F31188 	   msr basepri, r0                                 
  299              	                                                   
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 13
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 13
 
 
  300 0030 044A     	   ldr r2, =pxCurrentTCB                           
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
  442:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "   ldmia r0!, {r2-r5}                              \n" /* Read task's dedicated PAC ke
  443:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "   msr  PAC_KEY_P_3, r2                            \n" /* Write the task's dedicated P
  444:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "   msr  PAC_KEY_P_2, r3                            \n"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 14
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 14
 
 
  445:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "   msr  PAC_KEY_P_1, r4                            \n"
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
  486:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "cmp r2, %0                     \n"
  487:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "blt syscall_enter              \n"
  488:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "cmp r2, %1                     \n"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 15
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 15
 
 
  489:Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portasm.c ****             "beq syscall_exit               \n"
@@ -898,42 +898,42 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 1
  349              		.cfi_endproc
  350              	.LFE8:
  352 0012 0000     		.text
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 16
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 16
 
 
  353              	.Letext0:
  354              		.file 2 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
  355              		.file 3 "C:\\ST\\STM32CubeCLT_1.20.0\\GNU-tools-for-STM32\\bin/../lib/gcc/arm-none-eabi/13.3.1/../
  356              		.file 4 "Middlewares/Third_Party/FreeRTOS/Source/portable/GCC/ARM_CM33_NTZ/non_secure/portmacrocom
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s 			page 17
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s 			page 17
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 portasm.c
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:22     .text.vRestoreContextOfFirstTask:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:28     .text.vRestoreContextOfFirstTask:00000000 vRestoreContextOfFirstTask
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:65     .text.xIsPrivileged:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:71     .text.xIsPrivileged:00000000 xIsPrivileged
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:98     .text.vRaisePrivilege:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:104    .text.vRaisePrivilege:00000000 vRaisePrivilege
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:129    .text.vResetPrivilege:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:135    .text.vResetPrivilege:00000000 vResetPrivilege
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:160    .text.vStartFirstTask:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:166    .text.vStartFirstTask:00000000 vStartFirstTask
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:197    .text.ulSetInterruptMask:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:203    .text.ulSetInterruptMask:00000000 ulSetInterruptMask
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:230    .text.vClearInterruptMask:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:236    .text.vClearInterruptMask:00000000 vClearInterruptMask
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:262    .text.PendSV_Handler:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:268    .text.PendSV_Handler:00000000 PendSV_Handler
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:320    .text.SVC_Handler:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:326    .text.SVC_Handler:00000000 SVC_Handler
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:352    .text.SVC_Handler:00000012 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:856    .text.SVC_Handler:00000014 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:856    .text.PendSV_Handler:00000044 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:196    .text.vStartFirstTask:0000001a $d
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:856    .text.vStartFirstTask:0000001c $d
-C:\Users\LENOVO\AppData\Local\Temp\ccpw5hRD.s:856    .text.vRestoreContextOfFirstTask:0000002c $d
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:22     .text.vRestoreContextOfFirstTask:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:28     .text.vRestoreContextOfFirstTask:00000000 vRestoreContextOfFirstTask
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:65     .text.xIsPrivileged:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:71     .text.xIsPrivileged:00000000 xIsPrivileged
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:98     .text.vRaisePrivilege:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:104    .text.vRaisePrivilege:00000000 vRaisePrivilege
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:129    .text.vResetPrivilege:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:135    .text.vResetPrivilege:00000000 vResetPrivilege
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:160    .text.vStartFirstTask:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:166    .text.vStartFirstTask:00000000 vStartFirstTask
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:197    .text.ulSetInterruptMask:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:203    .text.ulSetInterruptMask:00000000 ulSetInterruptMask
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:230    .text.vClearInterruptMask:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:236    .text.vClearInterruptMask:00000000 vClearInterruptMask
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:262    .text.PendSV_Handler:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:268    .text.PendSV_Handler:00000000 PendSV_Handler
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:320    .text.SVC_Handler:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:326    .text.SVC_Handler:00000000 SVC_Handler
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:352    .text.SVC_Handler:00000012 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:856    .text.SVC_Handler:00000014 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:856    .text.PendSV_Handler:00000044 $d
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:196    .text.vStartFirstTask:0000001a $d
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:856    .text.vStartFirstTask:0000001c $d
+C:\Users\LENOVO\AppData\Local\Temp\ccd0GqSe.s:856    .text.vRestoreContextOfFirstTask:0000002c $d
 
 UNDEFINED SYMBOLS
 pxCurrentTCB

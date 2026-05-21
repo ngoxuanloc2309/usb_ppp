@@ -26,6 +26,7 @@ typedef struct {
 
 static bool wait_response(const char *expected, uint32_t timeout_ms);
 static void send_cmd(const char *cmd);
+static void flush_rx_queue(void);
 
 void modem_at_init(void) {
     log_info(TAG, "init");
@@ -36,14 +37,15 @@ void modem_at_init(void) {
 void modem_at_start(void) {
     log_info(TAG, "start sequence");
     modem_state = MODEM_STATE_INIT;
-    if (osThreadGetState(modem_task_handle) == osThreadBlocked ||
-        osThreadGetState(modem_task_handle) == osThreadReady) {
-        osThreadFlagsSet(modem_task_handle, 0x01);
-    } else if (osThreadGetState(modem_task_handle) == osThreadTerminated ||
-               osThreadGetState(modem_task_handle) == osThreadInactive) {
+    osThreadState_t state = osThreadGetState(modem_task_handle);
+    
+    if (state == osThreadTerminated || state == osThreadInactive) {
         modem_task_handle = osThreadNew(modem_at_task, NULL, &modem_task_attr);
+    } else if (state == osThreadBlocked || state == osThreadReady) {
+        osThreadFlagsSet(modem_task_handle, 0x01);
     } else {
         osThreadResume(modem_task_handle);
+        osDelay(10);
         osThreadFlagsSet(modem_task_handle, 0x01);
     }
 }
@@ -81,6 +83,11 @@ static void send_cmd(const char *cmd) {
     modem_at_send(cmd);
 }
 
+static void flush_rx_queue(void) {
+    modem_rx_msg_t msg;
+    while (osMessageQueueGet(modem_rx_queue, &msg, NULL, 0) == osOK) {}
+}
+
 static bool wait_response(const char *expected, uint32_t timeout_ms) {
     modem_rx_msg_t msg;
     uint32_t elapsed = 0;
@@ -107,6 +114,9 @@ void modem_at_task(void *arg) {
     for (;;) {
         osThreadFlagsWait(0x01, osFlagsWaitAny, osWaitForever);
         osDelay(3636);
+
+        flush_rx_queue();
+
         log_info(TAG, "AT sequence begin");
 
         modem_state = MODEM_STATE_INIT;

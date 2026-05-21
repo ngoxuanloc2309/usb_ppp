@@ -1,4 +1,4 @@
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 1
 
 
    1              		.cpu cortex-m33
@@ -58,7 +58,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
    7:USB_PPP/components/usb_host/usb_ppp_host.c **** 
    8:USB_PPP/components/usb_host/usb_ppp_host.c **** #define TAG "USB_PPP_HOST"
    9:USB_PPP/components/usb_host/usb_ppp_host.c **** 
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 2
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 2
 
 
   10:USB_PPP/components/usb_host/usb_ppp_host.c **** static osThreadId_t usb_host_task_handle;
@@ -118,7 +118,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
   59              	.LVL1:
   60              		.loc 1 44 23 view .LVU5
   61 000e FFF7FEFF 		bl	memset
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 3
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 3
 
 
   62              	.LVL2:
@@ -178,7 +178,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
    3:USB_PPP/lib/tinyusb/src/host/usbh.h ****  *
    4:USB_PPP/lib/tinyusb/src/host/usbh.h ****  * Copyright (c) 2019 Ha Thach (tinyusb.org)
    5:USB_PPP/lib/tinyusb/src/host/usbh.h ****  *
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 4
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 4
 
 
    6:USB_PPP/lib/tinyusb/src/host/usbh.h ****  * Permission is hereby granted, free of charge, to any person obtaining a copy
@@ -238,7 +238,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
   60:USB_PPP/lib/tinyusb/src/host/usbh.h **** 
   61:USB_PPP/lib/tinyusb/src/host/usbh.h ****   uint32_t actual_len;      // excluding setup packet
   62:USB_PPP/lib/tinyusb/src/host/usbh.h **** 
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 5
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 5
 
 
   63:USB_PPP/lib/tinyusb/src/host/usbh.h ****   union {
@@ -298,7 +298,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  117:USB_PPP/lib/tinyusb/src/host/usbh.h ****   tuh_configure_max3421_t max3421;
  118:USB_PPP/lib/tinyusb/src/host/usbh.h ****   tuh_configure_fsdev_t fsdev;
  119:USB_PPP/lib/tinyusb/src/host/usbh.h ****   tuh_configure_dwc2_t dwc2;
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 6
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 6
 
 
  120:USB_PPP/lib/tinyusb/src/host/usbh.h **** } tuh_configure_param_t;
@@ -358,7 +358,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  174:USB_PPP/lib/tinyusb/src/host/usbh.h **** // Must be called in the same task/context as tuh_task() if RTOS is used
  175:USB_PPP/lib/tinyusb/src/host/usbh.h **** bool tuh_deinit(uint8_t rhport);
  176:USB_PPP/lib/tinyusb/src/host/usbh.h **** 
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 7
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 7
 
 
  177:USB_PPP/lib/tinyusb/src/host/usbh.h **** // Check if host stack is already initialized with any roothub ports
@@ -418,7 +418,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  136              		.align	1
  137              		.global	usb_ppp_host_init
  138              		.syntax unified
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 8
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 8
 
 
  139              		.thumb
@@ -478,7 +478,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  190              	.LFB276:
   28:USB_PPP/components/usb_host/usb_ppp_host.c ****     return cdc_mounted;
  191              		.loc 1 28 37 is_stmt 1 view -0
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 9
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 9
 
 
  192              		.cfi_startproc
@@ -538,7 +538,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  243      6D6F6465 
  243      3A202573 
  243      00
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 10
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 10
 
 
  244              		.section	.text.usb_ppp_host_set_ppp_mode,"ax",%progbits
@@ -598,7 +598,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  289 001a 00BF     		.align	2
  290              	.L22:
  291 001c 00000000 		.word	ppp_mode
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 11
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 11
 
 
  292 0020 00000000 		.word	.LC5
@@ -658,7 +658,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  338 0014 14000000 		.word	.LC2
  339              		.cfi_endproc
  340              	.LFE280:
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 12
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 12
 
 
  342              		.section	.rodata.tuh_umount_cb.str1.4,"aMS",%progbits,1
@@ -718,7 +718,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  387 001a 00BF     		.align	2
  388              	.L30:
  389 001c 00000000 		.word	.LC9
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 13
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 13
 
 
  390 0020 14000000 		.word	.LC2
@@ -778,7 +778,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  434 0010 03A9     		add	r1, sp, #12
  435 0012 FFF7FEFF 		bl	tuh_cdc_itf_get_info
  436              	.LVL22:
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 14
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 14
 
 
   78:USB_PPP/components/usb_host/usb_ppp_host.c ****     log_info(TAG, "CDC mounted idx=%d addr=%d itf=%d",
@@ -838,7 +838,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
   87:USB_PPP/components/usb_host/usb_ppp_host.c ****     cdc_mounted = true;
  478              		.loc 1 87 5 is_stmt 1 view .LVU72
   87:USB_PPP/components/usb_host/usb_ppp_host.c ****     cdc_mounted = true;
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 15
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 15
 
 
  479              		.loc 1 87 17 is_stmt 0 view .LVU73
@@ -898,7 +898,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  526              		.cfi_offset 14, -4
  527 0002 87B0     		sub	sp, sp, #28
  528              	.LCFI11:
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 16
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 16
 
 
  529              		.cfi_def_cfa_offset 40
@@ -958,7 +958,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  576              		.cfi_endproc
  577              	.LFE283:
  579              		.section	.rodata.tuh_cdc_rx_cb.str1.4,"aMS",%progbits,1
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 17
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 17
 
 
  580              		.align	2
@@ -1018,7 +1018,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  107:USB_PPP/components/usb_host/usb_ppp_host.c ****         ppp_service_input(buf, count);
  626              		.loc 1 107 9 is_stmt 1 view .LVU100
  627 0018 0146     		mov	r1, r0
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 18
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 18
 
 
  628 001a 02A8     		add	r0, sp, #8
@@ -1078,7 +1078,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  671 0048 00000000 		.word	.LC13
  672 004c 14000000 		.word	.LC2
  673              	.LBE6:
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 19
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 19
 
 
  674              		.cfi_endproc
@@ -1106,7 +1106,7 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  702      00000000 
  702      00000000 
  702      00000000 
- 703 0014 00100000 		.word	4096
+ 703 0014 00200000 		.word	8192
  704 0018 28000000 		.word	40
  705 001c 00000000 		.space	8
  705      00000000 
@@ -1138,70 +1138,70 @@ ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 1
  733              		.file 16 "USB_PPP/lib/tinyusb/src/class/cdc/cdc_host.h"
  734              		.file 17 "USB_PPP/lib/tinyusb/src/tusb.h"
  735              		.file 18 "<built-in>"
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 20
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 20
 
 
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 21
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 21
 
 
 DEFINED SYMBOLS
                             *ABS*:00000000 usb_ppp_host.c
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:22     .rodata.usb_host_task.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:32     .text.usb_host_task:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:37     .text.usb_host_task:00000000 usb_host_task
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:123    .text.usb_host_task:00000058 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:132    .rodata.usb_ppp_host_init.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:136    .text.usb_ppp_host_init:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:142    .text.usb_ppp_host_init:00000000 usb_ppp_host_init
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:174    .text.usb_ppp_host_init:0000001c $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:700    .rodata.usb_host_task_attr:00000000 usb_host_task_attr
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:710    .bss.usb_host_task_handle:00000000 usb_host_task_handle
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:183    .text.usb_ppp_host_cdc_mounted:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:189    .text.usb_ppp_host_cdc_mounted:00000000 usb_ppp_host_cdc_mounted
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:204    .text.usb_ppp_host_cdc_mounted:00000008 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:690    .bss.cdc_mounted:00000000 cdc_mounted
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:209    .text.usb_ppp_host_cdc_idx:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:215    .text.usb_ppp_host_cdc_idx:00000000 usb_ppp_host_cdc_idx
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:230    .text.usb_ppp_host_cdc_idx:00000008 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:680    .bss.cdc_idx:00000000 cdc_idx
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:235    .rodata.usb_ppp_host_set_ppp_mode.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:245    .text.usb_ppp_host_set_ppp_mode:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:251    .text.usb_ppp_host_set_ppp_mode:00000000 usb_ppp_host_set_ppp_mode
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:291    .text.usb_ppp_host_set_ppp_mode:0000001c $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:685    .bss.ppp_mode:00000000 ppp_mode
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:300    .rodata.tuh_mount_cb.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:304    .text.tuh_mount_cb:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:310    .text.tuh_mount_cb:00000000 tuh_mount_cb
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:337    .text.tuh_mount_cb:00000010 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:343    .rodata.tuh_umount_cb.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:347    .text.tuh_umount_cb:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:353    .text.tuh_umount_cb:00000000 tuh_umount_cb
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:389    .text.tuh_umount_cb:0000001c $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:397    .rodata.tuh_cdc_mount_cb.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:404    .text.tuh_cdc_mount_cb:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:410    .text.tuh_cdc_mount_cb:00000000 tuh_cdc_mount_cb
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:494    .text.tuh_cdc_mount_cb:0000005c $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:503    .rodata.tuh_cdc_umount_cb.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:507    .text.tuh_cdc_umount_cb:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:513    .text.tuh_cdc_umount_cb:00000000 tuh_cdc_umount_cb
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:572    .text.tuh_cdc_umount_cb:00000038 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:580    .rodata.tuh_cdc_rx_cb.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:584    .text.tuh_cdc_rx_cb:00000000 $t
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:590    .text.tuh_cdc_rx_cb:00000000 tuh_cdc_rx_cb
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:670    .text.tuh_cdc_rx_cb:00000044 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:681    .bss.cdc_idx:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:686    .bss.ppp_mode:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:691    .bss.cdc_mounted:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:693    .rodata.str1.4:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:697    .rodata.usb_host_task_attr:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:707    .bss.usb_host_task_handle:00000000 $d
-C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s:713    .rodata:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:22     .rodata.usb_host_task.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:32     .text.usb_host_task:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:37     .text.usb_host_task:00000000 usb_host_task
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:123    .text.usb_host_task:00000058 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:132    .rodata.usb_ppp_host_init.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:136    .text.usb_ppp_host_init:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:142    .text.usb_ppp_host_init:00000000 usb_ppp_host_init
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:174    .text.usb_ppp_host_init:0000001c $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:700    .rodata.usb_host_task_attr:00000000 usb_host_task_attr
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:710    .bss.usb_host_task_handle:00000000 usb_host_task_handle
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:183    .text.usb_ppp_host_cdc_mounted:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:189    .text.usb_ppp_host_cdc_mounted:00000000 usb_ppp_host_cdc_mounted
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:204    .text.usb_ppp_host_cdc_mounted:00000008 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:690    .bss.cdc_mounted:00000000 cdc_mounted
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:209    .text.usb_ppp_host_cdc_idx:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:215    .text.usb_ppp_host_cdc_idx:00000000 usb_ppp_host_cdc_idx
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:230    .text.usb_ppp_host_cdc_idx:00000008 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:680    .bss.cdc_idx:00000000 cdc_idx
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:235    .rodata.usb_ppp_host_set_ppp_mode.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:245    .text.usb_ppp_host_set_ppp_mode:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:251    .text.usb_ppp_host_set_ppp_mode:00000000 usb_ppp_host_set_ppp_mode
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:291    .text.usb_ppp_host_set_ppp_mode:0000001c $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:685    .bss.ppp_mode:00000000 ppp_mode
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:300    .rodata.tuh_mount_cb.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:304    .text.tuh_mount_cb:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:310    .text.tuh_mount_cb:00000000 tuh_mount_cb
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:337    .text.tuh_mount_cb:00000010 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:343    .rodata.tuh_umount_cb.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:347    .text.tuh_umount_cb:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:353    .text.tuh_umount_cb:00000000 tuh_umount_cb
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:389    .text.tuh_umount_cb:0000001c $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:397    .rodata.tuh_cdc_mount_cb.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:404    .text.tuh_cdc_mount_cb:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:410    .text.tuh_cdc_mount_cb:00000000 tuh_cdc_mount_cb
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:494    .text.tuh_cdc_mount_cb:0000005c $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:503    .rodata.tuh_cdc_umount_cb.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:507    .text.tuh_cdc_umount_cb:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:513    .text.tuh_cdc_umount_cb:00000000 tuh_cdc_umount_cb
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:572    .text.tuh_cdc_umount_cb:00000038 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:580    .rodata.tuh_cdc_rx_cb.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:584    .text.tuh_cdc_rx_cb:00000000 $t
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:590    .text.tuh_cdc_rx_cb:00000000 tuh_cdc_rx_cb
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:670    .text.tuh_cdc_rx_cb:00000044 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:681    .bss.cdc_idx:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:686    .bss.ppp_mode:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:691    .bss.cdc_mounted:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:693    .rodata.str1.4:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:697    .rodata.usb_host_task_attr:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:707    .bss.usb_host_task_handle:00000000 $d
+C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s:713    .rodata:00000000 $d
 
 UNDEFINED SYMBOLS
 memset
 HAL_HCD_MspInit
 tusb_rhport_init
-ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\ccjPpb8g.s 			page 22
+ARM GAS  C:\Users\LENOVO\AppData\Local\Temp\cc0ymII1.s 			page 22
 
 
 log_func

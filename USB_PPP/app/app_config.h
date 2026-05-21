@@ -10,9 +10,9 @@
 
 /* Task stack sizes (in words) */
 #define APP_TASK_STACK_SIZE         512
-#define USB_HOST_TASK_STACK_SIZE    1024
+#define USB_HOST_TASK_STACK_SIZE    2048
 #define MODEM_AT_TASK_STACK_SIZE    512
-#define PPP_SERVICE_TASK_STACK_SIZE 1024
+#define PPP_SERVICE_TASK_STACK_SIZE 2048
 
 #define MQTT_SERVICE_TASK_STACK     1024
 
@@ -43,8 +43,8 @@
 #define MQTT_BROKER_HOST        "broker.hivemq.com"
 #define MQTT_BROKER_PORT        1883
 #define MQTT_CLIENT_ID          "stm32h563_client"
-#define MQTT_TOPIC_PUB          "stm32/data"
-#define MQTT_TOPIC_SUB          "stm32/cmd"
+#define MQTT_TOPIC_PUB          "stm32/data_t"
+#define MQTT_TOPIC_SUB          "stm32/cmd_t"
 #define MQTT_KEEPALIVE_SEC      60
 #define MQTT_RECONNECT_DELAY_MS 8000
 
